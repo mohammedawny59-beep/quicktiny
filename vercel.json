@@ -329,24 +329,6 @@
       ]
     },
     {
-      "source": "/ar/gta-6",
-      "headers": [
-        {
-          "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://va.vercel-scripts.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://tools.launchllama.co; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://cdn.jsdelivr.net https://vitals.vercel-insights.com https://va.vercel-scripts.com; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
-        }
-      ]
-    },
-    {
-      "source": "/gta-6",
-      "headers": [
-        {
-          "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://va.vercel-scripts.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://tools.launchllama.co; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://cdn.jsdelivr.net https://vitals.vercel-insights.com https://va.vercel-scripts.com; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
-        }
-      ]
-    },
-    {
       "source": "/animated-captions",
       "headers": [
         {
@@ -759,6 +741,103 @@
           "value": "camera=(), microphone=(), geolocation=(self), payment=(self \"https://www.paypal.com\")"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/gta-6",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/gta-6",
+      "destination": "/ar",
+      "permanent": true
+    },
+    {
+      "source": "/embed/gta-6-countdown",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/embed/gta-6-countdown-ar",
+      "destination": "/ar",
+      "permanent": true
+    },
+    {
+      "source": "/guides/gta-6-release-date-time",
+      "destination": "/guides",
+      "permanent": true
+    },
+    {
+      "source": "/guides/gta-6-file-size-storage",
+      "destination": "/guides",
+      "permanent": true
+    },
+    {
+      "source": "/guides/gta-6-ps4-xbox-one-pc",
+      "destination": "/guides",
+      "permanent": true
+    },
+    {
+      "source": "/guides/gta-6-record-stream-clips",
+      "destination": "/guides",
+      "permanent": true
+    },
+    {
+      "source": "/guides/gta-6-cheats",
+      "destination": "/guides",
+      "permanent": true
+    },
+    {
+      "source": "/guides/gta-6-crash-fix",
+      "destination": "/guides",
+      "permanent": true
+    },
+    {
+      "source": "/ar/guides/gta-6-release-date-arab-countries",
+      "destination": "/ar/guides",
+      "permanent": true
+    },
+    {
+      "source": "/ar/guides/gta-6-size-storage",
+      "destination": "/ar/guides",
+      "permanent": true
+    },
+    {
+      "source": "/ar/guides/gta-6-ps4-xbox-one-pc",
+      "destination": "/ar/guides",
+      "permanent": true
+    },
+    {
+      "source": "/ar/guides/gta-6-ps5-pro-vs-xbox",
+      "destination": "/ar/guides",
+      "permanent": true
+    },
+    {
+      "source": "/ar/guides/gta-6-slow-download-fix",
+      "destination": "/ar/guides",
+      "permanent": true
+    },
+    {
+      "source": "/ar/guides/gta-6-map-leonida",
+      "destination": "/ar/guides",
+      "permanent": true
+    },
+    {
+      "source": "/ar/guides/gta-6-record-stream-clips",
+      "destination": "/ar/guides",
+      "permanent": true
+    },
+    {
+      "source": "/ar/guides/gta-6-cheats",
+      "destination": "/ar/guides",
+      "permanent": true
+    },
+    {
+      "source": "/ar/guides/gta-6-crash-fix",
+      "destination": "/ar/guides",
+      "permanent": true
     }
   ]
 }

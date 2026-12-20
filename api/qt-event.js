@@ -69,16 +69,6 @@ const ALLOWED_EVENTS = new Set([
   "template_export",
   "clips_found",
   "clip_export",
-  "gta_portal",
-  "gta_crews",
-  "gta_overlay",
-  "gta_wallpaper",
-  "gta_poster",
-  "gta_obs",
-  "gta_map_pin",
-  "gta_gear_click",
-  "gta_clip_find",
-  "gta_clip_export",
   "gta_embed_copy"
 ]);
 
