@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة قسط القرض الشخصي | QuickTiny</title><meta name="description" content="احسب القسط الشهري وإجمالي تكلفة القرض بطريقة الرصيد المتناقص أو النسبة الثابتة، مع مقارنة واضحة للتكلفة.">
+<link rel="canonical" href="https://quicktinyv2.vercel.app/ar/tools/loan-installment">
+<link rel="stylesheet" href="/ar/tools/assets/style.css"></head><body>
+<header><div class="wrap"><a class="brand" href="/ar/tools">Quick<span>Tiny</span></a></div></header>
+<main class="wrap"><section class="hero"><div class="eyebrow">التمويل · أداة مجانية بدون تسجيل</div><h1>حاسبة قسط القرض الشخصي</h1><p class="lead">احسب القسط الشهري وإجمالي تكلفة القرض بطريقة الرصيد المتناقص أو النسبة الثابتة، مع مقارنة واضحة للتكلفة.</p></section>
+<div class="layout"><section class="card"><h2>أدخل الأرقام</h2><form data-calculator="loan-installment" data-currency=""><label for="principal">مبلغ القرض</label><input id="principal" name="principal" type="number" inputmode="decimal" step="any" min="0" value="100000" required><label for="rate">نسبة التمويل السنوية ٪</label><input id="rate" name="rate" type="number" inputmode="decimal" step="any" min="0" value="5" required><label for="years">المدة بالسنوات</label><input id="years" name="years" type="number" inputmode="decimal" step="any" min="0" value="5" required><label for="type">طريقة الحساب</label><select id="type" name="type"><option value="amortizing" selected>رصيد متناقص</option><option value="flat">نسبة ثابتة على أصل المبلغ</option></select><p class="hint">تتحدث النتيجة مباشرة في متصفحك. لا تُرفع بياناتك ولا تحتاج إلى حساب.</p></form></section>
+<aside class="card result" aria-live="polite"><h2>النتيجة والتفصيل</h2><div class="rows" data-result-rows></div></aside></div>
+<div class="sections">
+<section class="card"><h2>طريقة الحساب</h2><div class="formula">في الرصيد المتناقص يستخدم قسط الإطفاء الشهري القياسي. في النسبة الثابتة: الإجمالي = الأصل × (1 + النسبة × السنوات).</div><p class="source">معادلة رياضية قياسية؛ النسبة الفعلية والرسوم تؤخذ من عرض جهة التمويل.</p></section>
+<section class="card"><h2>مثال محسوب</h2><p>قرض 100,000 بنسبة 5٪ لخمس سنوات بالرصيد المتناقص يعطي قسطًا يقارب 1,887 شهريًا.</p></section>
+<section class="card"><h2>أسئلة شائعة</h2><h3>هل النتيجة رسمية؟</h3><p>لا، هي تقدير سريع بناءً على المدخلات والقواعد الموضحة في الصفحة. راجع عقدك أو الجهة الرسمية قبل اتخاذ قرار.</p><h3>هل تحفظ الأداة بياناتي؟</h3><p>لا. الحساب يتم محليًا في المتصفح، ولا توجد عملية تسجيل أو رفع ملفات.</p><h3>ماذا أفعل إذا اختلفت نتيجتي عن جهة العمل أو البنك؟</h3><p>قارن تعريف الراتب أو النسبة والرسوم وتاريخ البدء والانتهاء؛ غالبًا يكون الفرق من أحد هذه المدخلات أو من قاعدة خاصة بحالتك.</p></section>
+<section class="card"><h2>أدوات مرتبطة</h2><nav class="related"><a href="/ar/tools">كل الأدوات العشرين</a><a href="/ar/tools/car-finance">حاسبة تمويل السيارة والتكلفة الكاملة</a><a href="/ar/tools/mortgage">حاسبة التمويل العقاري والقسط الشهري</a><a href="/ar/tools/debt-payoff">حاسبة سداد الدين ومدة التخلص منه</a></nav></section>
+<section class="card disclaimer"><h2>تنبيه مهم</h2><p>هذه الأداة للتقدير والتخطيط فقط، وليست استشارة قانونية أو ضريبية أو مالية رسمية. القوانين والنسب والرسوم قد تتغير، وحالتك الفردية قد تخضع لاستثناءات.</p></section>
+</div></main><footer><div class="wrap">QuickTiny · أدوات عربية سريعة تعمل في المتصفح</div></footer>
+<script src="/ar/tools/assets/calculators.js"></script></body></html>
