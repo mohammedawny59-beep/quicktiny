@@ -370,3 +370,250 @@ function qtInitResultPop(){
 if(typeof document!=="undefined")document.addEventListener("DOMContentLoaded",()=>{
   qtInitHeader();qtInitFavorites();qtInitToolsSearch();qtInitCopyResult();qtInitStickyResult();qtInitPaidBadge();qtInitReveal();qtInitResultPop();
 });
+
+/* ---- Phase 2: country, journey, what-if, PNG card, bottom nav, dark, PWA ---- */
+const QT_COUNTRIES={
+ kw:{name:"الكويت",cur:"د.ك",tools:["kuwait-end-of-service","kuwait-overtime"]},
+ sa:{name:"السعودية",cur:"ر.س",tools:["saudi-end-of-service","saudi-overtime","saudi-gosi-net-salary","saudi-real-estate-tax"]},
+ ae:{name:"الإمارات",cur:"د.إ",tools:["uae-end-of-service","uae-overtime"]},
+ qa:{name:"قطر",cur:"ر.ق",tools:["qatar-end-of-service"]},
+ om:{name:"عُمان",cur:"ر.ع",tools:["oman-end-of-service"]},
+ bh:{name:"البحرين",cur:"د.ب",tools:["bahrain-end-of-service"]}
+};
+function qtCountry(){try{const c=localStorage.getItem("qt-country");return QT_COUNTRIES[c]?c:"kw";}catch(e){return "kw";}}
+function qtSetCountry(c){try{localStorage.setItem("qt-country",c);}catch(e){}}
+function qtSlugOf(href){try{return new URL(href,location.origin).pathname.split("/").filter(Boolean).pop()||"";}catch(e){return "";}}
+function qtInitCountry(){
+ const code=qtCountry(),info=QT_COUNTRIES[code];
+ const bar=document.getElementById("qtCountryBar");
+ if(bar){
+  bar.innerHTML="";
+  Object.entries(QT_COUNTRIES).forEach(([c,d])=>{
+   const b=document.createElement("button");b.type="button";b.className="qt-country-btn";b.textContent=d.name;
+   b.setAttribute("aria-pressed",c===code?"true":"false");
+   b.addEventListener("click",()=>{qtSetCountry(c);location.reload();});
+   bar.appendChild(b);
+  });
+  const hint=document.getElementById("qtCountryHint");
+  if(hint)hint.textContent="أدوات "+info.name+" مميزة أولًا، والعملة المرجعية "+info.cur+". اختيارك محفوظ على جهازك.";
+  document.querySelectorAll(".tool-card").forEach(card=>{
+   const link=card.querySelector('a[href^="/ar/tools/"]');if(!link)return;
+   const slug=qtSlugOf(link.href);
+   if(info.tools.includes(slug)){
+    card.classList.add("qt-country-match");
+    if(!card.querySelector(".qt-country-badge")){
+     const s=document.createElement("span");s.className="qt-country-badge";s.textContent="لدولتك · "+info.cur;card.appendChild(s);
+    }
+    const grid=card.parentElement;if(grid)grid.prepend(card);
+   }
+  });
+  const eos=document.getElementById("qtJourneyEos");
+  if(eos){eos.href="/ar/tools/"+info.tools[0];eos.textContent="نهاية الخدمة في "+info.name+" ←";}
+ }
+ const form=document.querySelector("[data-calculator]");
+ if(form&&!document.querySelector(".qt-country-context")){
+  const slug=form.dataset.calculator;
+  const pageCountry=Object.entries(QT_COUNTRIES).find(([,d])=>d.tools.includes(slug));
+  const box=document.createElement("div");box.className="qt-country-context";box.setAttribute("role","note");
+  if(pageCountry&&pageCountry[0]!==code){
+   box.innerHTML="دولتك المختارة <strong>"+info.name+" ("+info.cur+")</strong>، وهذه الأداة خاصة بـ<strong>"+pageCountry[1].name+"</strong>. <a href=\"/ar/tools/"+info.tools[0]+"\">افتح أداة نهاية الخدمة لدولتك ←</a>";
+  }else{
+   box.innerHTML="سياق دولتك: <strong>"+info.name+"</strong> · العملة المرجعية <strong>"+info.cur+"</strong>. غيّرها من <a href=\"/ar/tools\">فهرس الأدوات</a>.";
+  }
+  const layout=document.querySelector(".layout");
+  if(layout)layout.before(box);
+ }
+}
+function qtInitJourney(){
+ const sec=document.getElementById("qtJourney");if(!sec)return;
+ const fill=sec.querySelector(".qt-journey-fill");
+ const steps=sec.querySelectorAll(".qt-journey-step");
+ if("IntersectionObserver" in window){
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("qt-in");});},{threshold:.35});
+  steps.forEach(s=>io.observe(s));
+ }else steps.forEach(s=>s.classList.add("qt-in"));
+ const onScroll=()=>{
+  const r=sec.getBoundingClientRect(),vh=innerHeight||800;
+  const p=Math.min(1,Math.max(0,(vh-r.top)/(r.height+vh*.4)));
+  if(fill)fill.style.transform="scaleX("+p+")";
+ };
+ addEventListener("scroll",onScroll,{passive:true});onScroll();
+}
+function qtParseHeadline(){
+ const strong=document.querySelector("[data-result-rows] .row strong");
+ const label=document.querySelector("[data-result-rows] .row span");
+ if(!strong)return null;
+ const raw=strong.textContent.replace(/,/g,"").trim();
+ const m=raw.match(/-?\d+(?:\.\d+)?/);
+ return{label:label?label.textContent.trim():"النتيجة",text:strong.textContent.trim(),value:m?parseFloat(m[0]):NaN};
+}
+function qtFmtDelta(d){
+ const sign=d>0?"+":"";
+ return sign+d.toLocaleString("en-US",{maximumFractionDigits:2});
+}
+function qtInitWhatIf(){
+ const form=document.querySelector("[data-calculator]");const share=document.querySelector(".qt-share");
+ if(!form||!share||document.querySelector(".qt-whatif"))return;
+ const box=document.createElement("div");box.className="qt-whatif";
+ box.innerHTML='<p class="qt-whatif-title">ماذا لو؟ قارن سيناريوهين</p><div class="qt-whatif-row"><button type="button" class="qt-share-btn" data-qt-save-a>احفظ الحالي كسيناريو أ</button><button type="button" class="qt-share-btn" data-qt-clear-a hidden>مسح المقارنة</button></div><p class="qt-whatif-out" aria-live="polite"></p>';
+ share.appendChild(box);
+ const out=box.querySelector(".qt-whatif-out"),save=box.querySelector("[data-qt-save-a]"),clear=box.querySelector("[data-qt-clear-a]");
+ let a=null;
+ const render=()=>{
+  const b=qtParseHeadline();
+  if(!a||!b){out.textContent=a?"":"احفظ نتيجة، ثم غيّر الأرقام لترى الفرق مباشرة.";return;}
+  let delta="";
+  if(isFinite(a.value)&&isFinite(b.value)){
+   const d=b.value-a.value;
+   const pct=a.value?(" ("+qtFmtDelta(d/Math.abs(a.value)*100)+"%)"):"";
+   delta=" · الفرق: <strong>"+qtFmtDelta(d)+pct+"</strong>";
+  }
+  out.innerHTML="أ: <strong>"+a.text+"</strong><br>ب (الحالي): <strong>"+b.text+"</strong>"+delta;
+ };
+ save.addEventListener("click",()=>{a=qtParseHeadline();clear.hidden=false;save.textContent="تحديث سيناريو أ";render();});
+ clear.addEventListener("click",()=>{a=null;clear.hidden=true;save.textContent="احفظ الحالي كسيناريو أ";render();});
+ form.addEventListener("input",()=>setTimeout(render,0));
+ form.addEventListener("change",()=>setTimeout(render,0));
+ render();
+}
+function qtWrapText(ctx,text,x,y,maxW,lh,maxLines){
+ const words=text.split(/\s+/);let line="",lines=0;
+ for(const w of words){
+  const test=line?line+" "+w:w;
+  if(ctx.measureText(test).width>maxW&&line){ctx.fillText(line,x,y);y+=lh;line=w;lines++;if(lines>=maxLines)return y;}
+  else line=test;
+ }
+ if(line)ctx.fillText(line,x,y);
+ return y+lh;
+}
+function qtInitPngCard(){
+ const form=document.querySelector("[data-calculator]");const row=document.querySelector(".qt-share-row");
+ if(!form||!row||row.querySelector('[data-channel="png-card"]'))return;
+ const b=document.createElement("button");b.type="button";b.className="qt-share-btn";
+ b.dataset.channel="png-card";b.textContent="تنزيل بطاقة النتيجة";
+ b.addEventListener("click",()=>{
+  const title=(document.querySelector("h1")||{}).textContent||document.title;
+  const head=qtParseHeadline();
+  const rows=Array.from(document.querySelectorAll("[data-result-rows] .row")).slice(0,4)
+   .map(r=>r.textContent.replace(/\s+/g," ").trim());
+  const cv=document.createElement("canvas");cv.width=1080;cv.height=1350;
+  const x=cv.getContext("2d");
+  x.fillStyle="#EFFAF3";x.fillRect(0,0,1080,1350);
+  x.fillStyle="#D7F4E5";x.beginPath();x.arc(950,90,300,0,7);x.fill();
+  x.fillStyle="#FFE3D9";x.beginPath();x.arc(70,1240,260,0,7);x.fill();
+  x.fillStyle="#06392C";x.font="900 54px 'IBM Plex Sans Arabic',sans-serif";x.textAlign="right";x.direction="rtl";
+  x.fillText("QuickTiny",1000,110);
+  x.fillStyle="#FF7A59";x.fillRect(880,132,120,10);
+  x.fillStyle="#0B2B21";x.font="700 52px 'IBM Plex Sans Arabic',sans-serif";
+  let y=qtWrapText(x,title,1000,240,920,72,3);
+  x.fillStyle="#06392C";x.beginPath();x.roundRect(80,y+30,920,360,44);x.fill();
+  x.fillStyle="#A7E8C8";x.font="700 36px 'IBM Plex Sans Arabic',sans-serif";
+  x.fillText(head?head.label:"النتيجة",940,y+120);
+  x.fillStyle="#FFFFFF";x.font="900 92px 'IBM Plex Sans Arabic',sans-serif";
+  qtWrapText(x,head?head.text:"",940,y+240,860,110,2);
+  x.fillStyle="#4C6E60";x.font="400 34px 'IBM Plex Sans Arabic',sans-serif";
+  let ry=y+500;
+  rows.slice(1).forEach(r=>{ry=qtWrapText(x,r,1000,ry,920,52,2)+14;});
+  x.fillStyle="#046C4E";x.font="700 34px 'IBM Plex Sans Arabic',sans-serif";
+  x.fillText("احسبها بنفسك مجانًا",1000,1240);
+  x.fillStyle="#7FA294";x.font="400 30px sans-serif";x.direction="ltr";x.textAlign="left";
+  x.fillText("quicktinyv2.vercel.app/ar/tools",80,1300);
+  document.dispatchEvent(new CustomEvent("qt:share-click",{detail:{tool:form.dataset.calculator,channel:"png-card"}}));
+  cv.toBlob(blob=>{
+   if(!blob)return;
+   const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+   a.download="quicktiny-"+form.dataset.calculator+".png";a.click();
+   setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+   b.textContent="تم التنزيل ✓";setTimeout(()=>b.textContent="تنزيل بطاقة النتيجة",2200);
+  },"image/png");
+ });
+ row.appendChild(b);
+}
+function qtInitDark(){
+ let theme=null;
+ try{theme=localStorage.getItem("qt-tools-theme");}catch(e){}
+ if(theme!=="dark"&&theme!=="light"){
+  theme=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";
+ }
+ const apply=t=>{
+  document.documentElement.dataset.qtTheme=t;
+  const meta=document.querySelector('meta[name="theme-color"]');
+  if(meta)meta.content=t==="dark"?"#06231B":"#EFFAF3";
+ };
+ apply(theme);
+ const nav=document.querySelector(".qt-topnav");
+ if(nav&&!nav.querySelector(".qt-dark-btn")){
+  const b=document.createElement("button");b.type="button";b.className="qt-dark-btn";
+  const paint=()=>{b.textContent=document.documentElement.dataset.qtTheme==="dark"?"☀ فاتح":"☾ ليلي";
+   b.setAttribute("aria-pressed",document.documentElement.dataset.qtTheme==="dark"?"true":"false");};
+  paint();
+  b.addEventListener("click",()=>{
+   const next=document.documentElement.dataset.qtTheme==="dark"?"light":"dark";
+   try{localStorage.setItem("qt-tools-theme",next);}catch(e){}
+   apply(next);paint();
+  });
+  nav.appendChild(b);
+ }
+}
+function qtInitBottomNav(){
+ if(document.querySelector(".qt-bottom-nav"))return;
+ const onIndex=!!document.getElementById("qtToolSearch");
+ const nav=document.createElement("nav");nav.className="qt-bottom-nav";nav.setAttribute("aria-label","التنقل السريع");
+ nav.innerHTML='<a href="/ar"><span aria-hidden="true">⌂</span>الرئيسية</a><a href="/ar/tools"'+(onIndex?' aria-current="page"':"")+'><span aria-hidden="true">▦</span>الأدوات</a><button type="button" data-qt-nav-search><span aria-hidden="true">⌕</span>بحث</button><button type="button" data-qt-nav-fav><span aria-hidden="true">★</span>المفضلة</button>';
+ document.body.appendChild(nav);document.body.classList.add("qt-has-bottom-nav");
+ nav.querySelector("[data-qt-nav-search]").addEventListener("click",()=>{
+  const input=document.getElementById("qtToolSearch");
+  if(input){input.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>input.focus(),350);}
+  else location.href="/ar/tools#qtToolSearch";
+ });
+ nav.querySelector("[data-qt-nav-fav]").addEventListener("click",()=>{
+  if(onIndex)qtActivateFavChip();else location.href="/ar/tools?fav=1";
+ });
+ if(onIndex&&new URLSearchParams(location.search).get("fav")==="1")setTimeout(qtActivateFavChip,50);
+ if(onIndex&&location.hash==="#qtToolSearch"){
+  const input=document.getElementById("qtToolSearch");
+  if(input)setTimeout(()=>{input.scrollIntoView({block:"center"});input.focus();},300);
+ }
+}
+function qtActivateFavChip(){
+ const chips=document.querySelectorAll("#qtChips .qt-chip");
+ chips.forEach(c=>{if(c.textContent.includes("المفضلة"))c.click();});
+ const input=document.getElementById("qtToolSearch");
+ if(input)input.scrollIntoView({behavior:"smooth",block:"center"});
+}
+let qtInstallPrompt=null;
+if(typeof window!=="undefined")addEventListener("beforeinstallprompt",e=>{e.preventDefault();qtInstallPrompt=e;qtShowInstallHint();});
+function qtShowInstallHint(){
+ if(!document.getElementById("qtToolSearch"))return;
+ try{if(localStorage.getItem("qt-install-dismissed")==="1")return;}catch(e){}
+ if(document.querySelector(".qt-install-hint"))return;
+ const isIos=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ if(!qtInstallPrompt&&!isIos)return;
+ if(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)return;
+ const box=document.createElement("div");box.className="qt-install-hint";box.setAttribute("role","note");
+ box.innerHTML="<span>ثبّت QuickTiny على جوالك للوصول السريع للأدوات.</span>"+
+  (qtInstallPrompt?'<button type="button" class="qt-install-btn">تثبيت</button>':"<span class=\"qt-install-ios\">من زر المشاركة اختر «إضافة إلى الشاشة الرئيسية»</span>")+
+  '<button type="button" class="qt-install-x" aria-label="إغلاق">×</button>';
+ const search=document.querySelector(".qt-tools-search");
+ if(search)search.after(box);else document.querySelector("main").prepend(box);
+ const btn=box.querySelector(".qt-install-btn");
+ if(btn)btn.addEventListener("click",async()=>{qtInstallPrompt.prompt();await qtInstallPrompt.userChoice;box.remove();});
+ box.querySelector(".qt-install-x").addEventListener("click",()=>{
+  try{localStorage.setItem("qt-install-dismissed","1");}catch(e){}box.remove();
+ });
+}
+function qtInitPwa(){
+ if(!document.querySelector('link[rel="manifest"]')){
+  const l=document.createElement("link");l.rel="manifest";l.href="/manifest.webmanifest";document.head.appendChild(l);
+ }
+ if(!document.querySelector('meta[name="theme-color"]')){
+  const m=document.createElement("meta");m.name="theme-color";m.content="#EFFAF3";document.head.appendChild(m);
+ }
+ if("serviceWorker" in navigator&&location.protocol==="https:"){
+  navigator.serviceWorker.register("/ar/tools/sw.js",{scope:"/ar/tools/"}).catch(()=>{});
+ }
+ qtShowInstallHint();
+}
+if(typeof document!=="undefined")document.addEventListener("DOMContentLoaded",()=>{
+ qtInitDark();qtInitCountry();qtInitJourney();qtInitWhatIf();qtInitPngCard();qtInitBottomNav();qtInitPwa();
+});
