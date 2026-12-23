@@ -26,7 +26,7 @@
   "use strict";
 
   var CONFIG = {
-    GA4_MEASUREMENT_ID: "",   // <-- paste G-XXXXXXXXXX here when ready
+    GA4_MEASUREMENT_ID: "G-GGCXN4V1KQ",   // <-- paste G-XXXXXXXXXX here when ready
     ADSENSE_PUBLISHER_ID: "", // <-- paste ca-pub-XXXXXXXXXXXXXXXX here when approved
     ADSENSE_AD_SLOT: ""       // <-- optional manual ad-unit slot ID
   };
@@ -38,10 +38,12 @@
     try { if (localStorage.getItem("va-disable")) return null; } catch (x) {}
     return e;
   });
-  var vaScript = document.createElement("script");
-  vaScript.defer = true;
-  vaScript.src = "/_vercel/insights/script.js";
-  document.head.appendChild(vaScript);
+  if (!document.querySelector('script[src="/_vercel/insights/script.js"]')) {
+    var vaScript = document.createElement("script");
+    vaScript.defer = true;
+    vaScript.src = "/_vercel/insights/script.js";
+    document.head.appendChild(vaScript);
+  }
 
   /* ---- Google tag (GA4) — only when a real Measurement ID is configured ---- */
   var ga4Id = CONFIG.GA4_MEASUREMENT_ID.trim();
