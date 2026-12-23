@@ -27,7 +27,7 @@
 
   var CONFIG = {
     GA4_MEASUREMENT_ID: "G-GGCXN4V1KQ",   // <-- paste G-XXXXXXXXXX here when ready
-    ADSENSE_PUBLISHER_ID: "", // <-- paste ca-pub-XXXXXXXXXXXXXXXX here when approved
+    ADSENSE_PUBLISHER_ID: "ca-pub-9645339445683633", // AdSense code installed 2026-12-23; ads serve only after Google approval
     ADSENSE_AD_SLOT: ""       // <-- optional manual ad-unit slot ID
   };
   window.QuickTinyMeasurement = CONFIG;
@@ -67,12 +67,12 @@
   /* ---- AdSense — only when a real publisher ID is configured ---- */
   var publisherId = CONFIG.ADSENSE_PUBLISHER_ID.trim();
   if (/^ca-pub-\d+$/.test(publisherId)) {
-    var adsScript = document.createElement("script");
+    var adsScript = document.querySelector('script[src*="adsbygoogle.js"]') || document.createElement("script");
     adsScript.async = true;
     adsScript.crossOrigin = "anonymous";
     adsScript.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" +
       encodeURIComponent(publisherId);
-    document.head.appendChild(adsScript);
+    if (!adsScript.parentNode) document.head.appendChild(adsScript);
 
     var slotId = CONFIG.ADSENSE_AD_SLOT.trim();
     if (/^\d+$/.test(slotId)) {
