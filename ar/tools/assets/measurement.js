@@ -112,4 +112,16 @@
       window.dataLayer.push({ event: "tool_calculate", tool: slug });
     }
   });
+
+  /* ---- share_click event (slug + channel only, never user-entered values) ---- */
+  document.addEventListener("qt:share-click", function (event) {
+    var detail = event && event.detail;
+    if (!detail || typeof detail.tool !== "string" || typeof detail.channel !== "string") return;
+    try { window.va("event", { name: "share_click", data: { tool: detail.tool, channel: detail.channel } }); } catch (x) {}
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "share_click", { tool: detail.tool, channel: detail.channel });
+    } else if (window.dataLayer) {
+      window.dataLayer.push({ event: "share_click", tool: detail.tool, channel: detail.channel });
+    }
+  });
 })();
