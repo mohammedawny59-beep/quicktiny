@@ -1,12 +1,12 @@
 {
-  "name": "QuickTiny — Private Browser Tools",
+  "name": "QuickTiny — أدوات وحاسبات خليجية مجانية",
   "short_name": "QuickTiny",
-  "description": "Fast browser tools with Smart Actions. Process JSON, text, images and everyday data locally with no signup.",
+  "description": "60 حاسبة عربية للمال والعمل في الخليج وأدوات متصفح سريعة، بدون تسجيل وبدون رفع بيانات.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#05060f",
-  "theme_color": "#05060f",
+  "background_color": "#EFFAF3",
+  "theme_color": "#059669",
   "categories": [
     "utilities",
     "productivity",
@@ -21,6 +21,18 @@
     }
   ],
   "shortcuts": [
+    {
+      "name": "حاسبات الخليج",
+      "short_name": "الحاسبات",
+      "url": "/ar/tools?utm_source=app_shortcut",
+      "icons": [
+        {
+          "src": "/quicktiny-app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
     {
       "name": "Compress an image",
       "short_name": "Compress",
@@ -69,5 +81,7 @@
         }
       ]
     }
-  ]
+  ],
+  "lang": "ar",
+  "dir": "rtl"
 }
