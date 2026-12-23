@@ -242,12 +242,12 @@ function qtInitToolsSearch(){
   const sections=Array.from(document.querySelectorAll("main section")).filter(s=>s.querySelector(".tool-card"));
   const chipsBox=document.getElementById("qtChips");
   const status=document.getElementById("qtSearchStatus");
-  let active="";
-  const cats=["الكل",...new Set(sections.map(s=>(s.querySelector("h2")||{}).textContent).filter(Boolean))];
+  let active="";let favOnly=false;
+  const cats=["الكل","المفضلة ★",...new Set(sections.map(s=>(s.querySelector("h2")||{}).textContent).filter(Boolean))];
   cats.forEach((cat,i)=>{
     const b=document.createElement("button");b.type="button";b.className="qt-chip";b.textContent=cat;
     b.setAttribute("aria-pressed",i===0?"true":"false");
-    b.addEventListener("click",()=>{active=i===0?"":cat;
+    b.addEventListener("click",()=>{active=i<2?"":cat;favOnly=i===1;
       chipsBox.querySelectorAll(".qt-chip").forEach(c=>c.setAttribute("aria-pressed",c===b?"true":"false"));apply();});
     chipsBox.appendChild(b);
   });
@@ -257,14 +257,15 @@ function qtInitToolsSearch(){
       const title=(sec.querySelector("h2")||{}).textContent||"";
       let secShown=0;
       sec.querySelectorAll(".tool-card").forEach(card=>{
-        const ok=(!active||title===active)&&(!q||qtNorm(card.textContent).includes(q));
+        const ok=(!active||title===active)&&(!favOnly||card.dataset.qtFav==="1")&&(!q||qtNorm(card.textContent).includes(q));
         card.style.display=ok?"":"none";if(ok){shown++;secShown++;}
       });
       sec.style.display=secShown?"":"none";
     });
-    status.textContent=(q||active)?("ظهرت "+shown+" أداة"):"";
+    status.textContent=(q||active||favOnly)?("ظهرت "+shown+" أداة"):"";
   }
   input.addEventListener("input",apply);
+  window.qtRefreshToolsSearch=apply;
 }
 function qtHeadline(){
   const first=document.querySelector("[data-result-rows] .row");
@@ -314,6 +315,58 @@ function qtInitPaidBadge(){
     box.prepend(s);
   });
 }
+
+/* ---- theme C «نعناعي مشرق»: favorites, reveal, result emphasis ---- */
+function qtInitFavorites(){
+  if(!document.getElementById("qtToolSearch"))return;
+  let favs=new Set();
+  try{favs=new Set(JSON.parse(localStorage.getItem("qt-favs-v1")||"[]"));}catch(e){}
+  const save=()=>{try{localStorage.setItem("qt-favs-v1",JSON.stringify([...favs]));}catch(e){}};
+  document.querySelectorAll(".tool-card").forEach(card=>{
+    const link=card.querySelector('a[href^="/ar/tools/"]');
+    if(!link)return;
+    const key=new URL(link.href,location.origin).pathname;
+    const paint=btn=>{const on=favs.has(key);card.dataset.qtFav=on?"1":"0";btn.textContent=on?"★":"☆";btn.setAttribute("aria-pressed",on?"true":"false");btn.setAttribute("aria-label",on?"إزالة من المفضلة":"إضافة إلى المفضلة");btn.title=on?"في المفضلة":"أضف للمفضلة";};
+    const btn=document.createElement("button");
+    btn.type="button";btn.className="qt-fav-btn";paint(btn);
+    btn.addEventListener("click",()=>{
+      if(favs.has(key))favs.delete(key);else favs.add(key);
+      save();paint(btn);
+      if(window.qtRefreshToolsSearch)window.qtRefreshToolsSearch();
+    });
+    card.appendChild(btn);
+  });
+}
+function qtInitReveal(){
+  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  if(!("IntersectionObserver" in window))return;
+  const els=document.querySelectorAll(".hero,.tool-card,.qt-hr-pack,.result,.sections .card");
+  if(!els.length)return;
+  document.documentElement.classList.add("qt-reveal");
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add("qt-in");io.unobserve(en.target);}});
+  },{threshold:.08,rootMargin:"0px 0px -4% 0px"});
+  els.forEach((el,i)=>{
+    el.classList.add("qt-rv");
+    if(el.classList.contains("tool-card"))el.style.transitionDelay=((i%6)*45)+"ms";
+    io.observe(el);
+  });
+}
+function qtInitResultPop(){
+  const output=document.querySelector("[data-result-rows]");
+  if(!output||!("MutationObserver" in window))return;
+  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  let timer=null,first=true;
+  new MutationObserver(()=>{
+    if(first){first=false;return;}
+    clearTimeout(timer);
+    timer=setTimeout(()=>{
+      const strong=output.querySelector(".row strong");
+      if(!strong)return;
+      strong.classList.remove("qt-pop");void strong.offsetWidth;strong.classList.add("qt-pop");
+    },60);
+  }).observe(output,{childList:true});
+}
 if(typeof document!=="undefined")document.addEventListener("DOMContentLoaded",()=>{
-  qtInitHeader();qtInitToolsSearch();qtInitCopyResult();qtInitStickyResult();qtInitPaidBadge();
+  qtInitHeader();qtInitFavorites();qtInitToolsSearch();qtInitCopyResult();qtInitStickyResult();qtInitPaidBadge();qtInitReveal();qtInitResultPop();
 });
