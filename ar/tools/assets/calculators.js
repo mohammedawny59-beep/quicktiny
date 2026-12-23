@@ -223,3 +223,97 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
 if (typeof module !== "undefined" && module.exports) {
   module.exports = Object.assign(module.exports || {}, { qtSanitizeValue, qtApplyParams, qtBuildShareUrl, qtShareText, QT_SCENARIOS, QT_HR_PACK_TOOLS, QT_HR_PACK_URL });
 }
+
+/* ---- UX quick wins 2026-12-23 ---- */
+function qtNorm(s){return String(s||"").toLowerCase().replace(/[ً-ٰٟ]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");}
+function qtInitHeader(){
+  const header=document.querySelector("header");
+  if(!header||header.classList.contains("qt-topbar"))return;
+  header.className="qt-topbar";
+  header.innerHTML='<div class="wrap qt-topbar-in"><a class="brand" href="/ar/tools">Quick<span>Tiny</span></a><nav class="qt-topnav" aria-label="التنقل"><a href="/ar">الرئيسية العربية</a><a href="/ar/tools">كل الأدوات</a><a href="/" lang="en">English</a></nav></div>';
+  document.querySelectorAll(".related a").forEach(a=>{
+    if(/كل الأدوات (الأربعين|العشرين|الستين)/.test(a.textContent))a.textContent="كل الأدوات";
+  });
+}
+function qtInitToolsSearch(){
+  const input=document.getElementById("qtToolSearch");
+  if(!input)return;
+  const cards=Array.from(document.querySelectorAll(".tool-card"));
+  const sections=Array.from(document.querySelectorAll("main section")).filter(s=>s.querySelector(".tool-card"));
+  const chipsBox=document.getElementById("qtChips");
+  const status=document.getElementById("qtSearchStatus");
+  let active="";
+  const cats=["الكل",...new Set(sections.map(s=>(s.querySelector("h2")||{}).textContent).filter(Boolean))];
+  cats.forEach((cat,i)=>{
+    const b=document.createElement("button");b.type="button";b.className="qt-chip";b.textContent=cat;
+    b.setAttribute("aria-pressed",i===0?"true":"false");
+    b.addEventListener("click",()=>{active=i===0?"":cat;
+      chipsBox.querySelectorAll(".qt-chip").forEach(c=>c.setAttribute("aria-pressed",c===b?"true":"false"));apply();});
+    chipsBox.appendChild(b);
+  });
+  function apply(){
+    const q=qtNorm(input.value.trim());let shown=0;
+    sections.forEach(sec=>{
+      const title=(sec.querySelector("h2")||{}).textContent||"";
+      let secShown=0;
+      sec.querySelectorAll(".tool-card").forEach(card=>{
+        const ok=(!active||title===active)&&(!q||qtNorm(card.textContent).includes(q));
+        card.style.display=ok?"":"none";if(ok){shown++;secShown++;}
+      });
+      sec.style.display=secShown?"":"none";
+    });
+    status.textContent=(q||active)?("ظهرت "+shown+" أداة"):"";
+  }
+  input.addEventListener("input",apply);
+}
+function qtHeadline(){
+  const first=document.querySelector("[data-result-rows] .row");
+  return first?first.textContent.replace(/\s+/g," ").trim():"";
+}
+function qtInitCopyResult(){
+  const form=document.querySelector("[data-calculator]");const row=document.querySelector(".qt-share-row");
+  if(!form||!row||row.querySelector('[data-channel="copy-result"]'))return;
+  const b=document.createElement("button");b.type="button";b.className="qt-share-btn";
+  b.dataset.channel="copy-result";b.textContent="نسخ النتيجة";
+  b.addEventListener("click",async()=>{
+    const title=(document.querySelector("h1")||{}).textContent||document.title;
+    const text=title+": "+qtHeadline();
+    try{await navigator.clipboard.writeText(text);b.textContent="نُسخت ✅";setTimeout(()=>b.textContent="نسخ النتيجة",2000);}
+    catch(e){b.textContent=text;}
+  });
+  row.appendChild(b);
+}
+function qtInitStickyResult(){
+  const form=document.querySelector("[data-calculator]");const result=document.querySelector(".result");
+  if(!form||!result||document.querySelector(".qt-sticky-result"))return;
+  const bar=document.createElement("div");bar.className="qt-sticky-result";
+  const txt=document.createElement("span");txt.className="qt-sticky-result-text";
+  const btn=document.createElement("button");btn.type="button";btn.textContent="مشاركة";
+  btn.addEventListener("click",()=>{
+    const url=qtBuildShareUrl(form,location.href);
+    const title=(document.querySelector("h1")||{}).textContent||document.title;
+    const text=qtShareText(title,qtHeadline(),url);
+    document.dispatchEvent(new CustomEvent("qt:share-click",{detail:{tool:form.dataset.calculator,channel:"sticky"}}));
+    if(navigator.share){navigator.share({title,text,url}).catch(()=>{});}
+    else window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank","noopener");
+  });
+  bar.append(txt,btn);document.body.appendChild(bar);document.body.classList.add("qt-has-sticky");
+  let resultVisible=true;
+  const update=()=>{txt.textContent=qtHeadline();bar.classList.toggle("qt-show",!resultVisible&&!!txt.textContent);};
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(es=>{resultVisible=es[0].isIntersecting;update();}).observe(result);
+  }
+  form.addEventListener("input",()=>setTimeout(update,0));
+  form.addEventListener("change",()=>setTimeout(update,0));
+  setTimeout(update,300);
+}
+function qtInitPaidBadge(){
+  document.querySelectorAll(".qt-hr-pack").forEach(box=>{
+    if(box.querySelector(".qt-paid-badge"))return;
+    const s=document.createElement("span");s.className="qt-paid-badge";s.textContent="منتج مدفوع · $29";
+    box.prepend(s);
+  });
+}
+if(typeof document!=="undefined")document.addEventListener("DOMContentLoaded",()=>{
+  qtInitHeader();qtInitToolsSearch();qtInitCopyResult();qtInitStickyResult();qtInitPaidBadge();
+});
