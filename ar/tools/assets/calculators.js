@@ -66,6 +66,125 @@ const Calculators={
 "currency-converter":v=>{const gross=money(v.amount)*Math.max(0,n(v.rate));const fees=gross*pct(v.feeRate);return[["المبلغ الصافي بعد الرسوم",gross-fees,"money"],["المبلغ المحول قبل الرسوم",gross,"money"],["قيمة الرسوم وفرق السعر",fees,"money"],["سعر الصرف الفعلي بعد الرسوم",money(v.amount)?(gross-fees)/money(v.amount):0,"number"]]}
 };
 function formatValue(value,type,currency){if(type&&type.startsWith("text:"))return type.slice(5);const formatted=new Intl.NumberFormat("ar",{maximumFractionDigits:2}).format(n(value));if(type==="money")return formatted+" "+currency;if(type==="percent")return formatted+"٪";if(type==="grams")return formatted+" غرام";return formatted}
-function initCalculator(){const form=document.querySelector("[data-calculator]");if(!form)return;const tool=form.dataset.calculator;const output=document.querySelector("[data-result-rows]");const currency=form.dataset.currency||"";const run=()=>{const values={};new FormData(form).forEach((value,key)=>values[key]=value);const rows=Calculators[tool](values);output.innerHTML=rows.map(([label,value,type])=>`<div class="row"><span>${label}</span><strong>${formatValue(value,type,currency)}</strong></div>`).join("")};let measured=false;const interact=()=>{run();if(!measured){measured=true;document.dispatchEvent(new CustomEvent("qt:tool-calculate",{detail:{tool}}))}};form.addEventListener("input",interact);form.addEventListener("change",interact);run()}
+function initCalculator(){const form=document.querySelector("[data-calculator]");if(!form)return;const tool=form.dataset.calculator;const output=document.querySelector("[data-result-rows]");const currency=form.dataset.currency||"";const run=()=>{const values={};new FormData(form).forEach((value,key)=>values[key]=value);const rows=Calculators[tool](values);output.innerHTML=rows.map(([label,value,type])=>`<div class="row"><span>${label}</span><strong>${formatValue(value,type,currency)}</strong></div>`).join("")};let measured=false;const interact=()=>{run();if(!measured){measured=true;document.dispatchEvent(new CustomEvent("qt:tool-calculate",{detail:{tool}}))}};form.addEventListener("input",interact);form.addEventListener("change",interact);qtApplyParams(form,typeof location!=="undefined"?location.search:"");run()}
 if(typeof document!=="undefined")document.addEventListener("DOMContentLoaded",initCalculator);
 if(typeof module!=="undefined"&&module.exports)module.exports={Calculators,amortizing};
+
+/* ---- QuickTiny share engine: pre-filled share links + result share card ----
+ * Privacy: inputs travel only inside the link the user chooses to share.
+ * Analytics receives share_click with tool slug + channel only, never values.
+ */
+const QT_SCENARIOS = {"kuwait-end-of-service": [["kuwait-end-of-service-salary-500-10-years", "كم مكافأة نهاية الخدمة في الكويت إذا راتبي 500 دينار وخدمتي 10 سنوات؟"], ["kuwait-end-of-service-salary-1000-5-years-resign", "كم مكافأة نهاية الخدمة في الكويت إذا راتبي 1000 دينار واستقلت بعد 5 سنوات؟"]], "saudi-end-of-service": [["saudi-end-of-service-salary-6000-7-years", "كم مكافأة نهاية الخدمة في السعودية إذا راتبي 6000 ريال وخدمتي 7 سنوات؟"], ["saudi-end-of-service-salary-10000-3-years-resign", "كم مكافأة نهاية الخدمة في السعودية إذا راتبي 10000 ريال واستقلت بعد 3 سنوات؟"]], "uae-end-of-service": [["uae-end-of-service-basic-8000-6-years", "كم مكافأة نهاية الخدمة في الإمارات إذا راتبي الأساسي 8000 درهم وخدمتي 6 سنوات؟"], ["uae-end-of-service-basic-5000-2-years", "كم مكافأة نهاية الخدمة في الإمارات إذا راتبي الأساسي 5000 درهم وخدمتي سنتان؟"]], "qatar-end-of-service": [["qatar-end-of-service-basic-7000-4-years", "كم مكافأة نهاية الخدمة في قطر إذا راتبي الأساسي 7000 ريال وخدمتي 4 سنوات؟"]], "car-finance": [["car-finance-90000-5-years", "كم قسط سيارة سعرها 90000 على 5 سنوات؟"], ["car-finance-60000-4-years", "كم قسط سيارة سعرها 60000 على 4 سنوات؟"]], "mortgage": [["mortgage-800000-25-years", "كم قسط تمويل عقاري لعقار سعره 800000 على 25 سنة؟"], ["mortgage-500000-20-years", "كم قسط تمويل عقاري لعقار سعره 500000 على 20 سنة؟"]], "loan-installment": [["loan-100000-5-years", "كم قسط قرض 100000 على 5 سنوات؟"]], "zakat-money": [["zakat-on-100000", "كم زكاة 100000 إذا بلغت النصاب وحال عليها الحول؟"]], "zakat-gold": [["zakat-gold-100-grams-21-karat", "كم زكاة 100 غرام ذهب عيار 21؟"]], "saudi-overtime": [["saudi-overtime-basic-6000-20-hours", "كم أجر 20 ساعة عمل إضافي إذا راتبي الأساسي 6000 ريال في السعودية؟"]], "kuwait-overtime": [["kuwait-overtime-salary-800-30-hours", "كم أجر 30 ساعة عمل إضافي إذا راتبي 800 دينار في الكويت؟"]], "rent-affordability": [["rent-affordability-income-15000-rent-4500", "هل إيجار 4500 مناسب إذا دخلي الشهري 15000؟"]], "compound-investment": [["compound-investment-1000-monthly-10-years", "كم يصبح استثمار 1000 شهريًا بعد 10 سنوات؟"]], "savings-goal": [["savings-goal-100000-3-years", "كم أدخر شهريًا لأصل إلى 100000 خلال 3 سنوات؟"]], "credit-card-payoff": [["credit-card-payoff-20000-payment-1000", "كم شهرًا أحتاج لسداد بطاقة ائتمان رصيدها 20000 بدفعة 1000 شهريًا؟"]], "debt-payoff": [["debt-payoff-50000-payment-1500", "كم شهرًا أحتاج لسداد دين 50000 بقسط 1500 شهريًا؟"]], "vat-gulf": [["vat-15-percent-on-1000", "كم ضريبة القيمة المضافة 15٪ على مبلغ 1000؟"]], "gold-value": [["gold-value-50-grams-21-karat", "كم قيمة 50 غرام ذهب عيار 21؟"]], "annual-leave-payout": [["annual-leave-payout-salary-9000-15-days", "كم بدل 15 يوم إجازة سنوية غير مستخدمة إذا راتبي 9000؟"]], "net-salary": [["net-salary-gross-12000", "كم صافي راتب أساسي 12000 مع بدلات 2000؟"]], "ecommerce-profit-per-order": [["ecommerce-profit-price-199", "كم ربح طلب متجر إلكتروني سعره 199؟"]], "profit-margin": [["profit-margin-cost-80-price-120", "كم هامش الربح إذا اشتريت بـ80 وبعت بـ120؟"]], "break-even": [["break-even-fixed-20000", "كم وحدة أبيع لأغطي تكاليف ثابتة 20000 شهريًا؟"]], "youtube-earnings-estimator": [["youtube-100000-views-earnings", "كم أرباح 100000 مشاهدة يوتيوب شهريًا؟"]], "freelancer-hourly-rate": [["freelancer-hourly-rate-income-15000", "كم سعر ساعة العمل الحر إذا أستهدف دخلًا شهريًا 15000؟"]]};
+function qtSanitizeValue(field, raw) {
+  if (raw == null) return null;
+  const value = String(raw).slice(0, 32).trim();
+  if (!value) return null;
+  if (field.tagName === "SELECT") {
+    return Array.from(field.options).some(o => o.value === value) ? value : null;
+  }
+  if (field.type === "date") {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+    const d = new Date(value + "T00:00:00Z");
+    return Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== value ? null : value;
+  }
+  if (!/^-?\d+(\.\d+)?$/.test(value)) return null;
+  const num = Number(value);
+  if (!Number.isFinite(num) || Math.abs(num) > 1e15) return null;
+  const min = field.min === "" ? null : Number(field.min);
+  const max = field.max === "" ? null : Number(field.max);
+  if (min != null && Number.isFinite(min) && num < min) return null;
+  if (max != null && Number.isFinite(max) && num > max) return null;
+  return value;
+}
+function qtApplyParams(form, search) {
+  const params = new URLSearchParams(search || "");
+  let applied = 0;
+  form.querySelectorAll("input[name],select[name]").forEach(field => {
+    if (!params.has(field.name)) return;
+    const clean = qtSanitizeValue(field, params.get(field.name));
+    if (clean != null) { field.value = clean; applied++; }
+  });
+  return applied;
+}
+function qtBuildShareUrl(form, baseUrl) {
+  const url = new URL(baseUrl);
+  url.search = "";
+  form.querySelectorAll("input[name],select[name]").forEach(field => {
+    const clean = qtSanitizeValue(field, field.value);
+    if (clean != null) url.searchParams.set(field.name, clean);
+  });
+  return url.toString();
+}
+function qtShareText(toolTitle, headline, url) {
+  return toolTitle + ": " + headline + "\nاحسبها بنفسك: " + url;
+}
+function qtInitShare() {
+  const form = document.querySelector("[data-calculator]");
+  const resultCard = document.querySelector(".result");
+  if (!form || !resultCard) return;
+  const tool = form.dataset.calculator;
+  const title = (document.querySelector("h1") || {}).textContent || document.title;
+  const box = document.createElement("div");
+  box.className = "qt-share";
+  const heading = document.createElement("p");
+  heading.className = "qt-share-title";
+  heading.textContent = "شارك نتيجتك — الرابط يفتح الأداة بنفس أرقامك";
+  const row = document.createElement("div");
+  row.className = "qt-share-row";
+  const mkBtn = (label, channel) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "qt-share-btn"; b.textContent = label;
+    b.dataset.channel = channel;
+    return b;
+  };
+  const waBtn = mkBtn("واتساب", "whatsapp");
+  const nativeBtn = mkBtn("مشاركة", "native");
+  const copyBtn = mkBtn("نسخ الرابط", "copy");
+  row.append(waBtn, nativeBtn, copyBtn);
+  const status = document.createElement("p");
+  status.className = "qt-share-status"; status.setAttribute("aria-live", "polite");
+  box.append(heading, row, status);
+  resultCard.appendChild(box);
+  const headline = () => {
+    const first = document.querySelector("[data-result-rows] .row");
+    return first ? first.textContent.replace(/\s+/g, " ").trim() : "";
+  };
+  const track = channel => document.dispatchEvent(
+    new CustomEvent("qt:share-click", { detail: { tool, channel } }));
+  waBtn.addEventListener("click", () => {
+    track("whatsapp");
+    const url = qtBuildShareUrl(form, location.href);
+    window.open("https://wa.me/?text=" + encodeURIComponent(qtShareText(title, headline(), url)), "_blank", "noopener");
+  });
+  nativeBtn.addEventListener("click", async () => {
+    track("native");
+    const url = qtBuildShareUrl(form, location.href);
+    const text = qtShareText(title, headline(), url);
+    if (navigator.share) {
+      try { await navigator.share({ title, text, url }); } catch (e) { /* user cancelled */ }
+    } else {
+      try { await navigator.clipboard.writeText(text); status.textContent = "نُسخ نص المشاركة والرابط ✅"; }
+      catch (e) { status.textContent = url; }
+    }
+  });
+  copyBtn.addEventListener("click", async () => {
+    track("copy");
+    const url = qtBuildShareUrl(form, location.href);
+    try { await navigator.clipboard.writeText(url); status.textContent = "نُسخ الرابط ✅"; }
+    catch (e) { status.textContent = url; }
+  });
+  const scenarios = QT_SCENARIOS[tool];
+  const related = document.querySelector(".related");
+  if (scenarios && related) {
+    const base = location.pathname.includes("/ar/tools/") ? "/ar/tools/scenarios/" : "../scenarios/";
+    scenarios.forEach(([slug, label]) => {
+      const a = document.createElement("a");
+      a.href = base + slug; a.textContent = label;
+      related.appendChild(a);
+    });
+  }
+}
+if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded", qtInitShare);
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = Object.assign(module.exports || {}, { qtSanitizeValue, qtApplyParams, qtBuildShareUrl, qtShareText, QT_SCENARIOS });
+}
