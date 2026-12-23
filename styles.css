@@ -856,3 +856,19 @@ html[dir=rtl] .ch-feats{padding:0 18px 0 0}
 .ch-wide>span:nth-child(2){flex:1;min-width:0}.ch-wide>span>span{font-size:13px;color:var(--muted);line-height:1.45}
 .ch-wide .go-ico{width:16px;height:16px;flex:none;color:var(--muted)}html[dir=rtl] .ch-wide .go-ico{transform:scaleX(-1)}
 /* /creator-hub */
+
+/* ---- Phase 2 theme C «نعناعي مشرق» frame for homepages (/ and /ar) ---- */
+body.qt-mint-home{--radius:18px;--radius-lg:26px}
+html[data-theme="light"] body.qt-mint-home{--bg:#EFFAF3;--bg-soft:#DFF3E6;--card:#ffffff;--card-solid:#ffffff;--card-hover:#F4FCF7;--line:#D2EBDB;--line-strong:#AFDCC2;--text:#0B2B21;--text-dim:#33584A;--muted:#4C6E60;--accent:#059669;--accent-hover:#046C4E;--accent-dim:rgba(5,150,105,.12);--accent-2:#FF7A59;--cyan:#0E9F76;--grad:linear-gradient(135deg,#059669,#0E9F76);--grad-text:linear-gradient(90deg,#046C4E,#059669);--glow:0 18px 44px -20px rgba(6,57,44,.4)}
+html[data-theme="dark"] body.qt-mint-home{--bg:#06231B;--bg-soft:#0B3529;--card:#0B3529;--card-solid:#0B3529;--card-hover:#0E4232;--line:#14503D;--line-strong:#1D6B52;--text:#EAFBF2;--text-dim:#C4E6D5;--muted:#A7CDBB;--accent:#10B981;--accent-hover:#34D399;--accent-dim:rgba(16,185,129,.16);--accent-2:#FF8A6B;--cyan:#34D399;--grad:linear-gradient(135deg,#059669,#10B981);--grad-text:linear-gradient(90deg,#6EE7B7,#34D399)}
+body.qt-mint-home .site-header{background:color-mix(in srgb,var(--bg) 88%,transparent);border-bottom:1px solid var(--line)}
+body.qt-mint-home .logo .dot{color:var(--accent-2)}
+body.qt-mint-home .hero h1{letter-spacing:-.02em}
+body.qt-mint-home .btn{border-radius:999px;background:var(--accent);box-shadow:0 14px 30px -14px rgba(5,150,105,.55)}
+body.qt-mint-home .btn:hover{background:var(--accent-hover)}
+body.qt-mint-home .btn-secondary,body.qt-mint-home .chip{border-radius:999px}
+body.qt-mint-home .tool-card,body.qt-mint-home .stat{border-radius:26px}
+body.qt-mint-home .eyebrow{color:var(--accent-hover)}
+body.qt-mint-home .eyebrow::before{background:var(--accent-2);box-shadow:none}
+body.qt-mint-home .aurora{opacity:.55}
+@media(prefers-reduced-motion:reduce){body.qt-mint-home .hero-enter{animation:none!important}}
