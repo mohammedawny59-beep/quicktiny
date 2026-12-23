@@ -113,6 +113,20 @@
     }
   });
 
+  /* ---- hr_pack_click event (tool slug only, never user-entered values) ---- */
+  document.addEventListener("click", function (event) {
+    var link = event.target && event.target.closest ? event.target.closest("a[data-qt-hr-pack]") : null;
+    if (!link) return;
+    var slug = link.getAttribute("data-qt-hr-pack");
+    if (!slug) return;
+    try { window.va("event", { name: "hr_pack_click", data: { tool: slug } }); } catch (x) {}
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "hr_pack_click", { tool: slug });
+    } else if (window.dataLayer) {
+      window.dataLayer.push({ event: "hr_pack_click", tool: slug });
+    }
+  });
+
   /* ---- share_click event (slug + channel only, never user-entered values) ---- */
   document.addEventListener("qt:share-click", function (event) {
     var detail = event && event.detail;

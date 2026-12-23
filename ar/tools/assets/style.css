@@ -28,3 +28,8 @@ footer{padding:26px 0 42px;color:var(--muted);border-top:1px solid var(--line)}
 .scenario-answer{font-size:1.25rem;font-weight:900}
 .scenario-cta{display:inline-block;background:var(--brand);color:#fff;border-radius:999px;padding:12px 22px;font-weight:900;margin:10px 0}
 .scenario-cta:hover{text-decoration:none;filter:brightness(1.08)}
+
+.qt-hr-pack{display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between;background:linear-gradient(145deg,#eef2ff,#ecfeff);border:1px solid var(--line);border-radius:20px;padding:20px 22px;margin:0 0 24px;box-shadow:0 12px 32px rgba(20,33,61,.06)}
+.qt-hr-pack-text{margin:0;font-weight:800;flex:1 1 320px}
+.qt-hr-pack-btn{background:var(--brand);color:#fff;border-radius:999px;padding:12px 24px;font-weight:900;white-space:nowrap}
+.qt-hr-pack-btn:hover{text-decoration:none;filter:brightness(1.08)}

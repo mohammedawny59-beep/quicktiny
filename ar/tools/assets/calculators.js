@@ -185,6 +185,41 @@ function qtInitShare() {
   }
 }
 if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded", qtInitShare);
+
+/* ---- QuickTiny HR pack sales banner (HR/payroll tools only) ---- */
+const QT_HR_PACK_URL = "https://payhip.com/b/dzT72";
+const QT_HR_PACK_TOOLS = new Set([
+  "saudi-end-of-service","uae-end-of-service","kuwait-end-of-service",
+  "qatar-end-of-service","oman-end-of-service","bahrain-end-of-service",
+  "saudi-overtime","kuwait-overtime","uae-overtime",
+  "annual-leave-payout","annual-leave-accrual","sick-leave-pay",
+  "net-salary","saudi-gosi-net-salary","salary-converter",
+  "employee-total-cost","notice-period-last-day","probation-end-date"
+]);
+function qtInitHrPack() {
+  const form = document.querySelector("[data-calculator]");
+  if (!form) return;
+  const tool = form.dataset.calculator;
+  if (!QT_HR_PACK_TOOLS.has(tool)) return;
+  if (document.querySelector(".qt-hr-pack")) return;
+  const box = document.createElement("aside");
+  box.className = "qt-hr-pack";
+  const text = document.createElement("p");
+  text.className = "qt-hr-pack-text";
+  text.textContent = "تدير رواتب شركة؟ حزمة HR خليجية جاهزة — رواتب ونهاية خدمة 6 دول وإجازات في ملف Excel واحد بمعادلات جاهزة. $29 دفعة واحدة";
+  const btn = document.createElement("a");
+  btn.className = "qt-hr-pack-btn";
+  btn.href = QT_HR_PACK_URL;
+  btn.target = "_blank";
+  btn.rel = "noopener";
+  btn.dataset.qtHrPack = tool;
+  btn.textContent = "احصل على الحزمة";
+  box.append(text, btn);
+  const layout = document.querySelector(".layout");
+  if (layout && layout.parentNode) layout.after(box);
+  else (document.querySelector("main") || document.body).appendChild(box);
+}
+if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded", qtInitHrPack);
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = Object.assign(module.exports || {}, { qtSanitizeValue, qtApplyParams, qtBuildShareUrl, qtShareText, QT_SCENARIOS });
+  module.exports = Object.assign(module.exports || {}, { qtSanitizeValue, qtApplyParams, qtBuildShareUrl, qtShareText, QT_SCENARIOS, QT_HR_PACK_TOOLS, QT_HR_PACK_URL });
 }
