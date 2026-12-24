@@ -119,7 +119,7 @@ var fl=document.createElement("div");fl.className="qt-mode-float";fl.appendChild
 
 /* UX principles layer 2026-12-24 */
 (function(){try{if(window.__qtUxLoad)return;window.__qtUxLoad=1;
-var l=document.createElement("link");l.rel="stylesheet";l.href="/assets/qt-ux.css?v=ux20261224premium2";document.head.appendChild(l);
-var s=document.createElement("script");s.src="/assets/qt-ux.js?v=ux20261224premium2";s.defer=true;
+var l=document.createElement("link");l.rel="stylesheet";l.href="/assets/qt-ux.css?v=unify20261224d";document.head.appendChild(l);
+var s=document.createElement("script");s.src="/assets/qt-ux.js?v=unify20261224d";s.defer=true;
 document.body?document.body.appendChild(s):document.addEventListener("DOMContentLoaded",function(){document.body.appendChild(s)});
 }catch(e){}})();
