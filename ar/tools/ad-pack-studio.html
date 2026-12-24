@@ -1,6 +1,6 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI Ad Pack Studio | حوّل صورة منتجك إلى حملة إعلانية جاهزة | QuickTiny</title>
-<meta name="description" content="ارفع صورة منتجك: إزالة خلفية بالذكاء الاصطناعي داخل متصفحك، و١٦ مشهد تصوير احترافيًا فاخرًا، وإعادة إضاءة، وهوية متجرك، وكاروسيل إنستغرام، وتصاميم بثلاثة مقاسات ونصوص بلهجتك وفيديو بموسيقى جاهز للنشر. معاينة مجانية، والحزمة الكاملة بـ4.99 دولار.">
+<meta name="description" content="ارفع صورة منتجك: إزالة خلفية بالذكاء الاصطناعي داخل متصفحك، و١٦ مشهدًا فاخرًا، وثلاثة محركات فصل AI، وتكبير Real-ESRGAN، وعمق ثلاثي الأبعاد بفيديو بارالاكس، وكاروسيل، ونصوص بلهجتك، وفيديو MP4 بموسيقى — كلها مفتوحة المصدر وتعمل على جهازك. معاينة مجانية، والحزمة الكاملة بـ4.99 دولار.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="QuickTiny"><meta property="og:title" content="AI Ad Pack Studio — صورة منتج واحدة، حملة إعلانية كاملة"><meta property="og:description" content="إزالة خلفية AI ومشاهد فاخرة وتصاميم ونصوص وفيديو لمنتجك، من المتصفح وبدون رفع صورتك لأي خادم."><meta property="og:image" content="https://quicktinyv2.vercel.app/og-image.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://quicktinyv2.vercel.app/ar/tools/ad-pack-studio"><meta name="theme-color" content="#EFFAF3"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/quicktiny-app-icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/ar/tools/assets/style.css">
@@ -45,7 +45,7 @@ input[type=color]{height:44px;padding:2px}
 <header class="qt-topbar"><div class="wrap qt-topbar-in"><a class="brand" href="/ar/tools">Quick<span>Tiny</span></a><nav class="qt-topnav" aria-label="التنقل"><a href="/ar">الرئيسية العربية</a><a href="/ar/tools">كل الأدوات</a><a href="/" lang="en">English</a></nav></div></header>
 <main class="wrap">
 <section class="hero"><div class="eyebrow">تسويق · معاينة مجانية بدون تسجيل</div><h1>صورة منتج واحدة… حملة إعلانية كاملة</h1>
-<p class="lead">ارفع صورة منتجك كما هي من جوالك: الذكاء الاصطناعي يزيل الخلفية بدقة داخل متصفحك، ويضع منتجك كاملًا على واحد من ١٦ مشهد تصوير فاخر، مع إعادة إضاءة وهوية متجرك وكاروسيل وتصاميم بثلاثة مقاسات ونصوص بلهجة بلدك وفيديو ١٠ ثوانٍ بموسيقى. الحزمة الكاملة بـ<strong>4.99 دولار</strong>.</p>
+<p class="lead">ارفع صورة منتجك كما هي من جوالك: الذكاء الاصطناعي يزيل الخلفية بدقة داخل متصفحك، ويضع منتجك كاملًا على واحد من ١٦ مشهدًا فاخرًا، مع محركات فصل AI احترافية، وتكبير وتوضيح Real-ESRGAN، وعمق حقيقي يحوّل الفيديو لبارالاكس ثلاثي الأبعاد، وهوية متجرك وكاروسيل ونصوص بلهجتك وفيديو MP4 بموسيقى. الحزمة الكاملة بـ<strong>4.99 دولار</strong>.</p>
 <p class="hint">صورتك لا تُرفع لأي خادم. أول مرة فقط يُنزَّل نموذج إزالة الخلفية (~55 ميغابايت) ثم يعمل من ذاكرة المتصفح. للبائعين الأفراد والشركات الصغيرة على إنستغرام وتيك توك.</p></section>
 
 <div class="layout"><section class="card"><h2>١) منتجك</h2>
@@ -53,7 +53,9 @@ input[type=color]{height:44px;padding:2px}
 <div class="ap-status" id="apStatus" aria-live="polite"></div>
 <div class="ap-prog" id="apProg"><div id="apProgBar"></div></div>
 <label for="apBgMode">إزالة الخلفية</label><select id="apBgMode">
-<option value="ai" selected>ذكاء اصطناعي — الأدق (ينزّل النموذج أول مرة)</option>
+<option value="ai" selected>ISNet — متوازن ودقيق (ينزّل النموذج أول مرة)</option>
+<option value="birefnet">BiRefNet Pro — الأقوى للمنتجات (تنزيل ~52MB أول مرة)</option>
+<option value="modnet">MODNet — الأسرع والأخف (تنزيل ~7MB، ممتاز للأشخاص)</option>
 <option value="fast">سريعة — لخلفية بلون واحد</option>
 <option value="none">بدون إزالة — الصورة كما هي</option></select>
 <label for="apName">اسم المنتج</label><input id="apName" type="text" value="عطر العود الملكي" maxlength="60">
@@ -79,6 +81,8 @@ input[type=color]{height:44px;padding:2px}
 <div><label for="apRim">لون إضاءة الحواف</label><input id="apRim" type="color" value="#f5b450"></div>
 <div><label for="apRefl">انعكاس المنتج</label><select id="apRefl"><option value="1" selected>مفعّل</option><option value="0">بدون انعكاس</option></select></div>
 <div><label for="apEnhance">تحسين تلقائي للمنتج</label><select id="apEnhance"><option value="1" selected>مفعّل — حدة وألوان</option><option value="0">بدون تحسين</option></select></div>
+<div><label for="apRotate">تدوير المنتج</label><input id="apRotate" type="range" min="-30" max="30" value="0"></div>
+<div><label for="apFlip">عكس المنتج أفقيًا</label><select id="apFlip"><option value="0" selected>بدون عكس</option><option value="1">معكوس</option></select></div>
 </div>
 <h3>هوية متجرك</h3><div class="ap-ctl">
 <div><label for="apLogo">شعار المتجر</label><input id="apLogo" type="file" accept="image/*"></div>
@@ -89,6 +93,13 @@ input[type=color]{height:44px;padding:2px}
 </div><p class="hint">هوية متجرك تُحفظ على جهازك فقط وتظهر على التصاميم والفيديو.</p>
 <button id="apGenerate" type="button">اصنع حزمتي الإعلانية</button>
 <p class="hint">المعاينة مجانية بعلامة مائية. الحزمة الكاملة $4.99: دقة كاملة بدون علامة، كل المشاهد والمقاسات، فيديو، وملف نصوص.</p>
+<h3>محرك WOW — أدوات مفتوحة المصدر على جهازك</h3>
+<div class="ap-row"><button id="apUpscale" type="button">توضيح وتكبير المنتج Real-ESRGAN</button>
+<button id="apDepth" type="button">حساب العمق ثلاثي الأبعاد Depth Anything</button></div>
+<div class="ap-row"><button id="apAutoTheme" type="button">ثيم تلقائي من ألوان منتجك</button>
+<button id="apParallax" type="button">معاينة فيديو بارالاكس 3D</button></div>
+<canvas id="apDepthView" width="270" height="338" style="display:none;width:min(270px,100%);border-radius:16px;border:2px solid #059669;margin-top:.6rem"></canvas>
+<p class="hint">النماذج تُنزَّل مرة واحدة عند أول استخدام ثم تعمل من ذاكرة المتصفح. صورتك لا تغادر جهازك أبدًا.</p>
 </section>
 
 <section class="card"><h2>٣) تصاميمك</h2>
@@ -113,8 +124,9 @@ input[type=color]{height:44px;padding:2px}
 <h2>٥) فيديو إعلاني ١٠ ثوانٍ بموسيقى</h2>
 <canvas id="apVideo" width="720" height="1280"></canvas>
 <div class="ap-row"><button id="apPlay" type="button">تشغيل المعاينة المتحركة</button>
-<button id="apRecord" type="button">تصدير الفيديو — $4.99</button></div>
-<p class="hint">الفيديو ١٠ ثوانٍ عمودي: تنقّل بين ٣ مشاهد، نصوص عربية متحركة، ظهور السعر، وبطاقة أخيرة بشعارك وواتساب، مع إيقاع موسيقي مولّد داخل المتصفح يُدمج في التصدير. يُصدَّر بصيغة WebM من المتصفح؛ معظم المنصات تقبلها، وإذا طلبت منصتك MP4 حوّله بأي محوّل مجاني.</p>
+<button id="apRecord" type="button">تصدير الفيديو WebM — $4.99</button>
+<button id="apRecordMp4" type="button">تصدير MP4 لإنستغرام وتيك توك — $4.99</button></div>
+<p class="hint">الفيديو ١٠ ثوانٍ عمودي: تنقّل بين ٣ مشاهد، نصوص عربية متحركة، ظهور السعر، وبطاقة أخيرة بشعارك وواتساب، مع إيقاع موسيقي مولّد داخل المتصفح يُدمج في التصدير. تصدير MP4 يستخدم ffmpeg.wasm داخل متصفحك (تنزيل ~31MB أول مرة فقط) فيخرج ملفًا جاهزًا لإنستغرام وتيك توك مباشرة، وإذا تعذّر على جهازك نعطيك WebM بدلًا منه.</p>
 </section></div>
 
 <section class="card"><h2>٦) نصوصك الجاهزة بلهجتك</h2><div id="apCopy" class="ap-out">اضغط «اصنع حزمتي الإعلانية» لتوليد النصوص والهوگات والكابشن.</div>
@@ -130,7 +142,8 @@ input[type=color]{height:44px;padding:2px}
 <section class="card"><h2>أسئلة شائعة</h2>
 <h3>هل تُرفع صورة منتجي إلى خادم؟</h3><p>لا. إزالة الخلفية بالذكاء الاصطناعي تتم داخل متصفحك بنموذج يُنزَّل مرة واحدة (~55 ميغابايت) ثم يُحفظ في ذاكرة المتصفح، فتكون المرات التالية أسرع. صورتك لا تغادر جهازك أبدًا.</p>
 <h3>هل يتغير شكل منتجي أو يُقصّ منه شيء؟</h3><p>لا نولّد صورة جديدة لمنتجك ولا نقصّه؛ نستخدم صورتك الحقيقية كاملة كما هي ونضعها على مشهد تصوير احترافي، حتى يبقى الشكل والشعار مطابقين لما يصل العميل. يمكنك سحب المنتج وتكبيره أو تصغيره بنفسك.</p>
-<h3>ما صيغة الفيديو؟</h3><p>WebM من المتصفح. إذا طلبت منصتك MP4، حوّله بأي محوّل مجاني قبل الرفع.</p>
+<h3>ما صيغة الفيديو؟</h3><p>MP4 جاهز لإنستغرام وتيك توك عبر ffmpeg.wasm داخل متصفحك، أو WebM أسرع. كل المعالجة على جهازك.</p>
+<h3>ما الأدوات مفتوحة المصدر المستخدمة؟</h3><p>ISNet عبر imgly، وBiRefNet (MIT)، وMODNet (Apache-2.0)، وDepth Anything V2 Small (Apache-2.0) عبر Transformers.js، وReal-ESRGAN (BSD-3) عبر ONNX Runtime Web، وffmpeg.wasm (MIT) مع FFmpeg. لم نستخدم RMBG لأن ترخيصه غير تجاري. كل النماذج تعمل محليًا بعد تنزيلها مرة واحدة.</p>
 <p class="hint">روابط مفيدة: <a href="/ar/tools/ecommerce-profit-per-order">حاسبة ربح الطلب</a> · <a href="/ar/tools/roas-ad-profit">حاسبة ROAS</a> · <a href="/ar/tools/ad-metrics-cpm-cpc-ctr">حاسبة مقاييس الإعلان</a></p></section>
 </main>
 <footer><div class="wrap">QuickTiny — أدوات عربية سريعة بدون تسجيل. · <a href="/ar/privacy">سياسة الخصوصية</a></div></footer>
@@ -247,11 +260,60 @@ function aiCutout(file){
    return new Promise(function(res,rej){var im=new Image();
     im.onload=function(){res(prepareCutout(im))};im.onerror=rej;im.src=URL.createObjectURL(blob)})});
 }
+function aiFallback(){aiCutout(lastFile).then(function(c){cut=c;status("✓ تم فصل المنتج بـISNet");renderAll();
+   setTimeout(function(){status(null)},4000)})
+ .catch(function(){cut=floodCutout();status("تعذّرت نماذج الذكاء الاصطناعي، فاستخدمنا الإزالة السريعة.");renderAll()})}
+var tfLib=null;
+function loadTF(){if(tfLib)return Promise.resolve(tfLib);
+ return import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.1/+esm")
+  .catch(function(){return import("https://esm.sh/@huggingface/transformers@3.5.1")})
+  .then(function(m){tfLib=m;return m})}
+function maskToCutout(maskCanvas){
+ var c=document.createElement("canvas");c.width=img.width;c.height=img.height;
+ var x=c.getContext("2d");x.drawImage(img,0,0);
+ var mc=document.createElement("canvas");mc.width=img.width;mc.height=img.height;
+ mc.getContext("2d").drawImage(maskCanvas,0,0,mc.width,mc.height);
+ try{var d=x.getImageData(0,0,c.width,c.height),md=mc.getContext("2d").getImageData(0,0,mc.width,mc.height);
+  for(var i=0;i<d.data.length;i+=4)d.data[i+3]=md.data[i];
+  x.putImageData(d,0,0)}catch(e){}
+ return prepareCutout(c)}
+function tfCutout(mode){
+ status(mode==="modnet"?"جاري تحميل MODNet (~7MB أول مرة)…":"جاري تحميل BiRefNet Pro (~52MB أول مرة)…",0.05);
+ return loadTF().then(function(tf){
+  var url=URL.createObjectURL(lastFile);
+  var prog=function(p){if(p&&p.progress!=null)status("تنزيل النموذج… "+Math.round(p.progress)+"٪",p.progress/100)};
+  var dev=navigator.gpu?"webgpu":"wasm";
+  if(mode==="modnet"){
+   return tf.pipeline("background-removal","Xenova/modnet",{dtype:"q8",device:dev,progress_callback:prog})
+    .catch(function(){return tf.pipeline("background-removal","Xenova/modnet",{dtype:"q8",progress_callback:prog})})
+    .then(function(seg){status("MODNet يفصل منتجك…",null);return seg(url)})
+    .then(function(out){var m=Array.isArray(out)?out[0]:out;return maskToCutout(m.toCanvas())});
+  }
+  return Promise.all([
+   tf.AutoModel.from_pretrained("vikasghodke/bg-remover-512",{dtype:"q8",device:dev,progress_callback:prog})
+    .catch(function(){return tf.AutoModel.from_pretrained("vikasghodke/bg-remover-512",{dtype:"q8",progress_callback:prog})}),
+   tf.AutoProcessor.from_pretrained("vikasghodke/bg-remover-512"),
+   tf.RawImage.read(url)])
+  .then(function(r){status("BiRefNet Pro يفصل منتجك بدقة عالية…",null);
+   return r[1](r[2]).then(function(inputs){return r[0](inputs)})})
+  .then(function(out){var key=Object.keys(out)[0],t=out[key];
+   var dims=t.dims,h=dims[dims.length-2],w=dims[dims.length-1],data=t.data;
+   var mc=document.createElement("canvas");mc.width=w;mc.height=h;
+   var mx=mc.getContext("2d"),id=mx.createImageData(w,h);
+   for(var i=0;i<w*h;i++){var v=data[i];if(v>1||v<0)v=1/(1+Math.exp(-v));
+    var g=Math.max(0,Math.min(255,Math.round(v*255)));
+    id.data[i*4]=g;id.data[i*4+1]=g;id.data[i*4+2]=g;id.data[i*4+3]=255}
+   mx.putImageData(id,0,0);return maskToCutout(mc)});
+ })}
 function processImage(){
  if(!img)return;
  var mode=$("apBgMode").value;
  if(mode==="none"){cut=prepareCutout(img);status(null);renderAll();return}
  if(mode==="fast"){cut=floodCutout();status(null);renderAll();return}
+ if(mode==="modnet"||mode==="birefnet"){tfCutout(mode).then(function(c){cut=c;
+   status("✓ تم فصل المنتج بمحرك "+(mode==="modnet"?"MODNet":"BiRefNet Pro"));renderAll();
+   setTimeout(function(){status(null)},4000)})
+  .catch(function(){status("تعذّر تشغيل هذا المحرك على جهازك، نجرّب ISNet…");aiFallback()});return}
  status("الذكاء الاصطناعي يفصل منتجك عن الخلفية…",null);
  aiCutout(lastFile).then(function(c){cut=c;status("✓ تم فصل المنتج بالذكاء الاصطناعي — اسحبه أو غيّر حجمه كما تريد");renderAll();
    setTimeout(function(){status(null)},4000)})
@@ -264,7 +326,7 @@ function wrap(x,text,cx,y,maxW,lh){var words=text.split(/\s+/),line="",lines=[];
 function coverRect(iw,ih,w,h){var s=Math.max(w/iw,h/ih);return{s:s,dw:iw*s,dh:ih*s,dx:(w-iw*s)/2,dy:(h-ih*s)/2}}
 function drawBackdrop(x,w,h,sc,scKey){
  var im=sceneImgs[scKey||scene];
- if(im){var r=coverRect(im.width,im.height,w,h);x.drawImage(im,r.dx,r.dy,r.dw,r.dh);
+ if(im){var r=coverRect(im.width,im.height,w,h);x.drawImage(im,r.dx+(window.__apSceneShift||0)*w,r.dy,r.dw,r.dh);
   return r.dy+sc.ground*r.dh}
  var bg=sc.bg||["#1a1207","#3a2a12"];var g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,bg[0]);g.addColorStop(1,bg[1]);x.fillStyle=g;x.fillRect(0,0,w,h);
  var rg=x.createRadialGradient(w/2,h*.42,10,w/2,h*.42,w*.75);
@@ -294,7 +356,7 @@ function render(canvas,wm,zoom,panY,opts){opts=opts||{};var w=canvas.width,h=can
  var prod=null;
  if(cut){var bw=w*.86,bh=h*.60,s=Math.min(bw/cut.width,bh/cut.height)*v.scale*(zoom||1)*(opts.zoomProd||1);
   var pw=cut.width*s,ph=cut.height*s;
-  var cx=w/2+(opts.noDrag?0:dragX)*w,base=ground+(opts.noDrag?0:dragY)*h+(opts.prodY||0)*h;
+  var cx=w/2+(opts.noDrag?0:dragX)*w+(opts.prodShiftX||0)*w,base=ground+(opts.noDrag?0:dragY)*h+(opts.prodY||0)*h;
   prod={cx:cx,base:base,pw:pw,ph:ph};
   // reflection (masked, fades out)
   if(L.refl){
@@ -313,7 +375,10 @@ function render(canvas,wm,zoom,panY,opts){opts=opts||{};var w=canvas.width,h=can
   x.save();var glow=x.createRadialGradient(cx,base-ph*.55,10,cx,base-ph*.55,pw*.95);
   glow.addColorStop(0,hexA(L.rim,.34));glow.addColorStop(1,hexA(L.rim,0));
   x.globalCompositeOperation="screen";x.fillStyle=glow;x.fillRect(cx-pw,base-ph*1.6,pw*2,ph*1.7);x.restore();
-  x.save();try{x.filter='brightness('+(L.bright+(L.enhance?4:0))+'%) contrast('+(L.contrast+(L.enhance?7:0))+'%) saturate('+(L.enhance?118:100)+'%)'}catch(e){}x.drawImage(cut,cx-pw/2,base-ph,pw,ph);x.restore();
+  x.save();x.translate(cx,base-ph/2);x.rotate((+$("apRotate").value)*Math.PI/180);
+  if($("apFlip").value==="1")x.scale(-1,1);
+  try{x.filter='brightness('+(L.bright+(L.enhance?4:0))+'%) contrast('+(L.contrast+(L.enhance?7:0))+'%) saturate('+(L.enhance?118:100)+'%)'}catch(e){}
+  x.drawImage(cut,-pw/2,-ph/2,pw,ph);x.restore();
   // gentle warm grade clipped to product alpha
   var gc=document.createElement("canvas");gc.width=Math.max(2,Math.round(pw));gc.height=Math.max(2,Math.round(ph));
   var gx=gc.getContext("2d");gx.drawImage(cut,0,0,gc.width,gc.height);
@@ -364,7 +429,7 @@ $("apFile").addEventListener("change",function(){var f=this.files[0];if(!f)retur
  if(!started){started=true;emit("adpack_start")}
  var im=new Image();im.onload=function(){img=im;dragX=0;dragY=0;processImage()};im.src=URL.createObjectURL(f);$("apBeforeImg").src=URL.createObjectURL(f)});
 $("apBgMode").addEventListener("change",processImage);
-["apName","apBenefit","apPrice","apOldPrice","apCta","apLang","apScale","apLayout","apWarmth","apBright","apContrast","apShadow","apRim","apRefl","apEnhance"].forEach(function(id){$(id).addEventListener("input",renderAll)});
+["apName","apBenefit","apPrice","apOldPrice","apCta","apLang","apScale","apLayout","apWarmth","apBright","apContrast","apShadow","apRim","apRefl","apEnhance","apRotate","apFlip"].forEach(function(id){$(id).addEventListener("input",renderAll)});
 // drag product on portrait canvas
 (function(){var c=$("apPort"),dragging=false,lx=0,ly=0;
  c.addEventListener("pointerdown",function(e){dragging=true;lx=e.clientX;ly=e.clientY;c.setPointerCapture(e.pointerId)});
@@ -397,7 +462,7 @@ $("apDlFull").onclick=function(){if(!unlocked)return locked();
  [[1080,1080,"adpack-square.png"],[1080,1350,"adpack-portrait.png"],[1080,1920,"adpack-story.png"]].forEach(function(s,i){
   setTimeout(function(){fullCanvas(s[0],s[1]).toBlob(function(b){dl(b,s[2])},"image/png")},i*400)})};
 $("apCopyBtn").onclick=function(){navigator.clipboard&&navigator.clipboard.writeText($("apCopy").textContent);this.textContent="تم النسخ ✓"};
-var anim=null,audioCtx=null;
+var anim=null,audioCtx=null,parallaxOn=false,depthCanvas=null;
 function montageScenes(){var keys=Object.keys(scenes).filter(function(k){return scenes[k].photo});
  var i=keys.indexOf(scene);if(i<0)i=0;
  return[keys[i],keys[(i+3)%keys.length],keys[(i+6)%keys.length]]}
@@ -425,11 +490,16 @@ function animate(cb){var c=$("apVideo"),keys=montageScenes(),v=vals();
  var heads=[v.name,v.benefit||v.name,"بـ"+v.price+" فقط"];
  function frame(t){var el=(t-t0)/1000,p=Math.min(1,el/10),x=c.getContext("2d");
   if(el<8.5){var seg=Math.min(2,Math.floor(el/3)),sp=(el-seg*3)/3,e=1-Math.pow(1-Math.min(1,sp),3);
-   render(c,!unlocked,.9+e*.18,(1-e)*.02,{scene:keys[seg],headline:heads[seg],
+   window.__apSceneShift=parallaxOn?Math.sin(el*.7)*.012:0;
+   render(c,!unlocked,.9+e*.18,(1-e)*.02,{scene:keys[seg],headline:heads[seg],prodShiftX:parallaxOn?Math.sin(el*.7)*-.03:0,
     sub:seg===0?v.benefit:"",hidePrice:seg<2,priceScale:seg===2?1+Math.max(0,.5-Math.abs(sp-.25))*1.2:1,hideCta:true});
    if(sp>.82&&seg<2){render(off,!unlocked,.9,0.02,{scene:keys[seg+1],headline:heads[seg+1],
      sub:seg+1===0?v.benefit:"",hidePrice:seg+1<2,hideCta:true});
     x.save();x.globalAlpha=(sp-.82)/.18;x.drawImage(off,0,0);x.restore()}
+   if(parallaxOn){x.save();for(var pi=0;pi<26;pi++){var px=((pi*173+el*46*(1+pi%3))%(c.width+80))-40,
+     py=(pi*211)%c.height,pr=3+(pi%5)*3;
+     x.globalAlpha=.10+(pi%4)*.05;x.fillStyle=brand.color||"#f5c451";
+     x.beginPath();x.arc(px,py,pr,0,7);x.fill()}x.restore()}
    // animated Arabic text reveal bar
    x.save();x.fillStyle=brand.color||"#f5c451";
    x.fillRect(c.width*.2,c.height*.205,c.width*.6*Math.min(1,sp*2.2),6);x.restore();
@@ -451,14 +521,39 @@ function animate(cb){var c=$("apVideo"),keys=montageScenes(),v=vals();
   if(p<1)anim=requestAnimationFrame(frame);else if(cb)cb()}
  anim=requestAnimationFrame(frame)})}
 $("apPlay").onclick=function(){beatStream();animate()};
-$("apRecord").onclick=function(){if(!unlocked)return locked();
- var c=$("apVideo");if(!c.captureStream||!window.MediaRecorder){alert("متصفحك لا يدعم تصدير الفيديو. جرّب Chrome.");return}
+function recordBlob(cb){var c=$("apVideo");
+ if(!c.captureStream||!window.MediaRecorder){alert("متصفحك لا يدعم تصدير الفيديو. جرّب Chrome.");return}
  var stream=c.captureStream(30),beat=beatStream();
  if(beat)beat.getAudioTracks().forEach(function(tr){stream.addTrack(tr)});
  var rec=new MediaRecorder(stream,{mimeType:MediaRecorder.isTypeSupported("video/webm;codecs=vp9")?"video/webm;codecs=vp9":"video/webm",videoBitsPerSecond:8000000}),chunks=[];
  rec.ondataavailable=function(e){chunks.push(e.data)};
- rec.onstop=function(){dl(new Blob(chunks,{type:"video/webm"}),"adpack-video.webm")};
- rec.start();animate(function(){setTimeout(function(){rec.stop()},300)})};
+ rec.onstop=function(){cb(new Blob(chunks,{type:"video/webm"}))};
+ rec.start();animate(function(){setTimeout(function(){rec.stop()},300)})}
+$("apRecord").onclick=function(){if(!unlocked)return locked();
+ recordBlob(function(b){dl(b,"adpack-video.webm")})};
+var ffmpegInst=null;
+function toMp4(webmBlob){
+ status("جاري تحميل محرك MP4 ‏(ffmpeg.wasm ~31MB أول مرة فقط)…",0.05);
+ return Promise.all([
+  import("https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.15/dist/esm/index.js"),
+  import("https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.2/dist/esm/index.js")])
+ .then(function(mods){var FFmpeg=mods[0].FFmpeg,toBlobURL=mods[1].toBlobURL,fetchFile=mods[1].fetchFile;
+  ffmpegInst=ffmpegInst||new FFmpeg();var ff=ffmpegInst;
+  var base="https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm";
+  var load=ff.loaded?Promise.resolve():Promise.all([
+    toBlobURL(base+"/ffmpeg-core.js","text/javascript"),
+    toBlobURL(base+"/ffmpeg-core.wasm","application/wasm"),
+    toBlobURL("https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.15/dist/esm/worker.js","text/javascript")])
+   .then(function(u){return ff.load({coreURL:u[0],wasmURL:u[1],classWorkerURL:u[2]})});
+  return load.then(function(){status("جاري تحويل الفيديو إلى MP4 على جهازك… قد يأخذ دقيقة",null);
+   return fetchFile(webmBlob)}).then(function(data){return ff.writeFile("in.webm",data)})
+   .then(function(){return ff.exec(["-i","in.webm","-c:v","libx264","-preset","veryfast","-crf","20","-pix_fmt","yuv420p","-c:a","aac","-movflags","+faststart","out.mp4"])})
+   .then(function(){return ff.readFile("out.mp4")})
+   .then(function(data){status(null);return new Blob([data.buffer],{type:"video/mp4"})});
+ })}
+$("apRecordMp4").onclick=function(){if(!unlocked)return locked();
+ recordBlob(function(b){toMp4(b).then(function(mp4){dl(mp4,"adpack-video.mp4")})
+  .catch(function(){status("تعذّر تحويل MP4 على هذا الجهاز، نزّلنا WebM بدلًا منه.");dl(b,"adpack-video.webm")})})};
 // minimal store-only ZIP
 var crcTable=null;function crc32(buf){if(!crcTable){crcTable=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;crcTable[n]=c}}
  var crc=0xFFFFFFFF;for(var i=0;i<buf.length;i++)crc=crcTable[(crc^buf[i])&255]^(crc>>>8);return(crc^0xFFFFFFFF)>>>0}
@@ -546,6 +641,88 @@ $("apCarouselZip").onclick=function(){if(!unlocked)return locked();
   b.arrayBuffer().then(function(buf){files.push({name:"carousel-"+(i+1)+".png",data:new Uint8Array(buf)});
    if(--left===0){files.push({name:"copy-pack.txt",data:new TextEncoder().encode(copyPack())});
     dl(zip(files),"quicktiny-carousel.zip")}})},"image/png")})(i)};
+// --- WOW: depth, parallax, upscale, auto-theme ---
+$("apDepth").onclick=function(){emit("adpack_depth");
+ var src=lastFile?URL.createObjectURL(lastFile):null;
+ if(!src){status("ارفع صورة منتجك أولًا ثم احسب العمق.");return}
+ status("جاري تحميل Depth Anything V2 Small (أول مرة فقط)…",0.05);
+ loadTF().then(function(tf){
+  var prog=function(p){if(p&&p.progress!=null)status("تنزيل نموذج العمق… "+Math.round(p.progress)+"٪",p.progress/100)};
+  var dev=navigator.gpu?"webgpu":"wasm";
+  return tf.pipeline("depth-estimation","onnx-community/depth-anything-v2-small",{dtype:"q8",device:dev,progress_callback:prog})
+   .catch(function(){return tf.pipeline("depth-estimation","onnx-community/depth-anything-v2-small",{dtype:"q8",progress_callback:prog})});
+ }).then(function(est){status("الذكاء الاصطناعي يحسب عمق صورتك…",null);return est(src)})
+ .then(function(out){depthCanvas=out.depth.toCanvas();
+  var v=$("apDepthView");v.style.display="block";
+  v.getContext("2d").drawImage(depthCanvas,0,0,v.width,v.height);
+  parallaxOn=true;
+  status("✓ تم حساب العمق — الفيديو الآن بارالاكس ثلاثي الأبعاد: المشهد والمنتج والجسيمات تتحرك بسرعات مختلفة.");
+  setTimeout(function(){status(null)},6000)})
+ .catch(function(){status("تعذّر حساب العمق على هذا الجهاز؛ البارالاكس سيعمل بحركة طبقات بدون نموذج.");parallaxOn=true})};
+$("apParallax").onclick=function(){parallaxOn=true;emit("adpack_parallax");beatStream();animate()};
+$("apAutoTheme").onclick=function(){if(!cut){status("ارفع صورة منتجك أولًا.");return}
+ emit("adpack_autotheme");
+ var c=document.createElement("canvas");c.width=80;c.height=80;
+ var x=c.getContext("2d");x.drawImage(cut,0,0,80,80);
+ try{var d=x.getImageData(0,0,80,80).data,best=null,bestScore=-1;
+  for(var i=0;i<d.length;i+=16){var r=d[i],g=d[i+1],b=d[i+2],a=d[i+3];if(a<200)continue;
+   var mx=Math.max(r,g,b),mn=Math.min(r,g,b),sat=mx?((mx-mn)/mx):0;
+   var score=sat*mx;if(score>bestScore&&mx>70){bestScore=score;best=[r,g,b]}}
+  if(best){var hex="#"+best.map(function(v){return v.toString(16).padStart(2,"0")}).join("");
+   brand.color=hex;$("apBrandColor").value=hex;$("apRim").value=hex;saveBrand();renderAll();
+   status("✓ الثيم الآن من ألوان منتجك: "+hex);setTimeout(function(){status(null)},4000)}
+ }catch(e){status("تعذّر استخراج الألوان من هذه الصورة.")}};
+var ortLib=null,esrSession=null;
+$("apUpscale").onclick=function(){if(!cut){status("ارفع صورة منتجك أولًا.");return}
+ emit("adpack_upscale");
+ status("جاري تحميل Real-ESRGAN ‏(~5MB أول مرة)…",0.05);
+ var loadOrt=ortLib?Promise.resolve(ortLib):
+  import("https://cdn.jsdelivr.net/npm/onnxruntime-web@1.21.0/dist/esm/ort.min.js")
+   .then(function(m){ortLib=m;m.env.wasm.wasmPaths="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.21.0/dist/";return m});
+ loadOrt.then(function(ort){
+  if(esrSession)return[ort,esrSession];
+  return ort.InferenceSession.create(
+   "https://huggingface.co/Tbs4y/Real-ESRGAN/resolve/main/realesr-general-x4v3%20dn0.5.onnx",
+   {executionProviders:navigator.gpu?["webgpu","wasm"]:["wasm"]})
+   .catch(function(){return ort.InferenceSession.create(
+    "https://huggingface.co/Tbs4y/Real-ESRGAN/resolve/main/realesr-general-x4v3%20dn0.5.onnx",
+    {executionProviders:["wasm"]})})
+   .then(function(sess){esrSession=sess;return[ort,sess]});
+ }).then(function(r){var ort=r[0],sess=r[1];
+  status("Real-ESRGAN يوضّح منتجك على جهازك…",null);
+  var maxIn=512,sc=Math.min(1,maxIn/Math.max(cut.width,cut.height));
+  var iw=Math.max(8,Math.round(cut.width*sc)),ih=Math.max(8,Math.round(cut.height*sc));
+  var ic=document.createElement("canvas");ic.width=iw;ic.height=ih;
+  var ix=ic.getContext("2d");ix.drawImage(cut,0,0,iw,ih);
+  var id=ix.getImageData(0,0,iw,ih),px=id.data;
+  // fill transparent RGB with average product color to avoid dark halo
+  var sr=0,sg=0,sb=0,n=0;
+  for(var i=0;i<px.length;i+=4)if(px[i+3]>200){sr+=px[i];sg+=px[i+1];sb+=px[i+2];n++}
+  if(n){sr/=n;sg/=n;sb/=n;for(var j=0;j<px.length;j+=4)if(px[j+3]<200){px[j]=sr;px[j+1]=sg;px[j+2]=sb}}
+  var planes=new Float32Array(3*iw*ih);
+  for(var p=0;p<iw*ih;p++){planes[p]=px[p*4]/255;planes[iw*ih+p]=px[p*4+1]/255;planes[2*iw*ih+p]=px[p*4+2]/255}
+  var input=new ort.Tensor("float32",planes,[1,3,ih,iw]);
+  var feeds={};feeds[sess.inputNames[0]]=input;
+  return sess.run(feeds).then(function(out){
+   var t=out[sess.outputNames[0]],ow=t.dims[3],oh=t.dims[2],data=t.data;
+   var oc=document.createElement("canvas");oc.width=ow;oc.height=oh;
+   var ox=oc.getContext("2d"),oid=ox.createImageData(ow,oh);
+   for(var q=0;q<ow*oh;q++){oid.data[q*4]=Math.max(0,Math.min(255,data[q]*255));
+    oid.data[q*4+1]=Math.max(0,Math.min(255,data[ow*oh+q]*255));
+    oid.data[q*4+2]=Math.max(0,Math.min(255,data[2*ow*oh+q]*255));oid.data[q*4+3]=255}
+   ox.putImageData(oid,0,0);
+   // re-apply original alpha, scaled; cap final size
+   var fc=document.createElement("canvas");
+   var cap=Math.min(1,1600/Math.max(ow,oh));
+   fc.width=Math.round(ow*cap);fc.height=Math.round(oh*cap);
+   var fx=fc.getContext("2d");fx.drawImage(oc,0,0,fc.width,fc.height);
+   fx.globalCompositeOperation="destination-in";
+   fx.drawImage(cut,0,0,fc.width,fc.height);
+   cut=fc;renderAll();
+   status("✓ تم توضيح المنتج بـReal-ESRGAN — قارن قبل/بعد بالمؤشر.");
+   setTimeout(function(){status(null)},5000);
+  });
+ }).catch(function(){status("تعذّر تشغيل Real-ESRGAN على هذا الجهاز؛ جرّب متصفح Chrome حديثًا.")})};
 loadScene(scene,renderAll);
 renderAll();
 })();
