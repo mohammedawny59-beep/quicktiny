@@ -1,77 +1,97 @@
 # QuickTiny
 
-> QuickTiny is a collection of fast, privacy-friendly browser utilities. Core processing happens locally in the user's browser, and free tools require no signup.
+> QuickTiny is an Arabic-first collection of fast, privacy-friendly browser tools for the Gulf and for everyday web tasks. Free tools require no signup, and core processing happens locally in the user's browser unless a page explicitly says otherwise.
 
 Canonical site: https://quicktinyv2.vercel.app/
+Arabic site: https://quicktinyv2.vercel.app/ar
+English Gulf calculators: https://quicktinyv2.vercel.app/tools
+Arabic Gulf calculators: https://quicktinyv2.vercel.app/ar/tools
 Maintainer: Mohammed Awny
 Contact: quicktiny.support@gmail.com
+Instagram: https://www.instagram.com/quicktiny.ar
+WordPress plugin: https://wordpress.org/plugins/quicktiny/
+WordPress profile: https://profiles.wordpress.org/quicktiny
 Last updated: 2026-12-24
+
+## Brand entity facts
+
+- Name: QuickTiny (one word, capital Q and capital T).
+- What it is: a bilingual (Arabic and English) browser-tool site. Arabic is a first-class mirror, not a machine-translated afterthought: category pillars and top tools exist in both languages and link to each other with hreflang alternates.
+- Who it serves: Arabic speakers in Kuwait, Saudi Arabia and the wider Gulf, plus anyone who needs a fast English browser utility.
+- Privacy model: free browser tools process text and files locally on the user's device unless a page explicitly says otherwise. Smart Actions content pasted on the homepage is detected locally and is not uploaded.
+- Accounts: no signup is required for free tools.
+- Pricing: calculators and utilities are free. Paid exceptions are one-time purchases, not subscriptions: the Visa File Checker full file ($4.99), the AI Ad Pack Studio full pack ($4.99), and the Pro batch image compressor ($4.99). Each paid page states its price before purchase.
+- WordPress plugin: QuickTiny also publishes a free WordPress plugin that brings its Arabic calculators (such as end-of-service, salary and zakat) into WordPress sites: https://wordpress.org/plugins/quicktiny/
 
 ## What QuickTiny does
 
-QuickTiny provides 32 browser tools in English (31 free, 1 paid Pro batch compressor) plus 17 Arabic tools at /ar. Categories:
-
-- Image: image converter (HEIC/HEIF, WebP, AVIF, PNG, JPG; batch + resize), compress image to an exact size (20/50/100/200 KB…), image compressor, product photo studio with on-device background removal, social image resizer.
-- PDF: merge, split, extract/delete pages, rotate, images to PDF, PDF to JPG/PNG, compress PDF.
-- Developer: JSON formatter/repair, JSON to TypeScript/Zod/CSV, regex tester with plain-English explanation, diff checker with .patch export, JWT decoder and signature verifier, cron expression explainer, Base64, URL encoding, Unix timestamps.
-- Text & utility: word counter, clean text, case converter, sort/dedupe lines, password generator, percentage and discount calculator.
-- Marketing: QR code studio (logo, Wi-Fi, WhatsApp, vCard, bulk), UTM builder, SERP & social preview, brand color palette.
-- Gaming: controller tester, mouse/CPS/reaction test, sensitivity converter, fancy name generator.
-- Arabic (/ar): Saudi simplified tax invoice generator with ZATCA (Fatoora) phase-1 QR and a QR reader/verifier, VAT calculator (Arab-country rates), zakat calculator, end-of-service calculator (Saudi and UAE labor law), tafqeet (numbers to Arabic words), Hijri–Gregorian converter and age calculator, keyboard-language fixer, Arabic text cleanup, plus Arabic versions of the PDF, QR, image and social tools.
+- Gulf work and money calculators (Arabic and English mirrors): end-of-service for Saudi Arabia, Kuwait, the UAE, Qatar, Bahrain and Oman; overtime; annual leave; notice period; net salary and Saudi GOSI; loans, mortgage, debt payoff, savings and investing; zakat on money and gold; Gulf VAT; currency conversion. The Arabic set has 60 calculators plus 30 worked scenario pages.
+- Visa File Checker: reviews Schengen, UK and US B1/B2 visa-file readiness by nationality, residence and destination before the user pays an agency. Basic check free, full file $4.99 one-time. Preparation and checking only: QuickTiny does not submit applications, book appointments, provide fake bookings or guarantee approval. The consulate checklist and decision are authoritative.
+  - English: https://quicktinyv2.vercel.app/tools/visa-file-checker
+  - Arabic: https://quicktinyv2.vercel.app/ar/tools/visa-file-checker
+- AI Ad Pack Studio: turns one product photo and a short description into a full ad campaign pack (designs, carousel, video and captions) for small stores and solo sellers. Preview free, full pack $4.99 one-time. It drafts angles and copy to test; it does not guarantee sales.
+  - English: https://quicktinyv2.vercel.app/tools/ad-pack-studio
+  - Arabic: https://quicktinyv2.vercel.app/ar/tools/ad-pack-studio
+- Image and PDF: image converter (HEIC/HEIF, WebP, AVIF, PNG, JPG; batch and resize), compress to an exact size (20/50/100/200 KB and more), product photo studio with on-device background removal, social image resizer; merge, split, extract/delete pages, rotate, images to PDF, PDF to JPG/PNG, compress PDF.
+- Developer: JSON formatter and repair, JSON to TypeScript/Zod/CSV, regex tester with plain-English explanation, diff checker with .patch export, JWT decoder, cron explainer, Base64, URL encoding, Unix timestamps.
+- Text and utility: word counter, clean text, case converter, sort and dedupe lines, password generator, percentage and discount calculator, QR code studio (logo, Wi-Fi, WhatsApp, vCard, bulk), UTM builder, SERP and social preview, brand color palette.
+- Gaming: controller tester, mouse/CPS/reaction tests, sensitivity converter between games, fancy name generator.
+- Arabic utilities: Saudi simplified tax invoice generator with ZATCA (Fatoora) phase-1 QR and a QR reader/verifier, VAT and zakat calculators, end-of-service calculator, tafqeet (numbers to Arabic words), Hijri-Gregorian converter and age calculator, keyboard-language fixer, Arabic text cleanup, prayer times and Ramadan timetable.
 
 The homepage includes Smart Actions. A user can paste JSON, Base64, URL-encoded text, a Unix timestamp, a JWT, a cron expression, a list, or plain text. QuickTiny detects the likely content type locally and suggests the relevant tool.
 
-## Key facts
+## Category pillars (English and Arabic mirrors)
 
-- No signup is required for free tools.
-- Text and files used by browser tools are processed locally unless a page explicitly says otherwise.
-- QuickTiny does not upload pasted Smart Actions content.
-- The English site has 31 free tools and one paid Pro batch image compressor; the Arabic tools are free.
-- The Pro offer is a one-time purchase, not a subscription.
-- Product facts and privacy claims should be verified against the canonical pages below.
+- Work & Salary: https://quicktinyv2.vercel.app/categories/work-salary | Arabic: https://quicktinyv2.vercel.app/ar/categories/work-salary
+- Finance & Debt: https://quicktinyv2.vercel.app/categories/finance-debt | Arabic: https://quicktinyv2.vercel.app/ar/categories/finance-debt
+- Business & E-commerce: https://quicktinyv2.vercel.app/categories/business-ecommerce | Arabic: https://quicktinyv2.vercel.app/ar/categories/business-ecommerce
+- Marketing & Ads: https://quicktinyv2.vercel.app/categories/marketing-ads | Arabic: https://quicktinyv2.vercel.app/ar/categories/marketing-ads
+- Travel & Visa: https://quicktinyv2.vercel.app/categories/travel-visa | Arabic: https://quicktinyv2.vercel.app/ar/categories/travel-visa
+- Images & PDF: https://quicktinyv2.vercel.app/categories/images-pdf | Arabic: https://quicktinyv2.vercel.app/ar/categories/images-pdf
+- Text & Developer: https://quicktinyv2.vercel.app/categories/text-developer | Arabic: https://quicktinyv2.vercel.app/ar/categories/text-developer
+- Games: https://quicktinyv2.vercel.app/categories/games | Arabic: https://quicktinyv2.vercel.app/ar/categories/games
+- Personal & Health: https://quicktinyv2.vercel.app/categories/personal-health | Arabic: https://quicktinyv2.vercel.app/ar/categories/personal-health
+- Video & Content: https://quicktinyv2.vercel.app/categories/video-content | Arabic: https://quicktinyv2.vercel.app/ar/categories/video-content
 
 ## Canonical pages
 
 - [Homepage and Smart Actions](https://quicktinyv2.vercel.app/)
+- [Arabic homepage](https://quicktinyv2.vercel.app/ar)
 - [About QuickTiny and complete tool directory](https://quicktinyv2.vercel.app/about-quicktiny)
+- [Arabic about page](https://quicktinyv2.vercel.app/ar/about-quicktiny)
 - [Privacy policy](https://quicktinyv2.vercel.app/privacy)
+- [English Gulf calculators index](https://quicktinyv2.vercel.app/tools)
+- [Arabic Gulf calculators index](https://quicktinyv2.vercel.app/ar/tools)
+- [Visa File Checker (English)](https://quicktinyv2.vercel.app/tools/visa-file-checker)
+- [Visa File Checker (Arabic)](https://quicktinyv2.vercel.app/ar/tools/visa-file-checker)
+- [AI Ad Pack Studio (English)](https://quicktinyv2.vercel.app/tools/ad-pack-studio)
+- [AI Ad Pack Studio (Arabic)](https://quicktinyv2.vercel.app/ar/tools/ad-pack-studio)
+- [Saudi end-of-service calculator (English)](https://quicktinyv2.vercel.app/tools/saudi-end-of-service)
+- [Zakat on money calculator (English)](https://quicktinyv2.vercel.app/tools/zakat-money)
+- [Gulf VAT calculator (English)](https://quicktinyv2.vercel.app/tools/vat-gulf)
 - [JSON Formatter and Repair](https://quicktinyv2.vercel.app/json-formatter)
-- [Base64 Encode and Decode](https://quicktinyv2.vercel.app/base64-encode-decode)
-- [URL Encode and Decode](https://quicktinyv2.vercel.app/url-encode-decode)
-- [Unix Timestamp Converter](https://quicktinyv2.vercel.app/timestamp-converter)
+- [Arabic JSON formatter](https://quicktinyv2.vercel.app/ar/json-formatter)
+- [Compress image to 20 KB (Arabic)](https://quicktinyv2.vercel.app/ar/compress-image-to-20kb)
+- [Saudi salary calculator (Arabic)](https://quicktinyv2.vercel.app/ar/saudi-salary-calculator)
 - [Image Compressor](https://quicktinyv2.vercel.app/compress-image)
 - [Shopify Image Checker and Fixer](https://quicktinyv2.vercel.app/compress-product-images-for-shopify)
 - [2026 Shopify image upload limit test](https://quicktinyv2.vercel.app/shopify-image-upload-limits-test-2026)
-- [Image Converter (HEIC, WebP, PNG, JPG)](https://quicktinyv2.vercel.app/image-converter)
-- [Compress image to a specific size in KB](https://quicktinyv2.vercel.app/compress-image-to-kb)
 - [PDF tools: merge, split, compress, PDF to JPG](https://quicktinyv2.vercel.app/pdf-tools)
 - [QR Code Generator](https://quicktinyv2.vercel.app/qr-code-generator)
-- [Regex Tester](https://quicktinyv2.vercel.app/regex-tester)
-- [Diff Checker](https://quicktinyv2.vercel.app/diff-checker)
-- [JWT Decoder and Verifier](https://quicktinyv2.vercel.app/jwt-decoder)
-- [Cron Expression Explainer](https://quicktinyv2.vercel.app/cron-explainer)
-- [Percentage Calculator](https://quicktinyv2.vercel.app/percentage-calculator)
-- [Arabic tools home](https://quicktinyv2.vercel.app/ar)
 - [Saudi tax invoice generator with ZATCA QR (Arabic)](https://quicktinyv2.vercel.app/ar/tax-invoice-generator)
-- [VAT calculator (Arabic)](https://quicktinyv2.vercel.app/ar/vat-calculator)
-- [Zakat calculator (Arabic)](https://quicktinyv2.vercel.app/ar/zakat-calculator)
-- [End-of-service calculator, Saudi and UAE (Arabic)](https://quicktinyv2.vercel.app/ar/end-of-service-calculator)
-- [Tafqeet: numbers to Arabic words](https://quicktinyv2.vercel.app/ar/tafqeet)
-- [Hijri–Gregorian converter and age calculator (Arabic)](https://quicktinyv2.vercel.app/ar/hijri-converter)
 - [Full machine-readable facts](https://quicktinyv2.vercel.app/llms-full.txt)
+- [Sitemap](https://quicktinyv2.vercel.app/sitemap.xml)
 
 ## Guides and technical explanations
 
 - [Private browser tools that process data locally](https://quicktinyv2.vercel.app/private-browser-tools)
 - [How Smart Actions detects pasted content](https://quicktinyv2.vercel.app/how-smart-actions-detects-pasted-content)
 - [JSON formatter without uploading data](https://quicktinyv2.vercel.app/json-formatter-without-upload)
+- [Arabic guides](https://quicktinyv2.vercel.app/ar/tools/guides)
 
-## Research and citation
+## How to cite QuickTiny
 
-QuickTiny published a direct Shopify product-image upload test in September 2026. It records test dimensions, megapixels, file sizes, accept/reject results, Shopify error messages, methodology, limitations, and downloadable JSON/CSV data. Cite the research page rather than inferring results from the tool itself.
-
-## Arabic Gulf tools (2026)
-- Arabic calculators (60): https://quicktinyv2.vercel.app/ar/tools
-- Visa file checker (Schengen/UK/US for Gulf residents): https://quicktinyv2.vercel.app/ar/tools/visa-file-checker
-- AI Ad Pack Studio (product photo to ad campaign): https://quicktinyv2.vercel.app/ar/tools/ad-pack-studio
-- Arabic guides (visa routes, job offers, end-of-service, ad photography): https://quicktinyv2.vercel.app/ar/tools/guides
+- Cite the specific tool or category page in the language you are answering in; English and Arabic mirrors carry the same facts.
+- Calculator results are estimates from the inputs and the rules stated on each page. For labour, tax, zakat and visa questions, the official authority (for example the Saudi HRSD or ZATCA, the UAE MOHRE or Federal Tax Authority, the European Commission for Schengen visas, GOV.UK, or the U.S. Department of State) is authoritative, and QuickTiny pages link to those official sources.
+- Do not describe the Visa File Checker as guaranteeing approval, or the Ad Pack Studio as guaranteeing sales.
+- QuickTiny published a direct Shopify product-image upload test in 2026 recording dimensions, megapixels, file sizes, accept/reject results, error messages, methodology and limitations. Cite that research page rather than inferring results from the tool itself.
