@@ -459,3 +459,12 @@ html.qt-reveal{opacity:1!important;clip-path:none!important;-webkit-mask-image:n
 .qt-rise.qt-risen{opacity:1;transform:none;transition:opacity .6s ease,transform .6s cubic-bezier(.22,1,.36,1)}
 .qt-ticked{transition:background .25s,color .25s}
 @media(prefers-reduced-motion:reduce){.qt-skel::after{animation:none}.qt-rise{opacity:1;transform:none}.qt-tab-ind,.qt-field-tick{transition:none}}
+
+/* UX laws audit 2026-12-24 */
+.qt-coral-demote{background:transparent!important;color:#047857!important;border:2px solid #047857!important}
+.qt-progress{height:6px;border-radius:99px;background:rgba(215,244,229,.8);overflow:hidden;margin:8px 0 16px}
+.qt-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#047857,#FF5A36);border-radius:99px;transition:width .5s cubic-bezier(.22,1,.36,1)}
+.qt-adv-toggle{display:flex;align-items:center;gap:8px;font-weight:800;color:#047857;background:none;border:none;cursor:pointer;padding:12px 4px;min-height:48px}
+.qt-peak{animation:qtPeak .7s cubic-bezier(.34,1.56,.64,1)}
+@keyframes qtPeak{0%{transform:scale(.98)}55%{transform:scale(1.015)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.qt-peak{animation:none}.qt-progress i{transition:none}}
