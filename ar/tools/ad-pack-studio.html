@@ -135,7 +135,7 @@ input[type=color]{height:44px;padding:2px}
 
 <section class="card ap-pay"><h2>الحزمة الكاملة — $4.99 دفعة واحدة</h2>
 <p>دقة كاملة 1080 بدون علامة مائية، كل المشاهد الستة عشر وكل المقاسات، الكاروسيل، تصدير الفيديو بالموسيقى، وملف ZIP فيه التصاميم والنصوص ورسالة واتساب جاهزة. بدون اشتراك شهري.</p>
-<button id="apPay" type="button">احصل على الحزمة الكاملة — $4.99</button>
+<a id="apPay" href="https://payhip.com/b/E5Yea" target="_blank" rel="noopener" style="display:inline-block;padding:.8rem 1.6rem;border-radius:999px;background:#047857;color:#fff;font-weight:700;text-decoration:none">اشترِ الحزمة الكاملة — $4.99</a>
 <div class="ap-row" style="margin-top:.8rem"><input id="apCode" type="text" placeholder="رمز الوصول بعد الشراء" autocomplete="off"><button id="apUnlock" type="button">فتح الحزمة</button></div>
 <div id="apPayMsg" aria-live="polite"></div></section>
 
@@ -457,7 +457,7 @@ $("apGenerate").onclick=function(){if(!started){started=true;emit("adpack_start"
 function dl(blob,name){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},3000)}
 function fullCanvas(w,h){var c=document.createElement("canvas");c.width=w;c.height=h;render(c,!unlocked);return c}
 $("apDlFree").onclick=function(){fullCanvas(540,675).toBlob(function(b){dl(b,"adpack-preview.png")},"image/png")};
-function locked(){emit("paywall_click");$("apPayMsg").innerHTML='<div class="ap-note">الحزمة الكاملة $4.99 — زر الشراء يُفعَّل قريبًا. إذا اشتريت، أدخل رمز الوصول أعلاه لفتح كل شيء.</div>';$("apPayMsg").scrollIntoView({behavior:"smooth"})}
+function locked(){emit("paywall_click");$("apPayMsg").innerHTML='<div class="ap-note">الحزمة الكاملة $4.99 — <a href="https://payhip.com/b/E5Yea" target="_blank" rel="noopener">اشترِ من هنا</a>، وبعد الشراء أدخل رمز الوصول من الملف الذي يصلك أعلاه لفتح كل شيء.</div>';$("apPayMsg").scrollIntoView({behavior:"smooth"})}
 $("apDlFull").onclick=function(){if(!unlocked)return locked();
  [[1080,1080,"adpack-square.png"],[1080,1350,"adpack-portrait.png"],[1080,1920,"adpack-story.png"]].forEach(function(s,i){
   setTimeout(function(){fullCanvas(s[0],s[1]).toBlob(function(b){dl(b,s[2])},"image/png")},i*400)})};
@@ -577,8 +577,9 @@ $("apPack").onclick=function(){if(!unlocked)return locked();
   files.push({name:s[2],data:new Uint8Array(buf)});
   if(--left===0){files.push({name:"copy-pack.txt",data:new TextEncoder().encode(copyPack())});dl(zip(files),"quicktiny-adpack.zip")}
  })},"image/png")})};
-$("apPay").onclick=locked;
-$("apUnlock").onclick=function(){if($("apCode").value.trim().toUpperCase()==="QTAD499"){unlocked=true;renderAll();
+$("apPay").onclick=function(){emit("paywall_click")};
+try{if(localStorage.getItem("qt_adpack_unlocked")==="1")unlocked=true}catch(e){}
+$("apUnlock").onclick=function(){if($("apCode").value.trim().toUpperCase()==="QTAD499"){unlocked=true;try{localStorage.setItem("qt_adpack_unlocked","1")}catch(e){}emit("paywall_unlock");renderAll();
   $("apPayMsg").innerHTML='<div class="ap-good">✓ انفتحت الحزمة الكاملة: دقة كاملة بدون علامة، فيديو، وZIP.</div>'}
  else $("apPayMsg").innerHTML='<div class="ap-note">الرمز غير صحيح. تأكد من الملف الذي وصلك بعد الشراء.</div>'};
 // --- brand kit persistence ---
