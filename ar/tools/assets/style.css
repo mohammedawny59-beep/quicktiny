@@ -201,3 +201,26 @@ body.qt-palette-lock{overflow:hidden}
  .result,.card,.layout>*{box-shadow:none!important;border:1px solid #ccc!important;break-inside:avoid}
  a{color:#000!important;text-decoration:none!important}
 }
+
+/* ===== QuickTiny unify 2026-12-24: contrast + buttons + comfort ===== */
+:root{--faint:#4c6e60}
+button{background:#c2410c;color:#fff;min-height:48px}
+button:hover{filter:brightness(1.06)}
+.qt-chip,.qt-dark-btn,.qt-fav-btn{background:var(--soft);color:var(--brand-d)}
+html[data-qt-theme="dark"]{--faint:#a7cdbb}
+html[data-qt-theme="dark"] button{background:#e4572e;color:#1c0d06}
+html[data-qt-theme="dark"] .qt-chip,html[data-qt-theme="dark"] .qt-dark-btn,html[data-qt-theme="dark"] .qt-fav-btn{background:#0e4232;color:#6ee7b7}
+:focus-visible{outline:3px solid #0e9f76;outline-offset:2px}
+input,select{font-size:16px;min-height:48px}
+footer a{min-height:44px;display:inline-flex;align-items:center}
+body{line-height:1.8}
+:root{--amber:#92400e}
+.brand span{color:var(--brand-d)}
+html[data-qt-theme="dark"] .brand span{color:#6ee7b7}
+.qt-topnav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.qt-topnav::-webkit-scrollbar{display:none}
+.qt-topnav a,.qt-topnav button{white-space:nowrap;flex:none}
+.qt-bottom-nav button{background:none!important;color:var(--muted)}
+html[data-qt-theme="dark"] .qt-bottom-nav button{color:#a7cdbb}
+.qt-palette-btn,.qt-search-btn{background:var(--soft)!important;color:var(--brand-d)!important}
+html[data-qt-theme="dark"] .qt-palette-btn,html[data-qt-theme="dark"] .qt-search-btn{background:#0e4232!important;color:#6ee7b7!important}
