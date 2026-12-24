@@ -19,6 +19,37 @@
 html[data-theme=dark] .vc2-out{background:#0f172a;color:#f8fafc;border-color:#334155}
 .vc2-check label{display:flex;gap:.6rem;align-items:flex-start;margin:.6rem 0}.vc2-check input{width:auto;margin-top:.35rem}
 @media print{header,.vc-pay,.qt-bottomnav,#vcPhotoCard,#vcDocCard{display:none!important}}
+
+/* QuickTiny conversion upgrades */
+.qtc-bundle{background:linear-gradient(135deg,#06392c,#047857);color:#ecfdf5;border-radius:26px;padding:22px;margin:0 0 1rem;box-shadow:0 14px 34px -18px rgba(6,57,44,.55)}
+.qtc-bundle h2{color:#fff;margin:.2rem 0}.qtc-bundle p{color:#d1fae5;margin:.4rem 0}
+.qtc-bundle .qtc-price{font-size:1.6rem;font-weight:800;color:#fde68a}.qtc-bundle s{color:#a7f3d0}
+.qtc-bundle-btn{display:inline-block;background:#f5c451;color:#3a2703;font-weight:800;padding:.8rem 1.5rem;border-radius:999px;text-decoration:none;margin-top:.5rem}
+.qtc-anchor{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;margin:1rem 0}
+.qtc-anchor div{border:1.5px solid #afdcc2;border-radius:18px;padding:14px;background:#effaf3;color:#0b2b21}
+.qtc-anchor b{display:block;font-size:1.25rem;color:#046c4e}
+html[data-theme=dark] .qtc-anchor div{background:#0b2e25;color:#ecfdf5;border-color:#065f46}
+html[data-theme=dark] .qtc-anchor b{color:#6ee7b7}
+.qtc-guarantee{border-inline-start:5px solid #047857;background:#effaf3;color:#064e3b;padding:.8rem 1rem;border-radius:14px;margin:1rem 0}
+html[data-theme=dark] .qtc-guarantee{background:#0b2e25;color:#d1fae5}
+.qtc-ba{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1rem 0}
+.qtc-ba figure{margin:0;border-radius:18px;padding:16px;min-height:150px}
+.qtc-before{background:#f1f5f9;color:#334155;border:1.5px dashed #94a3b8}
+.qtc-after{background:linear-gradient(150deg,#06392c,#0e9f76);color:#ecfdf5}
+.qtc-ba figcaption{font-weight:800;margin-bottom:.5rem}.qtc-after figcaption{color:#fde68a}
+.qtc-ba ul{margin:0;padding-inline-start:1.1rem}
+html[data-theme=dark] .qtc-before{background:#1e293b;color:#e2e8f0;border-color:#64748b}
+.qtc-share{display:flex;gap:.6rem;flex-wrap:wrap;margin:.8rem 0}
+.qtc-share a,.qtc-share button{flex:1;min-width:160px;text-align:center;font:inherit;font-weight:800;padding:.8rem 1rem;border-radius:999px;border:2px solid #047857;background:#047857;color:#fff;text-decoration:none;cursor:pointer}
+.qtc-coupon{display:none;border:2px dashed #b45309;background:#fffbeb;color:#78350f;border-radius:14px;padding:.9rem 1rem;margin:.6rem 0}
+html[data-theme=dark] .qtc-coupon{background:#2a1d05;color:#fde68a;border-color:#f5c451}
+.qtc-coupon code{font-size:1.2rem;font-weight:800;letter-spacing:.08em}
+.qtc-sticky{display:none}
+@media(max-width:760px){.qtc-sticky{display:flex;gap:.6rem;align-items:center;position:fixed;inset-inline:10px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:60;background:#06392c;color:#ecfdf5;border-radius:999px;padding:.55rem .7rem .55rem 1rem;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}
+.qtc-sticky span{flex:1;font-weight:800;font-size:.92rem}.qtc-sticky b{color:#fde68a}
+.qtc-sticky a{background:#f5c451;color:#3a2703;font-weight:800;padding:.65rem 1.1rem;border-radius:999px;text-decoration:none;white-space:nowrap}
+body{padding-bottom:150px}.qtc-ba{grid-template-columns:1fr}}
+@media print{.qtc-sticky,.qtc-share{display:none!important}}
 </style><link rel="stylesheet" href="/assets/qt-unify.css"></head><body>
 <header class="qt-topbar"><div class="wrap qt-topbar-in"><a class="brand" href="/ar/tools">Quick<span>Tiny</span></a><nav class="qt-topnav" aria-label="التنقل"><a href="/ar">الرئيسية العربية</a><a href="/ar/tools">كل الأدوات</a><a href="/" lang="en">English</a></nav></div></header>
 <main class="wrap">
@@ -97,7 +128,10 @@ html[data-theme=dark] .vc2-out{background:#0f172a;color:#f8fafc;border-color:#33
 <label><input type="checkbox"> ترجمات معتمدة لأي مستند مطلوب</label>
 <button class="qt-hr-pack-btn" type="button" onclick="window.print()">اطبع القائمة</button></section>
 
-<section class="card vc-pay"><span class="qt-paid-badge">الملف الكامل · $4.99</span>
+<section class="qtc-bundle" id="bundle-soon" aria-label="عرض الحزمة المزدوجة"><span class="qt-paid-badge">وفّر $1.99</span><h2>الأداتان معًا بـ <span class="qtc-price">$7.99</span> <s>$9.98</s></h2><p>فاحص ملف الفيزا + AI Ad Pack Studio في حزمة واحدة: جهّز ملف سفرك، وبع منتجك بتصاميم احترافية — دفعة واحدة، بدون اشتراك.</p><a class="qtc-bundle-btn" href="#bundle-soon" data-qtc="bundle" aria-disabled="true">الحزمة المزدوجة $7.99 — تُفتح قريبًا</a><p class="hint" style="color:#d1fae5">رابط شراء الحزمة يُفعَّل قريبًا على Payhip؛ حتى ذلك الحين كل أداة متاحة منفردة بـ $4.99 بالأسفل.</p></section><section class="card"><h2>قبل / بعد: من أوراق مبعثرة إلى ملف مرتب</h2><div class="qtc-ba"><figure class="qtc-before"><figcaption>قبل</figcaption><ul><li>قائمة مستندات من ذاكرة المكتب</li><li>تواريخ جواز وتأمين غير مؤكدة</li><li>كشف حساب بصورة مهزوزة</li><li>خطاب تغطية من قالب عام</li></ul></figure><figure class="qtc-after"><figcaption>بعد — مع QuickTiny</figcaption><ul><li>نتيجة جاهزية وتنبيهات محددة لملفك</li><li>فحص صلاحية الجواز والتأمين والتواريخ</li><li>صورة فيزا ومستند مفحوصة الوضوح</li><li>برنامج رحلة وخطاب من حجوزاتك الحقيقية</li></ul></figure></div>
+<h3>قارن التكلفة بصراحة</h3><div class="qtc-anchor"><div>مكتب فيزا بالخليج لمراجعة/تجهيز ملف<b>30–85 د.ك تقريبًا</b>حسب الدولة والمكتب والخدمة</div><div>الملف الكامل هنا<b>$4.99 مرة واحدة</b>بدون اشتراك، وتجهّز بنفسك خطوة بخطوة</div><div>رسوم القنصلية نفسها<b>تُدفع للقنصلية دائمًا</b>لا تشملها أي أداة ولا مكتب</div></div>
+<div class="qtc-guarantee"><strong>ضمان صريح:</strong> إذا اشتريت ولم يعمل كود التفعيل أو لم يفتح الملف الكامل، راسلنا عبر Payhip وسنصلحه أو نعيد لك المبلغ عبر Payhip. الضمان على عمل الأداة والكود فقط — لا أحد يستطيع ضمان قبول الفيزا، والقرار للقنصلية وحدها.</div>
+<h3>شارك نتيجتك… وخذ كوبون الحزمة</h3><p>المعاينة المجانية تحمل علامة «صُنع بـ QuickTiny». شاركها مع صديق يحتاجها، وبعد المشاركة يظهر لك كود كوبون الحزمة المزدوجة.</p><div class="qtc-share"><a href="https://wa.me/?text=%D9%81%D8%AD%D8%B5%D8%AA%20%D8%AC%D8%A7%D9%87%D8%B2%D9%8A%D8%A9%20%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D9%81%D9%8A%D8%B2%D8%A7%20%D9%85%D8%AC%D8%A7%D9%86%D9%8B%D8%A7%20%D9%82%D8%A8%D9%84%20%D9%85%D8%A7%20%D8%A3%D8%AF%D9%81%D8%B9%20%D9%84%D9%84%D9%85%D9%83%D8%AA%D8%A8%20%E2%80%94%20%D8%AC%D8%B1%D9%91%D8%A8%20%D8%A8%D9%86%D9%81%D8%B3%D9%83%D8%8C%20%D8%B5%D9%8F%D9%86%D8%B9%20%D8%A8%D9%80%20QuickTiny%20https%3A//quicktinyv2.vercel.app/ar/tools/visa-file-checker" target="_blank" rel="noopener" data-qtc-share="whatsapp">مشاركة عبر واتساب</a><button type="button" data-qtc-share="copy" data-qtc-text="فحصت جاهزية ملف الفيزا مجانًا قبل ما أدفع للمكتب — جرّب بنفسك، صُنع بـ QuickTiny https://quicktinyv2.vercel.app/ar/tools/visa-file-checker">نسخ رابط المشاركة</button></div><div class="qtc-coupon" data-qtc-coupon aria-live="polite">شكرًا للمشاركة! كود كوبون الحزمة: <code dir="ltr">SHAREBUNDLE</code><br>تنبيه صريح: الكوبون لم يُفعَّل بعد على Payhip — سيُنشئه صاحب الموقع قريبًا، فاحفظ الكود واستخدمه عند فتح رابط الحزمة $7.99. لا نعد بخصم قبل تفعيله فعليًا.</div></section><section class="card vc-pay"><span class="qt-paid-badge">الملف الكامل · $4.99</span>
 <h2>النسخة الكاملة: ملف جاهز للتقديم</h2>
 <ul><li>إجابات نموذج الطلب بالإنجليزية من بياناتك الحقيقية</li><li>مسودة خطاب تغطية وبرنامج رحلة من حجوزاتك الفعلية</li><li>قائمة مستندات قابلة للطباعة لكل فرد من العائلة ($9.99 لملف العائلة)</li></ul>
 <div class="vc-lock" aria-hidden="true"><p>Dear Sir/Madam, I am writing to apply for a visitor visa… itinerary day by day, funds summary, ties to residence…</p></div>
@@ -116,7 +150,7 @@ html[data-theme=dark] .vc2-out{background:#0f172a;color:#f8fafc;border-color:#33
 <p>آخر تحديث للقواعد في هذه الصفحة: 24 ديسمبر 2026. القنصلية التي تقدّم عندها هي المرجع النهائي، وقد تطلب مستندات إضافية.</p></section>
 
 <section class="card"><h2>أسئلة شائعة</h2>
-<h3>هل تضمنون قبول الفيزا؟</h3><p>لا، ولا أحد يقدر يضمنه. القرار للقنصلية وحدها. نساعدك تجهّز ملفًا مكتملًا ومتسقًا قبل التقديم.</p>
+<h3>ليش أدفع إذا الفحص الأساسي مجاني؟</h3><p>الفحص والقوائم والتنبيهات مجانية بالكامل وتبقى مجانية. الـ $4.99 مقابل الملف الكامل فقط: إجابات نموذج الطلب بالإنجليزية من بياناتك، ومسودة خطاب التغطية وبرنامج الرحلة، وقائمة قابلة للطباعة — تجهيزًا يوفر عليك أجرة مكتب تتراوح غالبًا بين 30 و85 دينارًا.</p><h3>إذا ما اشتغل الكود بعد الشراء؟</h3><p>راسلنا عبر Payhip بطلب الشراء؛ نصلح الكود أو نعيد المبلغ عبر Payhip. هذا ضمان على عمل الأداة، وليس ضمانًا لقبول الفيزا.</p><h3>هل تُرسل بياناتي أو صوري لأي خادم؟</h3><p>لا. الفحص وصور الفيزا والمستندات تُعالج محليًا في متصفحك وتبقى على جهازك.</p><h3>هل تضمنون قبول الفيزا؟</h3><p>لا، ولا أحد يقدر يضمنه. القرار للقنصلية وحدها. نساعدك تجهّز ملفًا مكتملًا ومتسقًا قبل التقديم.</p>
 <h3>هل توفرون حجوزات طيران أو فندق للتقديم؟</h3><p>لا. نستخدم حجوزاتك الحقيقية فقط، ويفضّل أن تكون قابلة للإلغاء حتى يصدر القرار.</p>
 <h3>أنا مواطن خليجي، هل أحتاج فيزا أصلًا؟</h3><p>يختلف حسب جنسيتك ووجهتك؛ بعض المواطنين معفيون من فيزا شنغن القصيرة أو يحتاجون تصريحًا إلكترونيًا لبريطانيا. الفاحص ينبّهك، وتحقق دائمًا من المصدر الرسمي قبل السفر.</p>
 <h3>هل بياناتي آمنة؟</h3><p>نعم. الفحص يتم محليًا في متصفحك، ولا تُرسل بياناتك إلينا. إحصاءات الاستخدام ترسل اسم الوجهة فقط.</p></section>
@@ -267,5 +301,5 @@ $("vcFundsBtn").addEventListener("click",function(){var vals=$("vcFunds").value.
  $("vcFundsOut").innerHTML=msgs.length?'<div class="vc2-bad">⚠ '+msgs.join(" · ")+'.</div>':'<div class="vc2-good">✓ الأرصدة مستقرة مبدئيًا بدون قفزات مفاجئة. قدّم كشفًا يوضح الراتب والحركة الطبيعية.</div>'});
 })();
 </script>
-<script src="/ar/tools/assets/measurement.js"></script>
+<div class="qtc-sticky" role="complementary" aria-label="شراء سريع"><span>الملف الكامل <b>$4.99</b> · الحزمة $7.99</span><a href="https://payhip.com/b/qPsgS" target="_blank" rel="noopener" data-qtc="sticky_buy">اشترِ الآن</a></div><script>(function(){function qtcEmit(n){try{document.dispatchEvent(new CustomEvent("qt:conversion-event",{detail:{name:n,tool:document.title}}))}catch(e){}if(window.gtag)gtag("event",n,{page:location.pathname})}document.querySelectorAll("[data-qtc]").forEach(function(el){el.addEventListener("click",function(ev){qtcEmit("qtc_"+el.getAttribute("data-qtc"));if(el.getAttribute("href")==="#bundle-soon"){ev.preventDefault();el.textContent="قريبًا على Payhip — كل أداة متاحة الآن بـ $4.99 بالأسفل"}})});document.querySelectorAll("[data-qtc-share]").forEach(function(el){el.addEventListener("click",function(){var kind=el.getAttribute("data-qtc-share");if(kind==="copy"&&navigator.clipboard){navigator.clipboard.writeText(el.getAttribute("data-qtc-text"));el.textContent="تم النسخ ✓"}var c=document.querySelector("[data-qtc-coupon]");if(c)c.style.display="block";qtcEmit("qtc_share_"+kind)})})})();</script><script src="/ar/tools/assets/measurement.js"></script>
 <script defer src="/assets/qt-unify.js"></script></body></html>
