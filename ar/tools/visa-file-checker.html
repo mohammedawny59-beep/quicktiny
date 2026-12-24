@@ -101,7 +101,11 @@ html[data-theme=dark] .vc2-out{background:#0f172a;color:#f8fafc;border-color:#33
 <h2>النسخة الكاملة: ملف جاهز للتقديم</h2>
 <ul><li>إجابات نموذج الطلب بالإنجليزية من بياناتك الحقيقية</li><li>مسودة خطاب تغطية وبرنامج رحلة من حجوزاتك الفعلية</li><li>قائمة مستندات قابلة للطباعة لكل فرد من العائلة ($9.99 لملف العائلة)</li></ul>
 <div class="vc-lock" aria-hidden="true"><p>Dear Sir/Madam, I am writing to apply for a visitor visa… itinerary day by day, funds summary, ties to residence…</p></div>
-<button id="vcPay" class="qt-hr-pack-btn" aria-disabled="true" style="opacity:.65">قريبًا — يُفتح الشراء خلال أيام</button>
+<a id="vcPay" class="qt-hr-pack-btn" href="https://payhip.com/b/qPsgS" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;text-align:center">اشترِ الملف الكامل — $4.99</a>
+<div style="margin-top:14px"><label for="vcCode">عندك كود التفعيل؟ أدخله هنا لفتح الملف الكامل</label>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><input id="vcCode" type="text" dir="ltr" autocomplete="off" placeholder="XXXXXX" style="flex:1;min-width:160px;min-height:48px;padding:10px 14px;border-radius:999px;border:2px solid #047857;font-size:16px">
+<button id="vcUnlock" class="qt-hr-pack-btn" type="button">فتح الملف الكامل</button></div>
+<p id="vcCodeMsg" class="hint" aria-live="polite">الكود يصلك داخل الملف بعد الشراء من Payhip.</p></div>
 <p class="hint">الفحص الأساسي أعلاه مجاني بالكامل. النسخة الكاملة تجهيز ومسودات فقط، وليست تقديمًا للطلب ولا ضمانًا للقبول.</p></section>
 
 <div class="sections">
@@ -179,7 +183,9 @@ function check(ev){ev.preventDefault();
  emit("visa_checker_complete",dest);
 }
 document.getElementById("vcForm").addEventListener("submit",check);
-document.getElementById("vcPay").addEventListener("click",function(){emit("paywall_click",document.getElementById("dest").value);this.textContent="قريبًا — الفحص المجاني أعلاه جاهز الآن";});
+document.getElementById("vcPay").addEventListener("click",function(){emit("paywall_click",document.getElementById("dest").value);});
+document.getElementById("vcUnlock").addEventListener("click",function(){var v=document.getElementById("vcCode").value.trim().toUpperCase().replace(/[\s-]/g,"");var m=document.getElementById("vcCodeMsg");if(v==="QTVISA499"){document.querySelectorAll(".vc-lock").forEach(function(e){e.classList.remove("vc-lock")});try{localStorage.setItem("qt-visa-unlocked","1")}catch(e){}m.textContent="تم فتح الملف الكامل ✅ خطاب التغطية وإجابات النموذج صارت ظاهرة أعلاه.";emit("paywall_unlock",document.getElementById("dest").value);}else{m.textContent="الكود غير صحيح. تأكد من نسخه كما هو من ملف الشراء.";}});
+try{if(localStorage.getItem("qt-visa-unlocked")==="1"){document.querySelectorAll(".vc-lock").forEach(function(e){e.classList.remove("vc-lock")});document.getElementById("vcCodeMsg").textContent="الملف الكامل مفتوح على هذا الجهاز ✅";}}catch(e){}
 })();
 </script>
 
