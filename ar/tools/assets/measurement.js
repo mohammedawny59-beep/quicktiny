@@ -153,7 +153,7 @@
 })();
 /* QuickTiny glass unify loader 2026-12-24: ensures glass layer on every page loading measurement */
 (function(){try{if(window.__qtUnifyLoad)return;window.__qtUnifyLoad=1;
-var l=document.createElement("link");l.rel="stylesheet";l.href="/assets/qt-unify.css?v=glassall20261224";document.head.appendChild(l);
-var s=document.createElement("script");s.src="/assets/qt-unify.js?v=glassall20261224";s.defer=true;
+var l=document.createElement("link");l.rel="stylesheet";l.href="/assets/qt-unify.css?v=color603010-20261224";document.head.appendChild(l);
+var s=document.createElement("script");s.src="/assets/qt-unify.js?v=color603010-20261224";s.defer=true;
 document.body?document.body.appendChild(s):document.addEventListener("DOMContentLoaded",function(){document.body.appendChild(s)});
 }catch(e){}})();
