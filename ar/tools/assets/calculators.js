@@ -257,7 +257,7 @@ function qtInitToolsSearch(){
       const title=(sec.querySelector("h2")||{}).textContent||"";
       let secShown=0;
       sec.querySelectorAll(".tool-card").forEach(card=>{
-        const ok=(!active||title===active)&&(!favOnly||card.dataset.qtFav==="1")&&(!q||qtNorm(card.textContent).includes(q));
+        const ok=(!active||title===active)&&(!favOnly||card.dataset.qtFav==="1")&&(!q||qtSearchMatch(card.textContent,q));
         card.style.display=ok?"":"none";if(ok){shown++;secShown++;}
       });
       sec.style.display=secShown?"":"none";
@@ -616,4 +616,259 @@ function qtInitPwa(){
 }
 if(typeof document!=="undefined")document.addEventListener("DOMContentLoaded",()=>{
  qtInitDark();qtInitCountry();qtInitJourney();qtInitWhatIf();qtInitPngCard();qtInitBottomNav();qtInitPwa();
+});
+
+/* ---- Phase 3: palette, recent/history, finder, synonyms, print, embed ---- */
+const QT_CATALOG=[["net-salary", "حاسبة صافي الراتب"], ["rent-affordability", "قدرة تحمل الإيجار"], ["debt-payoff", "خطة سداد الديون"], ["emergency-fund", "صندوق الطوارئ"], ["kuwait-end-of-service", "نهاية الخدمة في الكويت"], ["saudi-end-of-service", "حاسبة مكافأة نهاية الخدمة في السعودية"], ["uae-end-of-service", "حاسبة مكافأة نهاية الخدمة في الإمارات"], ["qatar-end-of-service", "حاسبة مكافأة نهاية الخدمة في قطر"], ["oman-end-of-service", "حاسبة مكافأة نهاية الخدمة في عُمان"], ["bahrain-end-of-service", "حاسبة مكافأة نهاية الخدمة في البحرين لغير البحرينيين"], ["saudi-overtime", "حاسبة العمل الإضافي في السعودية"], ["annual-leave-payout", "حاسبة بدل الإجازة السنوية غير المستخدمة"], ["saudi-gosi-net-salary", "حاسبة خصم التأمينات الاجتماعية وصافي الراتب في السعودية"], ["salary-converter", "حاسبة تحويل الراتب بالساعة واليوم والشهر والسنة"], ["notice-period-last-day", "حاسبة فترة الإشعار وآخر يوم عمل"], ["kuwait-overtime", "حاسبة العمل الإضافي في الكويت"], ["uae-overtime", "حاسبة العمل الإضافي في الإمارات"], ["annual-leave-accrual", "حاسبة أيام الإجازة السنوية المستحقة"], ["sick-leave-pay", "حاسبة بدل الإجازة المرضية"], ["probation-end-date", "حاسبة نهاية فترة التجربة"], ["loan-installment", "حاسبة قسط القرض الشخصي"], ["car-finance", "حاسبة تمويل السيارة والتكلفة الكاملة"], ["mortgage", "حاسبة التمويل العقاري والقسط الشهري"], ["debt-burden-ratio", "حاسبة نسبة الاستقطاع وأقصى قسط شهري"], ["credit-card-payoff", "حاسبة سداد بطاقة الائتمان"], ["loan-early-settlement", "حاسبة السداد المبكر للقرض وتوفير الفائدة"], ["lease-vs-buy-car", "حاسبة تأجير السيارة مقابل شرائها"], ["compound-investment", "حاسبة الاستثمار والنمو المركب"], ["savings-goal", "حاسبة هدف الادخار والمبلغ الشهري المطلوب"], ["roi-calculator", "حاسبة العائد على الاستثمار ROI"], ["dividend-yield", "حاسبة عائد توزيعات الأرباح"], ["stock-average-cost", "حاسبة متوسط تكلفة السهم"], ["discount-calculator", "حاسبة الخصم والسعر بعد الخصم"], ["bill-split", "حاسبة تقسيم الفاتورة والإكرامية"], ["fuel-trip-cost", "حاسبة تكلفة وقود الرحلة"], ["car-depreciation", "حاسبة إهلاك قيمة السيارة"], ["inflation-purchasing-power", "حاسبة التضخم والقوة الشرائية"], ["currency-converter", "حاسبة تحويل العملات بسعر تدخله"], ["saudi-real-estate-tax", "حاسبة ضريبة التصرفات العقارية في السعودية"], ["rental-yield", "حاسبة العائد الإيجاري للعقار"], ["property-flip-profit", "حاسبة ربح شراء وتجديد وبيع العقار"], ["rent-vs-buy-home", "حاسبة الإيجار مقابل شراء منزل"], ["zakat-money", "حاسبة زكاة المال والنصاب"], ["zakat-gold", "حاسبة زكاة الذهب حسب العيار"], ["gold-value", "حاسبة قيمة الذهب حسب العيار والمصنعية"], ["vat-gulf", "حاسبة ضريبة القيمة المضافة في الخليج"], ["profit-margin", "حاسبة هامش الربح ونسبة الزيادة"], ["break-even", "حاسبة نقطة التعادل للمشاريع"], ["invoice-total", "حاسبة إجمالي الفاتورة مع الخصم والضريبة"], ["ecommerce-profit-per-order", "حاسبة ربح الطلب في التجارة الإلكترونية"], ["volumetric-shipping-weight", "حاسبة الوزن الحجمي وتكلفة الشحن"], ["import-landed-cost", "حاسبة تكلفة الاستيراد الكاملة للوحدة"], ["freelancer-hourly-rate", "حاسبة سعر ساعة العمل الحر"], ["project-pricing", "حاسبة تسعير المشروع أو الخدمة"], ["employee-total-cost", "حاسبة تكلفة الموظف الكاملة على الشركة"], ["inventory-reorder-point", "حاسبة نقطة إعادة طلب المخزون"], ["youtube-earnings-estimator", "حاسبة تقدير أرباح يوتيوب حسب RPM"], ["ad-metrics-cpm-cpc-ctr", "حاسبة CPM وCPC وCTR وتكلفة التحويل"], ["roas-ad-profit", "حاسبة ROAS وربح الإعلان"], ["cac-ltv", "حاسبة تكلفة اكتساب العميل والقيمة الدائمة CAC وLTV"]];
+const QT_SYNONYMS=[
+ ["مكافاه","نهايه خدمه","نهاية خدمة","مخالصه","مخالصة","حقوقي","تصفيه","تصفية"],
+ ["قسط","تمويل","سلفه","سلفة","دين","مديونيه"],
+ ["راتب","معاش","مرتب","صافي","خصم","استقطاع"],
+ ["ايجار","إيجار","شقه","شقة","سكن","بيت","منزل"],
+ ["سياره","سيارة","عربيه","مركبه"],
+ ["ذهب","عيار","مصنعيه","مصنعية"],
+ ["زكاه","زكاة","نصاب"],
+ ["ضريبه","ضريبة","فات","قيمه مضافه"],
+ ["اجازه","إجازة","عطله","مرضيه","مرضية"],
+ ["ادخار","توفير","تحويش","صندوق طوارئ"],
+ ["استثمار","اسهم","أسهم","توزيعات","عائد"],
+ ["خصم","تخفيض","تنزيلات","عرض"],
+ ["شحن","وزن حجمي","استيراد","جمارك"],
+ ["عمل اضافي","اوفر تايم","overtime","ساعات زياده"],
+ ["استقاله","استقالة","انهاء","إنهاء","فتره اشعار","فترة إشعار"],
+ ["تأمينات","تامينات","gosi","ساند"],
+ ["بطاقه","بطاقة","فيزا","ائتمان"],
+ ["مشروع","تسعير","عمل حر","فريلانسر","سعر الساعه"]
+];
+function qtExpandQuery(q){
+ const nq=qtNorm(q);const terms=new Set([nq]);
+ QT_SYNONYMS.forEach(group=>{
+  const ng=group.map(qtNorm);
+  if(ng.some(t=>nq.includes(t)||t.includes(nq)&&nq.length>2))ng.forEach(t=>terms.add(t));
+ });
+ return [...terms].filter(Boolean);
+}
+function qtSearchMatch(text,q){
+ if(!q)return true;
+ const nt=qtNorm(text);
+ return qtExpandQuery(q).some(t=>nt.includes(t));
+}
+function qtStoreGet(k,d){try{const v=JSON.parse(localStorage.getItem(k)||"null");return v==null?d:v;}catch(e){return d;}}
+function qtStoreSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function qtToolTitle(slug){const f=QT_CATALOG.find(t=>t[0]===slug);return f?f[1]:slug;}
+function qtRecordRecent(){
+ const form=document.querySelector("[data-calculator]");if(!form)return;
+ const slug=form.dataset.calculator;
+ let list=qtStoreGet("qt-recent-tools",[]).filter(s=>s!==slug);
+ list.unshift(slug);qtStoreSet("qt-recent-tools",list.slice(0,8));
+}
+function qtInitRecent(){
+ if(!document.getElementById("qtToolSearch"))return;
+ const recent=qtStoreGet("qt-recent-tools",[]).filter(s=>QT_CATALOG.some(t=>t[0]===s));
+ if(!recent.length||document.querySelector(".qt-recent"))return;
+ const sec=document.createElement("section");sec.className="qt-recent";sec.setAttribute("aria-label","أدوات استخدمتها مؤخرًا");
+ sec.innerHTML="<h2>استخدمتها مؤخرًا</h2><div class=\"qt-recent-row\">"+
+  recent.map(s=>'<a class="qt-recent-chip" href="/ar/tools/'+s+'">'+qtToolTitle(s)+"</a>").join("")+"</div>";
+ const anchor=document.querySelector(".qt-country")||document.querySelector(".qt-tools-search");
+ if(anchor)anchor.after(sec);
+}
+function qtInitHistory(){
+ const form=document.querySelector("[data-calculator]");const share=document.querySelector(".qt-share");
+ if(!form||!share||document.querySelector(".qt-history"))return;
+ const slug=form.dataset.calculator,key="qt-history-"+slug;
+ const box=document.createElement("div");box.className="qt-history";
+ box.innerHTML='<div class="qt-history-head"><p class="qt-whatif-title">آخر حساباتك على هذه الأداة</p><button type="button" class="qt-share-btn" data-qt-history-clear>مسح السجل</button></div><ul class="qt-history-list"></ul><p class="qt-history-note">محفوظة على جهازك فقط، ولا تُرسل لأي خادم.</p>';
+ share.appendChild(box);
+ const listEl=box.querySelector(".qt-history-list");
+ const render=()=>{
+  const items=qtStoreGet(key,[]);
+  listEl.innerHTML=items.length?items.map(i=>"<li><strong>"+i.head+"</strong><span>"+i.when+"</span></li>").join(""):"<li>غيّر أي رقم وستُحفظ النتيجة هنا تلقائيًا.</li>";
+ };
+ box.querySelector("[data-qt-history-clear]").addEventListener("click",()=>{qtStoreSet(key,[]);render();});
+ let timer=null;
+ const save=()=>{
+  const head=qtHeadline();if(!head)return;
+  const items=qtStoreGet(key,[]);
+  if(items[0]&&items[0].head===head)return;
+  items.unshift({head,when:new Date().toLocaleString("ar",{dateStyle:"medium",timeStyle:"short"})});
+  qtStoreSet(key,items.slice(0,5));render();
+ };
+ form.addEventListener("input",()=>{clearTimeout(timer);timer=setTimeout(save,900);});
+ form.addEventListener("change",()=>{clearTimeout(timer);timer=setTimeout(save,400);});
+ render();
+}
+function qtEsc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function qtHighlight(title,q){
+ if(!q)return qtEsc(title);
+ const nt=qtNorm(title);
+ for(const t of qtExpandQuery(q)){
+  const i=nt.indexOf(t);
+  if(i>=0&&t.length>1)return qtEsc(title.slice(0,i))+"<mark>"+qtEsc(title.slice(i,i+t.length))+"</mark>"+qtEsc(title.slice(i+t.length));
+ }
+ return qtEsc(title);
+}
+let qtPaletteOpen=null;
+function qtInitPalette(){
+ if(document.querySelector(".qt-palette-btn"))return;
+ const nav=document.querySelector(".qt-topnav");
+ if(nav){
+  const b=document.createElement("button");b.type="button";b.className="qt-palette-btn";
+  b.innerHTML="بحث سريع <kbd>/</kbd>";b.setAttribute("aria-haspopup","dialog");
+  b.addEventListener("click",()=>qtOpenPalette());nav.prepend(b);
+ }
+ const overlay=document.createElement("div");overlay.className="qt-palette-overlay";overlay.hidden=true;
+ overlay.innerHTML='<div class="qt-palette" role="dialog" aria-modal="true" aria-label="بحث سريع عن أداة">'+
+  '<div class="qt-palette-head"><input type="search" class="qt-palette-input" placeholder="ابحث بالعربي أو بالعامية… مثال: مخالصة، قسط سيارة" aria-label="ابحث عن أداة" autocomplete="off"><button type="button" class="qt-palette-x" aria-label="إغلاق البحث">×</button></div>'+
+  '<div class="qt-palette-list" role="listbox" aria-label="نتائج البحث"></div>'+
+  '<p class="qt-palette-hint">↑ ↓ للتنقل · Enter للفتح · Esc للإغلاق</p></div>';
+ document.body.appendChild(overlay);
+ const input=overlay.querySelector(".qt-palette-input"),list=overlay.querySelector(".qt-palette-list");
+ let items=[],active=0,lastFocus=null;
+ const favs=()=>qtStoreGet("qt-favs-v1",[]).map(p=>String(p).split("/").filter(Boolean).pop());
+ const render=()=>{
+  const q=input.value.trim();let groups=[];
+  if(!q){
+   const f=favs().filter(s=>QT_CATALOG.some(t=>t[0]===s));
+   const r=qtStoreGet("qt-recent-tools",[]).filter(s=>QT_CATALOG.some(t=>t[0]===s));
+   if(f.length)groups.push(["المفضلة",f]);
+   if(r.length)groups.push(["استخدمتها مؤخرًا",r]);
+   groups.push(["كل الأدوات",QT_CATALOG.map(t=>t[0])]);
+  }else{
+   groups=[["النتائج",QT_CATALOG.filter(t=>qtSearchMatch(t[1]+" "+t[0].replace(/-/g," "),q)).map(t=>t[0])]];
+  }
+  items=[];let htmlOut="";
+  groups.forEach(([label,slugs])=>{
+   const uniq=[...new Set(slugs)].filter(s=>!items.includes(s));
+   if(!uniq.length)return;
+   htmlOut+='<p class="qt-palette-group">'+label+"</p>";
+   uniq.forEach(s=>{
+    const idx=items.length;items.push(s);
+    htmlOut+='<a role="option" id="qt-pal-'+idx+'" aria-selected="'+(idx===active)+'" class="qt-palette-item'+(idx===active?" qt-active":"")+'" href="/ar/tools/'+s+'">'+qtHighlight(qtToolTitle(s),q)+"</a>";
+   });
+  });
+  list.innerHTML=htmlOut||'<p class="qt-palette-empty">ما لقينا أداة بهالاسم. جرّب كلمة ثانية مثل: راتب، قسط، ذهب.</p>';
+  input.setAttribute("aria-activedescendant",items.length?"qt-pal-"+active:"");
+ };
+ const setActive=i=>{
+  if(!items.length)return;
+  active=(i+items.length)%items.length;render();
+  const el=document.getElementById("qt-pal-"+active);if(el)el.scrollIntoView({block:"nearest"});
+ };
+ const close=()=>{overlay.hidden=true;document.body.classList.remove("qt-palette-lock");if(lastFocus)lastFocus.focus();};
+ qtPaletteOpen=()=>{
+  lastFocus=document.activeElement;overlay.hidden=false;document.body.classList.add("qt-palette-lock");
+  input.value="";active=0;render();setTimeout(()=>input.focus(),30);
+ };
+ overlay.querySelector(".qt-palette-x").addEventListener("click",close);
+ overlay.addEventListener("click",e=>{if(e.target===overlay)close();});
+ input.addEventListener("input",()=>{active=0;render();});
+ input.addEventListener("keydown",e=>{
+  if(e.key==="ArrowDown"){e.preventDefault();setActive(active+1);}
+  else if(e.key==="ArrowUp"){e.preventDefault();setActive(active-1);}
+  else if(e.key==="Enter"&&items[active]){e.preventDefault();location.href="/ar/tools/"+items[active];}
+  else if(e.key==="Escape"){e.preventDefault();close();}
+ });
+ document.addEventListener("keydown",e=>{
+  const tag=(document.activeElement||{}).tagName;
+  if(e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test(tag||"")){e.preventDefault();qtOpenPalette();}
+  if(e.key==="Escape"&&!overlay.hidden)close();
+ });
+ const navSearch=document.querySelector("[data-qt-nav-search]");
+ if(navSearch)navSearch.addEventListener("click",e=>{e.stopImmediatePropagation();e.preventDefault();qtOpenPalette();},true);
+}
+function qtOpenPalette(){if(qtPaletteOpen)qtPaletteOpen();}
+const QT_FINDER=[
+ {label:"راتبي وحقوقي",icon:"◈",next:[
+   {label:"نهاية الخدمة / المخالصة",country:true},
+   {label:"صافي الراتب بعد الخصم",slug:"net-salary"},
+   {label:"إجازاتي وبدلاتها",slug:"annual-leave-payout"},
+   {label:"العمل الإضافي",countryOvertime:true}]},
+ {label:"قسط أو دين",icon:"◎",next:[
+   {label:"قسط قرض شخصي",slug:"loan-installment"},
+   {label:"تمويل سيارة",slug:"car-finance"},
+   {label:"تمويل عقاري",slug:"mortgage"},
+   {label:"أقدر أتحمل قسط إضافي؟",slug:"debt-burden-ratio"}]},
+ {label:"ادخار واستثمار",icon:"⬢",next:[
+   {label:"هدف ادخار",slug:"savings-goal"},
+   {label:"صندوق طوارئ",slug:"emergency-fund"},
+   {label:"نمو استثمار شهري",slug:"compound-investment"},
+   {label:"زكاة مالي أو ذهبي",slug:"zakat-money"}]},
+ {label:"شغلي ومشروعي",icon:"⬣",next:[
+   {label:"هامش الربح",slug:"profit-margin"},
+   {label:"نقطة التعادل",slug:"break-even"},
+   {label:"ربح طلب متجر",slug:"ecommerce-profit-per-order"},
+   {label:"سعر ساعة العمل الحر",slug:"freelancer-hourly-rate"}]}
+];
+function qtInitFinder(){
+ if(!document.getElementById("qtToolSearch")||document.querySelector(".qt-finder"))return;
+ const sec=document.createElement("section");sec.className="qt-finder";sec.setAttribute("aria-label","مرشد اختيار الأداة");
+ sec.innerHTML='<h2>شو بدك تحسب؟</h2><p>ثلاث لمسات ونوصلك للأداة الصح.</p><div class="qt-finder-body"></div>';
+ const anchor=document.querySelector(".qt-country")||document.querySelector(".qt-tools-search");
+ if(anchor)anchor.before(sec);else document.querySelector("main").prepend(sec);
+ const body=sec.querySelector(".qt-finder-body");
+ const step1=()=>{
+  body.innerHTML='<div class="qt-finder-grid" role="group" aria-label="اختر الموضوع">'+
+   QT_FINDER.map((c,i)=>'<button type="button" class="qt-finder-card" data-i="'+i+'"><span aria-hidden="true">'+c.icon+"</span>"+c.label+"</button>").join("")+"</div>";
+  body.querySelectorAll("[data-i]").forEach(b=>b.addEventListener("click",()=>step2(QT_FINDER[+b.dataset.i])));
+ };
+ const step2=cat=>{
+  body.innerHTML='<button type="button" class="qt-finder-back">← رجوع</button><div class="qt-finder-grid" role="group" aria-label="اختر الحالة">'+
+   cat.next.map((n,i)=>'<button type="button" class="qt-finder-card" data-i="'+i+'">'+n.label+"</button>").join("")+"</div>";
+  body.querySelector(".qt-finder-back").addEventListener("click",step1);
+  body.querySelectorAll("[data-i]").forEach(b=>b.addEventListener("click",()=>{
+   const n=cat.next[+b.dataset.i];
+   if(n.slug){location.href="/ar/tools/"+n.slug;return;}
+   step3(n);
+  }));
+ };
+ const step3=n=>{
+  body.innerHTML='<button type="button" class="qt-finder-back">← رجوع</button><p class="qt-finder-q">بأي دولة؟</p><div class="qt-finder-grid" role="group" aria-label="اختر الدولة">'+
+   Object.entries(QT_COUNTRIES).map(([c,d])=>'<button type="button" class="qt-finder-card" data-c="'+c+'">'+d.name+"</button>").join("")+"</div>";
+  body.querySelector(".qt-finder-back").addEventListener("click",step1);
+  body.querySelectorAll("[data-c]").forEach(b=>b.addEventListener("click",()=>{
+   const c=b.dataset.c;qtSetCountry(c);
+   const slug=n.countryOvertime?(QT_COUNTRIES[c].tools.find(s=>s.includes("overtime"))||QT_COUNTRIES[c].tools[0]):QT_COUNTRIES[c].tools[0];
+   location.href="/ar/tools/"+slug;
+  }));
+ };
+ step1();
+}
+function qtInitPrint(){
+ const form=document.querySelector("[data-calculator]");const row=document.querySelector(".qt-share-row");
+ if(!form||!row||row.querySelector('[data-channel="print"]'))return;
+ const b=document.createElement("button");b.type="button";b.className="qt-share-btn";
+ b.dataset.channel="print";b.textContent="طباعة / حفظ PDF";
+ b.addEventListener("click",()=>window.print());
+ row.appendChild(b);
+}
+function qtInitEmbed(){
+ if(!document.getElementById("qtToolSearch")||document.querySelector(".qt-embed"))return;
+ const sec=document.createElement("section");sec.className="qt-embed";sec.setAttribute("aria-label","تضمين أداة في موقعك");
+ sec.innerHTML='<h2>عندك مدونة أو موقع؟ ضمّن أي حاسبة مجانًا</h2><p>انسخ الكود والصقه بصفحتك، وبيظهر لزوارك زر يفتح الحاسبة عندنا مع رابط لموقعك يفيدك بالزيارات.</p>'+
+  '<label class="qt-embed-label" for="qtEmbedTool">اختر الأداة</label><select id="qtEmbedTool" class="qt-embed-select">'+
+  QT_CATALOG.map(t=>'<option value="'+t[0]+'">'+qtEsc(t[1])+"</option>").join("")+"</select>"+
+  '<label class="qt-embed-label" for="qtEmbedCode">كود التضمين</label><textarea id="qtEmbedCode" class="qt-embed-code" rows="4" readonly dir="ltr"></textarea>'+
+  '<button type="button" class="qt-install-btn" data-qt-embed-copy>نسخ الكود</button> <span class="qt-embed-status" aria-live="polite"></span>';
+ const main=document.querySelector("main");if(main)main.appendChild(sec);
+ const sel=sec.querySelector("#qtEmbedTool"),code=sec.querySelector("#qtEmbedCode"),status=sec.querySelector(".qt-embed-status");
+ const render=()=>{
+  const slug=sel.value,title=qtToolTitle(slug);
+  code.value='<div style="border:1.5px solid #D2EBDB;border-radius:20px;padding:20px;font-family:sans-serif;text-align:center;background:#EFFAF3">\n'+
+   '  <p style="margin:0 0 12px;font-weight:700;color:#0B2B21">'+title+'</p>\n'+
+   '  <a href="https://quicktinyv2.vercel.app/ar/tools/'+slug+'" target="_blank" rel="noopener" style="display:inline-block;background:#059669;color:#fff;padding:12px 26px;border-radius:999px;text-decoration:none;font-weight:700">احسبها مجانًا في QuickTiny</a>\n</div>';
+ };
+ sel.addEventListener("change",render);render();
+ sec.querySelector("[data-qt-embed-copy]").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText(code.value);status.textContent="نُسخ الكود ✓";}
+  catch(e){code.select();status.textContent="حدد الكود وانسخه يدويًا.";}
+ });
+}
+function qtInitPerfA11y(){
+ document.querySelectorAll("img:not([loading])").forEach((img,i)=>{
+  if(i>0){img.loading="lazy";img.decoding="async";}
+ });
+ document.querySelectorAll("iframe:not([loading])").forEach(f=>{f.loading="lazy";});
+}
+if(typeof document!=="undefined")document.addEventListener("DOMContentLoaded",()=>{
+ qtRecordRecent();qtInitPalette();qtInitFinder();qtInitRecent();qtInitHistory();qtInitPrint();qtInitEmbed();qtInitPerfA11y();
 });
