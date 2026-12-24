@@ -41,6 +41,37 @@ html[data-theme=dark] .ap-var span{color:#d1fae5}html[data-theme=dark] .ap-var b
 .ap-car figure{margin:0}.ap-car canvas{width:100%;height:auto;border-radius:16px;border:2px solid #059669;background:#111}
 .ap-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem 1rem}
 input[type=color]{height:44px;padding:2px}
+
+/* QuickTiny conversion upgrades */
+.qtc-bundle{background:linear-gradient(135deg,#06392c,#047857);color:#ecfdf5;border-radius:26px;padding:22px;margin:0 0 1rem;box-shadow:0 14px 34px -18px rgba(6,57,44,.55)}
+.qtc-bundle h2{color:#fff;margin:.2rem 0}.qtc-bundle p{color:#d1fae5;margin:.4rem 0}
+.qtc-bundle .qtc-price{font-size:1.6rem;font-weight:800;color:#fde68a}.qtc-bundle s{color:#a7f3d0}
+.qtc-bundle-btn{display:inline-block;background:#f5c451;color:#3a2703;font-weight:800;padding:.8rem 1.5rem;border-radius:999px;text-decoration:none;margin-top:.5rem}
+.qtc-anchor{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;margin:1rem 0}
+.qtc-anchor div{border:1.5px solid #afdcc2;border-radius:18px;padding:14px;background:#effaf3;color:#0b2b21}
+.qtc-anchor b{display:block;font-size:1.25rem;color:#046c4e}
+html[data-theme=dark] .qtc-anchor div{background:#0b2e25;color:#ecfdf5;border-color:#065f46}
+html[data-theme=dark] .qtc-anchor b{color:#6ee7b7}
+.qtc-guarantee{border-inline-start:5px solid #047857;background:#effaf3;color:#064e3b;padding:.8rem 1rem;border-radius:14px;margin:1rem 0}
+html[data-theme=dark] .qtc-guarantee{background:#0b2e25;color:#d1fae5}
+.qtc-ba{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1rem 0}
+.qtc-ba figure{margin:0;border-radius:18px;padding:16px;min-height:150px}
+.qtc-before{background:#f1f5f9;color:#334155;border:1.5px dashed #94a3b8}
+.qtc-after{background:linear-gradient(150deg,#06392c,#0e9f76);color:#ecfdf5}
+.qtc-ba figcaption{font-weight:800;margin-bottom:.5rem}.qtc-after figcaption{color:#fde68a}
+.qtc-ba ul{margin:0;padding-inline-start:1.1rem}
+html[data-theme=dark] .qtc-before{background:#1e293b;color:#e2e8f0;border-color:#64748b}
+.qtc-share{display:flex;gap:.6rem;flex-wrap:wrap;margin:.8rem 0}
+.qtc-share a,.qtc-share button{flex:1;min-width:160px;text-align:center;font:inherit;font-weight:800;padding:.8rem 1rem;border-radius:999px;border:2px solid #047857;background:#047857;color:#fff;text-decoration:none;cursor:pointer}
+.qtc-coupon{display:none;border:2px dashed #b45309;background:#fffbeb;color:#78350f;border-radius:14px;padding:.9rem 1rem;margin:.6rem 0}
+html[data-theme=dark] .qtc-coupon{background:#2a1d05;color:#fde68a;border-color:#f5c451}
+.qtc-coupon code{font-size:1.2rem;font-weight:800;letter-spacing:.08em}
+.qtc-sticky{display:none}
+@media(max-width:760px){.qtc-sticky{display:flex;gap:.6rem;align-items:center;position:fixed;inset-inline:10px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:60;background:#06392c;color:#ecfdf5;border-radius:999px;padding:.55rem .7rem .55rem 1rem;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}
+.qtc-sticky span{flex:1;font-weight:800;font-size:.92rem}.qtc-sticky b{color:#fde68a}
+.qtc-sticky a{background:#f5c451;color:#3a2703;font-weight:800;padding:.65rem 1.1rem;border-radius:999px;text-decoration:none;white-space:nowrap}
+body{padding-bottom:150px}.qtc-ba{grid-template-columns:1fr}}
+@media print{.qtc-sticky,.qtc-share{display:none!important}}
 </style><link rel="stylesheet" href="/assets/qt-unify.css"></head><body>
 <header class="qt-topbar"><div class="wrap qt-topbar-in"><a class="brand" href="/ar/tools">Quick<span>Tiny</span></a><nav class="qt-topnav" aria-label="التنقل"><a href="/ar">الرئيسية العربية</a><a href="/ar/tools">كل الأدوات</a><a href="/" lang="en">English</a></nav></div></header>
 <main class="wrap">
@@ -133,14 +164,17 @@ input[type=color]{height:44px;padding:2px}
 <div class="ap-row"><button id="apCopyBtn" type="button">نسخ النصوص</button>
 <button id="apPack" type="button">تنزيل الحزمة كاملة ZIP — $4.99</button></div></section>
 
-<section class="card ap-pay"><h2>الحزمة الكاملة — $4.99 دفعة واحدة</h2>
+<section class="qtc-bundle" id="bundle-soon" aria-label="عرض الحزمة المزدوجة"><span class="qt-paid-badge">وفّر $1.99</span><h2>الأداتان معًا بـ <span class="qtc-price">$7.99</span> <s>$9.98</s></h2><p>فاحص ملف الفيزا + AI Ad Pack Studio في حزمة واحدة: جهّز ملف سفرك، وبع منتجك بتصاميم احترافية — دفعة واحدة، بدون اشتراك.</p><a class="qtc-bundle-btn" href="#bundle-soon" data-qtc="bundle" aria-disabled="true">الحزمة المزدوجة $7.99 — تُفتح قريبًا</a><p class="hint" style="color:#d1fae5">رابط شراء الحزمة يُفعَّل قريبًا على Payhip؛ حتى ذلك الحين كل أداة متاحة منفردة بـ $4.99 بالأسفل.</p></section><section class="card"><h2>قبل / بعد: من صورة جوال إلى حملة</h2><div class="qtc-ba"><figure class="qtc-before"><figcaption>قبل</figcaption><ul><li>صورة منتج على خلفية غرفة عادية</li><li>إضاءة ضعيفة وسعر غير واضح</li><li>منشور واحد بلا كاروسيل ولا فيديو</li><li>كابشن مرتجل بلا رسالة واتساب</li></ul></figure><figure class="qtc-after"><figcaption>بعد — مع QuickTiny</figcaption><ul><li>منتجك كاملًا على مشهد «عطور فاخرة» أو «رخام أبيض» أو «مجلس خليجي» من 16 مشهدًا</li><li>سعر وعنوان وهوية متجرك وواتساب على التصميم</li><li>3 مقاسات + كاروسيل 5 شرائح + فيديو 10 ثوانٍ بموسيقى</li><li>نصوص وهوگات بلهجتك ورسالة طلب جاهزة</li></ul></figure></div><p class="hint">جرّب بنفسك أعلى الصفحة: ارفع صورة منتجك وقارن قبل/بعد بالمؤشر في قسم «تصاميمك» — المعاينة مجانية وتحمل علامة «صُنع بـ QuickTiny»، والحزمة الكاملة بدون علامة وبدقة 1080.</p>
+<h3>قارن التكلفة بصراحة</h3><div class="qtc-anchor"><div>مصمم + مونتير لحملة منتج واحدة<b>مئات الدولارات غالبًا</b>حسب السوق وعدد التصاميم والفيديو</div><div>الحزمة الكاملة هنا<b>$4.99 مرة واحدة</b>كل المشاهد والمقاسات والكاروسيل والفيديو والنصوص، بدون اشتراك</div><div>تصوير منتج احترافي بجلسة<b>تكلفة إضافية منفصلة</b>هذه الأداة تستخدم صورتك الحقيقية كما هي</div></div>
+<div class="qtc-guarantee"><strong>ضمان صريح:</strong> إذا اشتريت ولم يعمل رمز الوصول أو لم تُفتح الحزمة الكاملة، راسلنا عبر Payhip وسنصلحه أو نعيد لك المبلغ عبر Payhip. جرّب المعاينة المجانية أولًا وتأكد أن النتيجة تناسب منتجك قبل الدفع.</div>
+<h3>شارك نتيجتك… وخذ كوبون الحزمة</h3><p>المعاينة المجانية تحمل علامة «صُنع بـ QuickTiny». شاركها مع صديق يحتاجها، وبعد المشاركة يظهر لك كود كوبون الحزمة المزدوجة.</p><div class="qtc-share"><a href="https://wa.me/?text=%D8%AD%D9%88%D9%91%D9%84%D8%AA%20%D8%B5%D9%88%D8%B1%D8%A9%20%D9%85%D9%86%D8%AA%D8%AC%D9%8A%20%D8%A5%D9%84%D9%89%20%D8%AA%D8%B5%D8%A7%D9%85%D9%8A%D9%85%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D9%8A%D8%A9%20%D9%85%D8%AC%D8%A7%D9%86%D9%8B%D8%A7%20%E2%80%94%20%D8%AC%D8%B1%D9%91%D8%A8%20%D8%A8%D9%86%D9%81%D8%B3%D9%83%D8%8C%20%D8%B5%D9%8F%D9%86%D8%B9%20%D8%A8%D9%80%20QuickTiny%20https%3A//quicktinyv2.vercel.app/ar/tools/ad-pack-studio" target="_blank" rel="noopener" data-qtc-share="whatsapp">مشاركة عبر واتساب</a><button type="button" data-qtc-share="copy" data-qtc-text="حوّلت صورة منتجي إلى تصاميم إعلانية مجانًا — جرّب بنفسك، صُنع بـ QuickTiny https://quicktinyv2.vercel.app/ar/tools/ad-pack-studio">نسخ رابط المشاركة</button></div><div class="qtc-coupon" data-qtc-coupon aria-live="polite">شكرًا للمشاركة! كود كوبون الحزمة: <code dir="ltr">SHAREBUNDLE</code><br>تنبيه صريح: الكوبون لم يُفعَّل بعد على Payhip — سيُنشئه صاحب الموقع قريبًا، فاحفظ الكود واستخدمه عند فتح رابط الحزمة $7.99. لا نعد بخصم قبل تفعيله فعليًا.</div></section><section class="card ap-pay"><h2>الحزمة الكاملة — $4.99 دفعة واحدة</h2>
 <p>دقة كاملة 1080 بدون علامة مائية، كل المشاهد الستة عشر وكل المقاسات، الكاروسيل، تصدير الفيديو بالموسيقى، وملف ZIP فيه التصاميم والنصوص ورسالة واتساب جاهزة. بدون اشتراك شهري.</p>
 <a id="apPay" href="https://payhip.com/b/E5Yea" target="_blank" rel="noopener" style="display:inline-block;padding:.8rem 1.6rem;border-radius:999px;background:#047857;color:#fff;font-weight:700;text-decoration:none">اشترِ الحزمة الكاملة — $4.99</a>
 <div class="ap-row" style="margin-top:.8rem"><input id="apCode" type="text" placeholder="رمز الوصول بعد الشراء" autocomplete="off"><button id="apUnlock" type="button">فتح الحزمة</button></div>
 <div id="apPayMsg" aria-live="polite"></div></section>
 
 <section class="card"><h2>أسئلة شائعة</h2>
-<h3>هل تُرفع صورة منتجي إلى خادم؟</h3><p>لا. إزالة الخلفية بالذكاء الاصطناعي تتم داخل متصفحك بنموذج يُنزَّل مرة واحدة (~55 ميغابايت) ثم يُحفظ في ذاكرة المتصفح، فتكون المرات التالية أسرع. صورتك لا تغادر جهازك أبدًا.</p>
+<h3>ليش أدفع إذا المعاينة مجانية؟</h3><p>المعاينة المجانية بدقة أقل وتحمل علامة «صُنع بـ QuickTiny» لتجرّب المشاهد على منتجك الحقيقي. الـ $4.99 تفتح الدقة الكاملة 1080 بدون علامة، وكل المشاهد الستة عشر والمقاسات والكاروسيل وتصدير الفيديو وملف ZIP — عمل مصمم ومونتير يكلّف غالبًا مئات الدولارات لحملة واحدة.</p><h3>إذا ما اشتغل رمز الوصول بعد الشراء؟</h3><p>راسلنا عبر Payhip بطلب الشراء؛ نصلح الرمز أو نعيد المبلغ عبر Payhip.</p><h3>هل صورة منتجي خاصة؟</h3><p>نعم. إزالة الخلفية والتصميم والفيديو تتم محليًا في متصفحك؛ صورتك لا تُرفع لأي خادم.</p><h3>هل تُرفع صورة منتجي إلى خادم؟</h3><p>لا. إزالة الخلفية بالذكاء الاصطناعي تتم داخل متصفحك بنموذج يُنزَّل مرة واحدة (~55 ميغابايت) ثم يُحفظ في ذاكرة المتصفح، فتكون المرات التالية أسرع. صورتك لا تغادر جهازك أبدًا.</p>
 <h3>هل يتغير شكل منتجي أو يُقصّ منه شيء؟</h3><p>لا نولّد صورة جديدة لمنتجك ولا نقصّه؛ نستخدم صورتك الحقيقية كاملة كما هي ونضعها على مشهد تصوير احترافي، حتى يبقى الشكل والشعار مطابقين لما يصل العميل. يمكنك سحب المنتج وتكبيره أو تصغيره بنفسك.</p>
 <h3>ما صيغة الفيديو؟</h3><p>MP4 جاهز لإنستغرام وتيك توك عبر ffmpeg.wasm داخل متصفحك، أو WebM أسرع. كل المعالجة على جهازك.</p>
 <h3>ما الأدوات مفتوحة المصدر المستخدمة؟</h3><p>ISNet عبر imgly، وBiRefNet (MIT)، وMODNet (Apache-2.0)، وDepth Anything V2 Small (Apache-2.0) عبر Transformers.js، وReal-ESRGAN (BSD-3) عبر ONNX Runtime Web، وffmpeg.wasm (MIT) مع FFmpeg. لم نستخدم RMBG لأن ترخيصه غير تجاري. كل النماذج تعمل محليًا بعد تنزيلها مرة واحدة.</p>
@@ -728,5 +762,5 @@ loadScene(scene,renderAll);
 renderAll();
 })();
 </script>
-<script src="/ar/tools/assets/measurement.js"></script>
+<div class="qtc-sticky" role="complementary" aria-label="شراء سريع"><span>الحزمة الكاملة <b>$4.99</b> · الحزمة $7.99</span><a href="https://payhip.com/b/E5Yea" target="_blank" rel="noopener" data-qtc="sticky_buy">اشترِ الآن</a></div><script>(function(){function qtcEmit(n){try{document.dispatchEvent(new CustomEvent("qt:conversion-event",{detail:{name:n,tool:document.title}}))}catch(e){}if(window.gtag)gtag("event",n,{page:location.pathname})}document.querySelectorAll("[data-qtc]").forEach(function(el){el.addEventListener("click",function(ev){qtcEmit("qtc_"+el.getAttribute("data-qtc"));if(el.getAttribute("href")==="#bundle-soon"){ev.preventDefault();el.textContent="قريبًا على Payhip — كل أداة متاحة الآن بـ $4.99 بالأسفل"}})});document.querySelectorAll("[data-qtc-share]").forEach(function(el){el.addEventListener("click",function(){var kind=el.getAttribute("data-qtc-share");if(kind==="copy"&&navigator.clipboard){navigator.clipboard.writeText(el.getAttribute("data-qtc-text"));el.textContent="تم النسخ ✓"}var c=document.querySelector("[data-qtc-coupon]");if(c)c.style.display="block";qtcEmit("qtc_share_"+kind)})})})();</script><script src="/ar/tools/assets/measurement.js"></script>
 <script defer src="/assets/qt-unify.js"></script></body></html>
