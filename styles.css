@@ -872,3 +872,20 @@ body.qt-mint-home .eyebrow{color:var(--accent-hover)}
 body.qt-mint-home .eyebrow::before{background:var(--accent-2);box-shadow:none}
 body.qt-mint-home .aurora{opacity:.55}
 @media(prefers-reduced-motion:reduce){body.qt-mint-home .hero-enter{animation:none!important}}
+
+/* ---- Phase 3: mint identity + dark for all English/Arabic frame pages ---- */
+body{--radius:18px;--radius-lg:26px}
+html[data-theme="light"]{--bg:#EFFAF3;--bg-soft:#DFF3E6;--card:#ffffff;--card-solid:#ffffff;--card-hover:#F4FCF7;--line:#D2EBDB;--line-strong:#AFDCC2;--text:#0B2B21;--text-dim:#33584A;--muted:#426354;--accent:#059669;--accent-hover:#046C4E;--accent-dim:rgba(5,150,105,.12);--accent-2:#E85D3D;--cyan:#0E9F76;--grad:linear-gradient(135deg,#059669,#0E9F76);--grad-text:linear-gradient(90deg,#046C4E,#059669);--glow:0 18px 44px -20px rgba(6,57,44,.4)}
+html[data-theme="dark"]{--bg:#06231B;--bg-soft:#0B3529;--card:#0B3529;--card-solid:#0B3529;--card-hover:#0E4232;--line:#14503D;--line-strong:#1D6B52;--text:#EAFBF2;--text-dim:#C4E6D5;--muted:#A7CDBB;--accent:#10B981;--accent-hover:#34D399;--accent-dim:rgba(16,185,129,.16);--accent-2:#FF8A6B;--cyan:#34D399;--grad:linear-gradient(135deg,#059669,#10B981);--grad-text:linear-gradient(90deg,#6EE7B7,#34D399);--glow:0 18px 44px -20px rgba(0,0,0,.55)}
+.site-header{background:color-mix(in srgb,var(--bg) 88%,transparent);border-bottom:1px solid var(--line)}
+.logo .dot{color:var(--accent-2)}
+.btn{border-radius:999px}
+.btn-secondary,.chip{border-radius:999px}
+.tool-card,.stat,.card{border-radius:26px}
+.tool-panel{border-radius:30px}
+.eyebrow{color:var(--accent-hover)}
+.eyebrow::before{background:var(--accent-2);box-shadow:none}
+.aurora{opacity:.5}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.aurora::before,.aurora::after,.eyebrow::before{animation:none!important}}
+@media print{header,footer,.site-header{display:none!important}body{background:#fff!important;color:#000!important}}
