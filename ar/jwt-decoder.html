@@ -57,7 +57,7 @@
     .jw-sign textarea{font:12.5px/1.5 var(--mono);min-height:120px}
     .jw-sign summary{cursor:pointer;font-weight:700}
   </style>
-<link rel="stylesheet" href="/assets/qt-unify.css?v=glassall20261224"><style>pre,code{direction:ltr;text-align:left}textarea.code{direction:ltr}</style><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied"});gtag("js",new Date());gtag("config","G-GGCXN4V1KQ");</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-GGCXN4V1KQ"></script></head>
+<link rel="stylesheet" href="/assets/qt-unify.css?v=glassall20261224"><style>pre,code{direction:ltr;text-align:left}textarea.code{direction:ltr}</style><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied"});gtag("js",new Date());gtag("config","G-GGCXN4V1KQ");</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-GGCXN4V1KQ"></script><script type="application/ld+json" data-qt-seo="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is a JWT encrypted?","acceptedAnswer":{"@type":"Answer","text":"No. A normal JWT (JWS) is only Base64URL-encoded and signed — anyone holding it can read the payload. The signature proves who issued it and that it wasn't changed. Encrypted tokens (JWE) have five parts and can't be read without the key."}},{"@type":"Question","name":"Where do I find the public key?","acceptedAnswer":{"@type":"Answer","text":"Most identity providers publish it at /.well-known/jwks.json (the jwks_uri in their OpenID configuration). Paste the whole JSON — the right key is picked by the token's kid ."}},{"@type":"Question","name":"Why is my token “expired” when it just worked?","acceptedAnswer":{"@type":"Answer","text":"Check your computer's clock — expiry is compared to your device time. Servers usually allow a minute or two of clock skew."}}]}</script></head>
 <body>
 <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
 <div class="aurora" aria-hidden="true"></div>
@@ -86,7 +86,7 @@
       <span class="badge">جديد</span>
     </div>
     <h1>فك تشفير JWT والتحقق منه — اقرأ الرموز وافحصها وتحقّق منها</h1>
-    <p>افك تشفير رموز JWT وافحص تاريخ انتهائها وتحقّق من توقيعها محلياً في متصفحك.</p>
+    <p>افك تشفير رموز JWT وافحص تاريخ انتهائها وتحقّق من توقيعها محلياً في متصفحك.</p><section data-qt-seo="summary" aria-label="الإجابة المختصرة" style="background:rgba(255,255,255,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(4,120,87,.22);border-radius:24px;padding:20px 22px;margin:22px auto;box-shadow:0 12px 32px rgba(4,120,87,.10);color:#123528;max-width:1080px;padding:16px 20px;margin:16px auto"><p style="margin:0"><strong style="color:#047857">الإجابة المختصرة:</strong> فك تشفير JWT والتحقق منه — اقرأ الرموز وافحصها وتحقّق منها في QuickTiny: افك تشفير رموز JWT وافحص تاريخ انتهائها وتحقّق من توقيعها محلياً في متصفحك. وهي جزء من مجموعة النصوص والمطوّرين ضمن أدوات المتصفح المجانية.</p></section>
     <a href="#tool" class="jump-to-tool">Decode a token <svg class="jump-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
   </section>
 
@@ -157,7 +157,7 @@
     </div>
   </div>
 </div>
-<footer>
+<section data-qt-seo="related" aria-label="أدوات ذات صلة في هذه المجموعة" style="background:rgba(255,255,255,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(4,120,87,.22);border-radius:24px;padding:20px 22px;margin:22px auto;box-shadow:0 12px 32px rgba(4,120,87,.10);color:#123528;max-width:1080px"><h2 style="margin:0 0 10px;color:#047857;font-size:1.25rem">أدوات ذات صلة في هذه المجموعة</h2><nav><a style="display:inline-block;background:rgba(255,255,255,.75);border:1px solid rgba(4,120,87,.25);border-radius:999px;padding:8px 14px;margin:4px 4px 4px 0;color:#047857;text-decoration:none;font-weight:600" href="/ar/categories/text-developer">كل أدوات النصوص والمطوّرين</a><a style="display:inline-block;background:rgba(255,255,255,.75);border:1px solid rgba(4,120,87,.25);border-radius:999px;padding:8px 14px;margin:4px 4px 4px 0;color:#047857;text-decoration:none;font-weight:600" href="/ar/cron-explainer">شرح Cron</a><a style="display:inline-block;background:rgba(255,255,255,.75);border:1px solid rgba(4,120,87,.25);border-radius:999px;padding:8px 14px;margin:4px 4px 4px 0;color:#047857;text-decoration:none;font-weight:600" href="/ar/password-generator">مولّد كلمات المرور</a><a style="display:inline-block;background:rgba(255,255,255,.75);border:1px solid rgba(4,120,87,.25);border-radius:999px;padding:8px 14px;margin:4px 4px 4px 0;color:#047857;text-decoration:none;font-weight:600" href="/ar/fancy-name-generator">مولّد أسماء مزخرفة</a><a style="display:inline-block;background:rgba(255,255,255,.75);border:1px solid rgba(4,120,87,.25);border-radius:999px;padding:8px 14px;margin:4px 4px 4px 0;color:#047857;text-decoration:none;font-weight:600" href="/ar/private-browser-tools">أدوات متصفح خاصة</a><a style="display:inline-block;background:rgba(255,255,255,.75);border:1px solid rgba(4,120,87,.25);border-radius:999px;padding:8px 14px;margin:4px 4px 4px 0;color:#047857;text-decoration:none;font-weight:600" href="/ar">كل أدوات QuickTiny</a></nav></section><footer>
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-col">
@@ -231,7 +231,7 @@
       <span>بدون تسجيل · يعمل في المتصفح · يحترم الخصوصية</span>
       <a href="https://tools.launchllama.co?utm_source=badge&utm_medium=referral" target="_blank" rel="noopener noreferrer">
         <img src="https://tools.launchllama.co/featured-badge-white.jpg?v=5" loading="lazy" decoding="async"
-          alt="As seen on Launch Llama Newsletter"
+          alt="ظهر QuickTiny في نشرة Launch Llama"
           width="200" height="52" />
       </a>
     </div>
@@ -242,5 +242,5 @@
 <script defer src="/_vercel/insights/script.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"QuickTiny JWT Decoder","url":"https://quicktinyv2.vercel.app/ar/jwt-decoder","description":"افك تشفير رموز JWT وافحص تاريخ انتهائها وتحقّق من توقيعها محلياً في متصفحك.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://quicktinyv2.vercel.app/"},{"@type":"ListItem","position":2,"name":"JWT Decoder","item":"https://quicktinyv2.vercel.app/ar/jwt-decoder"}]}</script>
-</body>
+<nav data-qt-ai="altlang" aria-label="Language version" style="max-width:1080px;margin:14px auto"><a hreflang="en" href="/jwt-decoder" style="display:inline-block;background:rgba(255,255,255,.75);border:1px solid rgba(4,120,87,.25);border-radius:999px;padding:8px 14px;color:#047857;text-decoration:none;font-weight:600">This page in English</a></nav></body>
 </html>
