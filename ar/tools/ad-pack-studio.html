@@ -2,7 +2,7 @@
 <title>AI Ad Pack Studio | حوّل صورة منتجك إلى حملة إعلانية جاهزة | QuickTiny</title>
 <meta name="description" content="ارفع صورة منتجك: إزالة خلفية بالذكاء الاصطناعي داخل متصفحك، و١٦ مشهدًا فاخرًا، وثلاثة محركات فصل AI، وتكبير Real-ESRGAN، وعمق ثلاثي الأبعاد بفيديو بارالاكس، وكاروسيل، ونصوص بلهجتك، وفيديو MP4 بموسيقى — كلها مفتوحة المصدر وتعمل على جهازك. معاينة مجانية، والحزمة الكاملة بـ4.99 دولار.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="QuickTiny"><meta property="og:title" content="AI Ad Pack Studio — صورة منتج واحدة، حملة إعلانية كاملة"><meta property="og:description" content="إزالة خلفية AI ومشاهد فاخرة وتصاميم ونصوص وفيديو لمنتجك، من المتصفح وبدون رفع صورتك لأي خادم."><meta property="og:image" content="https://quicktinyv2.vercel.app/og-image.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://quicktinyv2.vercel.app/ar/tools/ad-pack-studio"><meta name="theme-color" content="#EFFAF3"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/quicktiny-app-icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/ad-pack-studio"><link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/tools/ad-pack-studio"><link rel="canonical" href="https://quicktinyv2.vercel.app/ar/tools/ad-pack-studio"><meta name="theme-color" content="#EFFAF3"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/quicktiny-app-icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/ar/tools/assets/style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"هل تُرفع صورة منتجي إلى خادم؟","acceptedAnswer":{"@type":"Answer","text":"لا. إزالة الخلفية بالذكاء الاصطناعي تتم داخل متصفحك بنموذج يُنزَّل مرة واحدة (~55 ميغابايت) ثم يُحفظ في ذاكرة المتصفح. صورتك لا تغادر جهازك."}},{"@type":"Question","name":"ما الذي أحصل عليه مجانًا؟","acceptedAnswer":{"@type":"Answer","text":"معاينة بعلامة مائية لثلاثة مقاسات على مشاهد احترافية، ونصوص إعلانية وهوگات وكابشن. الحزمة الكاملة بدون علامة مائية مع الفيديو بـ4.99 دولار."}},{"@type":"Question","name":"ما صيغة الفيديو؟","acceptedAnswer":{"@type":"Answer","text":"يُصدَّر الفيديو بصيغة WebM من المتصفح. معظم المنصات تقبله، وإذا طلبت منصتك MP4 حوّله بأي محول مجاني."}}]}</script>
 <style>
@@ -422,7 +422,7 @@ function render(canvas,wm,zoom,panY,opts){opts=opts||{};var w=canvas.width,h=can
  var vg=x.createRadialGradient(w/2,h/2,Math.min(w,h)*.45,w/2,h/2,Math.max(w,h)*.78);
  vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,0,0,.28)");x.fillStyle=vg;x.fillRect(0,0,w,h);
  if(wm){x.save();x.translate(w/2,h/2);x.rotate(-.5);x.globalAlpha=.25;x.fillStyle="#fff";
-  x.font="800 "+Math.round(w*.09)+"px system-ui";x.textAlign="center";x.fillText("QuickTiny",0,0);x.restore()}
+  x.font="800 "+Math.round(w*.09)+"px system-ui";x.textAlign="center";x.fillText("QuickTiny · quicktinyv2.vercel.app",0,0);x.restore()}
  x.restore()}
 function renderAll(){render($("apSq"),!unlocked);render($("apPort"),!unlocked);render($("apStory"),!unlocked);render($("apVideo"),!unlocked);var ba=$("apAfter");if(ba)render(ba,!unlocked)}
 $("apFile").addEventListener("change",function(){var f=this.files[0];if(!f)return;lastFile=f;

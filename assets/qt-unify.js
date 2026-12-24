@@ -82,3 +82,6 @@ document.querySelectorAll('a[target="_blank"]').forEach(function(a){
  if(!/noopener/.test(a.rel))a.rel=(a.rel+" noopener").trim();});
 document.querySelectorAll("img:not([loading])").forEach(function(i){i.loading="lazy"});
 })();
+
+/* growth engine loader */
+(function(){var s=document.createElement("script");s.src="/assets/qt-growth.js";s.defer=true;document.head.appendChild(s);})();
