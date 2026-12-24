@@ -77,3 +77,10 @@ html[dir="rtl"][data-theme="dark"] .qt-mode-toggle .qt-mode-knob,html[dir="rtl"]
 @media print{.qt-sidebar,.qt-mode-float{display:none!important}body{padding-inline-start:0}}
 .card.result{background:linear-gradient(155deg,rgba(7,71,52,.92),rgba(4,35,26,.94))!important;color:#eafbf2!important;border:1px solid rgba(167,243,208,.3)!important}
 .card.result h2,.card.result .big,.card.result b{color:#fff!important}
+
+/* ===== Glass unify-all 2026-12-24: English site components ===== */
+.site-header{background:var(--qt-glass)!important;backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);border-bottom:1px solid var(--qt-glass-border)}
+.tool-card,.tool-panel,.stat,.dropzone,.diag-block,.qk,.benefits>*,.trust>*{background:var(--qt-glass)!important;backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--qt-glass-border)!important;border-radius:26px;box-shadow:var(--qt-glass-shadow);transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s ease,background .35s ease}
+.tool-card:hover{transform:translateY(-4px)}
+html[data-theme="dark"] .tool-card,html[data-qt-theme="dark"] .tool-card,html[data-theme="dark"] .tool-panel,html[data-qt-theme="dark"] .tool-panel{color:#eafbf2}
+@media(min-width:1024px){.site-header{display:none!important}}
