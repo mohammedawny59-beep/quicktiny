@@ -123,3 +123,23 @@ var l=document.createElement("link");l.rel="stylesheet";l.href="/assets/qt-ux.cs
 var s=document.createElement("script");s.src="/assets/qt-ux.js?v=unify20261224d";s.defer=true;
 document.body?document.body.appendChild(s):document.addEventListener("DOMContentLoaded",function(){document.body.appendChild(s)});
 }catch(e){}})();
+
+/* Legal footer links + cookie notice (2026-12-24) */
+(function(){try{
+var ar=document.documentElement.lang==='ar';
+var links=ar?[["الخصوصية","/ar/privacy"],["الشروط","/ar/terms"],["الكوكيز","/ar/cookie-policy"],["الاسترداد","/ar/refund-policy"]]
+:[["Privacy","/privacy"],["Terms","/terms"],["Cookies","/cookie-policy"],["Refunds","/refund-policy"]];
+var f=document.querySelector('footer');
+if(f&&!f.querySelector('.qt-legal')){var d=document.createElement('div');d.className='qt-legal';
+d.style.cssText='display:flex;gap:16px;flex-wrap:wrap;justify-content:center;padding:16px';
+links.forEach(function(l){var a=document.createElement('a');a.href=l[1];a.textContent=l[0];d.appendChild(a)});
+f.appendChild(d)}
+if(!localStorage.getItem('qt-cookie-ok')){var b=document.createElement('div');
+b.setAttribute('role','region');b.setAttribute('aria-label',ar?'إشعار الكوكيز':'Cookie notice');
+b.style.cssText='position:fixed;bottom:16px;inset-inline:16px;z-index:90;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border:1px solid rgba(4,120,87,.25);border-radius:24px;padding:16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;color:#0B2B21';
+b.innerHTML='<span style="flex:1;min-width:220px">'+(ar?'نستخدم كوكيز للتحليلات والإعلانات. أدواتك تعمل على جهازك ولا تُرفع ملفاتك.':'We use cookies for analytics and ads. Tools run on your device; your files are not uploaded.')+'</span>';
+var ok=document.createElement('button');ok.textContent=ar?'موافق':'OK';
+ok.style.cssText='min-height:48px;padding:12px 24px;border-radius:999px;background:#047857;color:#fff;border:0;font-weight:800';
+ok.onclick=function(){localStorage.setItem('qt-cookie-ok','1');b.remove()};b.appendChild(ok);
+document.body.appendChild(b)}
+}catch(e){}})();
