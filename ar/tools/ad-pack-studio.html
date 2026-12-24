@@ -1,10 +1,10 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI Ad Pack Studio | حوّل صورة منتجك إلى حملة إعلانية جاهزة | QuickTiny</title>
-<meta name="description" content="ارفع صورة منتجك واحصل على تصاميم إعلانية بمشاهد خليجية ونصوص وهوكات وكابشن وفيديو قصير جاهز للنشر على إنستغرام وتيك توك. معاينة مجانية، والحزمة الكاملة بـ4.99 دولار.">
-<meta property="og:type" content="website"><meta property="og:site_name" content="QuickTiny"><meta property="og:title" content="AI Ad Pack Studio — صورة منتج واحدة، حملة إعلانية كاملة"><meta property="og:description" content="تصاميم ونصوص وفيديو إعلاني لمنتجك بمشاهد خليجية، من المتصفح وبدون رفع صورتك لأي خادم."><meta property="og:image" content="https://quicktinyv2.vercel.app/og-image.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="ارفع صورة منتجك: إزالة خلفية بالذكاء الاصطناعي داخل متصفحك، ومشاهد تصوير احترافية فاخرة، وتصاميم بثلاثة مقاسات ونصوص وفيديو جاهز للنشر. معاينة مجانية، والحزمة الكاملة بـ4.99 دولار.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="QuickTiny"><meta property="og:title" content="AI Ad Pack Studio — صورة منتج واحدة، حملة إعلانية كاملة"><meta property="og:description" content="إزالة خلفية AI ومشاهد فاخرة وتصاميم ونصوص وفيديو لمنتجك، من المتصفح وبدون رفع صورتك لأي خادم."><meta property="og:image" content="https://quicktinyv2.vercel.app/og-image.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://quicktinyv2.vercel.app/ar/tools/ad-pack-studio"><meta name="theme-color" content="#EFFAF3"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/quicktiny-app-icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/ar/tools/assets/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"هل تُرفع صورة منتجي إلى خادم؟","acceptedAnswer":{"@type":"Answer","text":"لا. كل المعالجة تتم داخل متصفحك، والصورة لا تغادر جهازك."}},{"@type":"Question","name":"ما الذي أحصل عليه مجانًا؟","acceptedAnswer":{"@type":"Answer","text":"معاينة بعلامة مائية لثلاثة مقاسات، ونصوص إعلانية وهوگات وكابشن. الحزمة الكاملة بدون علامة مائية مع الفيديو بـ4.99 دولار."}},{"@type":"Question","name":"ما صيغة الفيديو؟","acceptedAnswer":{"@type":"Answer","text":"يُصدَّر الفيديو بصيغة WebM من المتصفح. معظم المنصات تقبله، وإذا طلبت منصتك MP4 حوّله بأي محول مجاني."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"هل تُرفع صورة منتجي إلى خادم؟","acceptedAnswer":{"@type":"Answer","text":"لا. إزالة الخلفية بالذكاء الاصطناعي تتم داخل متصفحك بنموذج يُنزَّل مرة واحدة (~55 ميغابايت) ثم يُحفظ في ذاكرة المتصفح. صورتك لا تغادر جهازك."}},{"@type":"Question","name":"ما الذي أحصل عليه مجانًا؟","acceptedAnswer":{"@type":"Answer","text":"معاينة بعلامة مائية لثلاثة مقاسات على مشاهد احترافية، ونصوص إعلانية وهوگات وكابشن. الحزمة الكاملة بدون علامة مائية مع الفيديو بـ4.99 دولار."}},{"@type":"Question","name":"ما صيغة الفيديو؟","acceptedAnswer":{"@type":"Answer","text":"يُصدَّر الفيديو بصيغة WebM من المتصفح. معظم المنصات تقبله، وإذا طلبت منصتك MP4 حوّله بأي محول مجاني."}}]}</script>
 <style>
 .ap-grid{display:grid;gap:1rem}.ap-scenes{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.6rem}
 .ap-scene{border:2px solid #a7f3d0;background:#effaf3;color:#064e3b;border-radius:16px;padding:.7rem;cursor:pointer;font:inherit;font-weight:700}
@@ -12,24 +12,37 @@
 html[data-theme=dark] .ap-scene{background:#0b2e25;color:#d1fae5;border-color:#065f46}
 html[data-theme=dark] .ap-scene[aria-pressed="true"]{background:#064e3b;border-color:#34d399}
 .ap-previews{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;align-items:start}
-.ap-previews figure{margin:0}.ap-previews canvas{width:100%;height:auto;border-radius:18px;border:2px solid #059669;background:#fff}
+.ap-previews figure{margin:0}.ap-previews canvas{width:100%;height:auto;border-radius:18px;border:2px solid #059669;background:#111}
+#apPort{cursor:grab;touch-action:none}#apPort:active{cursor:grabbing}
 .ap-previews figcaption{font-weight:700;margin:.4rem 0}
 .ap-out{white-space:pre-wrap;background:#f8fafc;color:#0f172a;border:1px solid #cbd5e1;border-radius:14px;padding:1rem;line-height:1.9}
 html[data-theme=dark] .ap-out{background:#0f172a;color:#f8fafc;border-color:#334155}
 .ap-note{background:#fff7ed;color:#7c2d12;border:1px solid #fdba74;padding:.8rem 1rem;border-radius:14px}
 .ap-good{background:#effaf3;color:#064e3b;padding:.8rem 1rem;border-radius:14px}
+html[data-theme=dark] .ap-good{background:#0b2e25;color:#d1fae5}
 .ap-row{display:flex;gap:.6rem;flex-wrap:wrap}.ap-row>*{flex:1;min-width:160px}
 .ap-pay{border:2px dashed #059669}
 #apVideo{width:min(320px,100%);border-radius:18px;border:2px solid #059669;background:#000}
+.ap-prog{height:14px;border-radius:99px;background:#e2e8f0;overflow:hidden;margin:.5rem 0;display:none}
+html[data-theme=dark] .ap-prog{background:#1e293b}
+.ap-prog>div{height:100%;width:0;background:linear-gradient(90deg,#059669,#f5c451);border-radius:99px;transition:width .3s}
+.ap-status{font-weight:700;color:#064e3b;background:#effaf3;border-radius:12px;padding:.6rem .9rem;display:none}
+html[data-theme=dark] .ap-status{background:#0b2e25;color:#d1fae5}
 </style></head><body>
 <header class="qt-topbar"><div class="wrap qt-topbar-in"><a class="brand" href="/ar/tools">Quick<span>Tiny</span></a><nav class="qt-topnav" aria-label="التنقل"><a href="/ar">الرئيسية العربية</a><a href="/ar/tools">كل الأدوات</a><a href="/" lang="en">English</a></nav></div></header>
 <main class="wrap">
 <section class="hero"><div class="eyebrow">تسويق · معاينة مجانية بدون تسجيل</div><h1>صورة منتج واحدة… حملة إعلانية كاملة</h1>
-<p class="lead">ارفع صورة منتجك، واختر مشهدًا خليجيًا، واحصل على تصاميم بثلاثة مقاسات ونصوص إعلانية وهوگات وكابشن وفيديو قصير جاهز للنشر. بدل مئات الدولارات لمصمم ومحرر فيديو وكاتب محتوى — الحزمة الكاملة بـ<strong>4.99 دولار</strong>.</p>
-<p class="hint">كل المعالجة داخل متصفحك: صورتك لا تُرفع لأي خادم. للبائعين الأفراد والشركات الصغيرة على إنستغرام وتيك توك.</p></section>
+<p class="lead">ارفع صورة منتجك كما هي من جوالك: الذكاء الاصطناعي يزيل الخلفية بدقة داخل متصفحك، ويضع منتجك كاملًا على مشهد تصوير فاخر، مع تصاميم بثلاثة مقاسات ونصوص وفيديو جاهز للنشر. الحزمة الكاملة بـ<strong>4.99 دولار</strong>.</p>
+<p class="hint">صورتك لا تُرفع لأي خادم. أول مرة فقط يُنزَّل نموذج إزالة الخلفية (~55 ميغابايت) ثم يعمل من ذاكرة المتصفح. للبائعين الأفراد والشركات الصغيرة على إنستغرام وتيك توك.</p></section>
 
 <div class="layout"><section class="card"><h2>١) منتجك</h2>
 <label for="apFile">صورة المنتج</label><input id="apFile" type="file" accept="image/*">
+<div class="ap-status" id="apStatus" aria-live="polite"></div>
+<div class="ap-prog" id="apProg"><div id="apProgBar"></div></div>
+<label for="apBgMode">إزالة الخلفية</label><select id="apBgMode">
+<option value="ai" selected>ذكاء اصطناعي — الأدق (ينزّل النموذج أول مرة)</option>
+<option value="fast">سريعة — لخلفية بلون واحد</option>
+<option value="none">بدون إزالة — الصورة كما هي</option></select>
 <label for="apName">اسم المنتج</label><input id="apName" type="text" value="عطر العود الملكي" maxlength="60">
 <label for="apBenefit">أهم فائدة أو وصف قصير</label><input id="apBenefit" type="text" value="ثبات يدوم طوال اليوم" maxlength="80">
 <div class="ap-row"><div><label for="apPrice">السعر</label><input id="apPrice" type="text" value="12 د.ك" maxlength="20"></div>
@@ -38,17 +51,21 @@ html[data-theme=dark] .ap-out{background:#0f172a;color:#f8fafc;border-color:#334
 <div><label for="apTone">الأسلوب</label><select id="apTone"><option value="luxury">فاخر</option><option value="fun">خفيف ومرح</option><option value="direct" selected>مباشر بيعي</option><option value="emotional">عاطفي</option></select></div>
 <div><label for="apLang">لغة الإعلان</label><select id="apLang"><option value="ar" selected>العربية</option><option value="en">English</option></select></div></div>
 <label for="apCta">دعوة الشراء</label><input id="apCta" type="text" value="اطلب الآن — توصيل لكل الخليج" maxlength="60">
-<h2>٢) المشهد</h2><div class="ap-scenes" id="apScenes" role="group" aria-label="مشاهد التصميم"></div>
-<label><input id="apRemoveBg" type="checkbox" checked style="width:auto"> إزالة خلفية الصورة تلقائيًا (تعمل أفضل مع خلفية بلون واحد)</label>
-<label for="apTol">حساسية إزالة الخلفية</label><input id="apTol" type="range" min="10" max="120" value="55">
+<h2>٢) المشهد والتنسيق</h2><div class="ap-scenes" id="apScenes" role="group" aria-label="مشاهد التصميم"></div>
+<label for="apScale">حجم المنتج</label><input id="apScale" type="range" min="55" max="145" value="100">
+<label for="apLayout">موضع العنوان والسعر</label><select id="apLayout">
+<option value="classic" selected>كلاسيكي — عنوان أعلى وسعر أسفل</option>
+<option value="bottom">عنوان وسعر أسفل المشهد</option>
+<option value="minimal">بسيط — اسم المنتج والسعر فقط</option></select>
+<p class="hint">اسحب المنتج بإصبعك أو الفأرة على التصميم الطولي لتحريكه. المنتج يظهر دائمًا كاملًا بدون قص.</p>
 <button id="apGenerate" type="button">اصنع حزمتي الإعلانية</button>
-<p class="hint">المعاينة مجانية بعلامة مائية ودقة منخفضة. الحزمة الكاملة $4.99: دقة كاملة بدون علامة، كل المشاهد والمقاسات، فيديو، وملف نصوص.</p>
+<p class="hint">المعاينة مجانية بعلامة مائية. الحزمة الكاملة $4.99: دقة كاملة بدون علامة، كل المشاهد والمقاسات، فيديو، وملف نصوص.</p>
 </section>
 
 <section class="card"><h2>٣) تصاميمك</h2>
 <div class="ap-previews">
 <figure><figcaption>منشور مربع 1080×1080</figcaption><canvas id="apSq" width="540" height="540"></canvas></figure>
-<figure><figcaption>منشور طولي 1080×1350</figcaption><canvas id="apPort" width="540" height="675"></canvas></figure>
+<figure><figcaption>منشور طولي 1080×1350 — اسحب المنتج هنا</figcaption><canvas id="apPort" width="540" height="675"></canvas></figure>
 <figure><figcaption>ستوري / ريلز 1080×1920</figcaption><canvas id="apStory" width="405" height="720"></canvas></figure>
 </div>
 <div class="ap-row"><button id="apDlFree" type="button">تنزيل المعاينة (علامة مائية)</button>
@@ -57,7 +74,7 @@ html[data-theme=dark] .ap-out{background:#0f172a;color:#f8fafc;border-color:#334
 <canvas id="apVideo" width="720" height="1280"></canvas>
 <div class="ap-row"><button id="apPlay" type="button">تشغيل المعاينة المتحركة</button>
 <button id="apRecord" type="button">تصدير الفيديو — $4.99</button></div>
-<p class="hint">الفيديو ٧ ثوانٍ عمودي بحركة تقريب وعنوان يظهر ودعوة شراء أخيرة. يُصدَّر بصيغة WebM من المتصفح؛ معظم المنصات تقبلها، وإذا طلبت منصتك MP4 حوّله بأي محوّل مجاني.</p>
+<p class="hint">الفيديو ٧ ثوانٍ عمودي بحركة تقريب سينمائية وعنوان يظهر ودعوة شراء أخيرة. يُصدَّر بصيغة WebM من المتصفح؛ معظم المنصات تقبلها، وإذا طلبت منصتك MP4 حوّله بأي محوّل مجاني.</p>
 </section></div>
 
 <section class="card"><h2>٥) نصوصك الجاهزة</h2><div id="apCopy" class="ap-out">اضغط «اصنع حزمتي الإعلانية» لتوليد النصوص والهوگات والكابشن.</div>
@@ -65,90 +82,228 @@ html[data-theme=dark] .ap-out{background:#0f172a;color:#f8fafc;border-color:#334
 <button id="apPack" type="button">تنزيل الحزمة كاملة ZIP — $4.99</button></div></section>
 
 <section class="card ap-pay"><h2>الحزمة الكاملة — $4.99 دفعة واحدة</h2>
-<p>دقة كاملة 1080 بدون علامة مائية، كل المشاهد الستة وكل المقاسات، تصدير الفيديو، وملف ZIP فيه التصاميم والنصوص. بدون اشتراك شهري.</p>
+<p>دقة كاملة 1080 بدون علامة مائية، كل المشاهد وكل المقاسات، تصدير الفيديو، وملف ZIP فيه التصاميم والنصوص. بدون اشتراك شهري.</p>
 <button id="apPay" type="button">احصل على الحزمة الكاملة — $4.99</button>
 <div class="ap-row" style="margin-top:.8rem"><input id="apCode" type="text" placeholder="رمز الوصول بعد الشراء" autocomplete="off"><button id="apUnlock" type="button">فتح الحزمة</button></div>
 <div id="apPayMsg" aria-live="polite"></div></section>
 
 <section class="card"><h2>أسئلة شائعة</h2>
-<h3>هل تُرفع صورة منتجي إلى خادم؟</h3><p>لا. كل المعالجة داخل متصفحك، والصورة لا تغادر جهازك.</p>
-<h3>هل تتغير تفاصيل منتجي؟</h3><p>لا نولّد صورة جديدة لمنتجك؛ نستخدم صورتك الحقيقية كما هي ونضعها على مشهد مصمم، حتى يبقى الشكل والشعار مطابقين لما يصل العميل.</p>
+<h3>هل تُرفع صورة منتجي إلى خادم؟</h3><p>لا. إزالة الخلفية بالذكاء الاصطناعي تتم داخل متصفحك بنموذج يُنزَّل مرة واحدة (~55 ميغابايت) ثم يُحفظ في ذاكرة المتصفح، فتكون المرات التالية أسرع. صورتك لا تغادر جهازك أبدًا.</p>
+<h3>هل يتغير شكل منتجي أو يُقصّ منه شيء؟</h3><p>لا نولّد صورة جديدة لمنتجك ولا نقصّه؛ نستخدم صورتك الحقيقية كاملة كما هي ونضعها على مشهد تصوير احترافي، حتى يبقى الشكل والشعار مطابقين لما يصل العميل. يمكنك سحب المنتج وتكبيره أو تصغيره بنفسك.</p>
 <h3>ما صيغة الفيديو؟</h3><p>WebM من المتصفح. إذا طلبت منصتك MP4، حوّله بأي محوّل مجاني قبل الرفع.</p>
 <p class="hint">روابط مفيدة: <a href="/ar/tools/ecommerce-profit-per-order">حاسبة ربح الطلب</a> · <a href="/ar/tools/roas-ad-profit">حاسبة ROAS</a> · <a href="/ar/tools/ad-metrics-cpm-cpc-ctr">حاسبة مقاييس الإعلان</a></p></section>
 </main>
 <footer><div class="wrap">QuickTiny — أدوات عربية سريعة بدون تسجيل. · <a href="/ar/privacy">سياسة الخصوصية</a></div></footer>
+<script src="/ar/tools/assets/adpack-scenes.js"></script>
 <script>
 (function(){"use strict";
 var $=function(id){return document.getElementById(id)};
 function emit(name){document.dispatchEvent(new CustomEvent("qt:adpack-event",{detail:{name:name}}));if(window.gtag)gtag("event",name,{tool:"ad-pack-studio"});}
-var img=null,scene="perfume",unlocked=false,started=false;
+var img=null,scene="perfume",unlocked=false,started=false,cut=null,lastFile=null;
+var dragX=0,dragY=0;
 var scenes={
- perfume:{ar:"عطور فاخرة",en:"Luxury Perfume",bg:["#1a1207","#4a2c0a"],accent:"#f5c451",ink:"#fff7e6",shape:"arch"},
- fashion:{ar:"أزياء وعبايات",en:"Fashion",bg:["#fdf2f4","#fbcfe8"],accent:"#be185d",ink:"#500724",shape:"circles"},
- food:{ar:"تمر وأغذية",en:"Dates & Food",bg:["#fff7ed","#fed7aa"],accent:"#c2410c",ink:"#431407",shape:"sun"},
- ramadan:{ar:"رمضان",en:"Ramadan",bg:["#06281e","#065f46"],accent:"#f5c451",ink:"#ecfdf5",shape:"crescent"},
- studio:{ar:"استوديو بسيط",en:"Minimal Studio",bg:["#f8fafc","#e2e8f0"],accent:"#059669",ink:"#0f172a",shape:"podium"},
- gradient:{ar:"تدرج نعناعي",en:"Mint Gradient",bg:["#059669","#0d9488"],accent:"#ff7a59",ink:"#ffffff",shape:"waves"}};
+ perfume:{ar:"عطور فاخرة",photo:"perfume",ground:.776,accent:"#f5c451",ink:"#fff7e6",dark:true,warm:"rgba(245,180,70,"},
+ fashion:{ar:"أزياء وعبايات",photo:"fashion",ground:.786,accent:"#b45309",ink:"#431407",dark:false,warm:"rgba(255,190,150,"},
+ food:{ar:"تمر وأغذية",photo:"food",ground:.665,accent:"#f5c451",ink:"#fff7e6",dark:true,warm:"rgba(255,170,80,"},
+ ramadan:{ar:"رمضان",photo:"ramadan",ground:.756,accent:"#f5c451",ink:"#ecfdf5",dark:true,warm:"rgba(245,190,90,"},
+ studio:{ar:"استوديو بسيط",photo:null,ground:.79,accent:"#059669",ink:"#0f172a",dark:false,bg:["#fbfcfe","#dfe7ee"],warm:"rgba(160,220,190,"},
+ gradient:{ar:"تدرج نعناعي",photo:null,ground:.79,accent:"#ffd166",ink:"#ffffff",dark:true,bg:["#047857","#0f766e"],warm:"rgba(255,209,102,"}};
+var sceneImgs={};
+Object.keys(scenes).forEach(function(k){var p=scenes[k].photo;
+ if(p&&window.QT_SCENES&&QT_SCENES[p]){var im=new Image();im.onload=function(){sceneImgs[k]=im;renderAll()};im.src=QT_SCENES[p]}});
 var box=$("apScenes");
 Object.keys(scenes).forEach(function(k){var b=document.createElement("button");b.type="button";b.className="ap-scene";b.textContent=scenes[k].ar;b.setAttribute("aria-pressed",k===scene?"true":"false");
  b.onclick=function(){scene=k;box.querySelectorAll(".ap-scene").forEach(function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");renderAll()};box.appendChild(b)});
-function vals(){return{name:$("apName").value.trim()||"منتجك",benefit:$("apBenefit").value.trim(),price:$("apPrice").value.trim(),old:$("apOldPrice").value.trim(),cta:$("apCta").value.trim(),lang:$("apLang").value,tone:$("apTone").value,aud:$("apAudience").value}}
-function cutout(){if(!img)return null;var c=document.createElement("canvas");var max=900,s=Math.min(1,max/Math.max(img.width,img.height));
+function vals(){return{name:$("apName").value.trim()||"منتجك",benefit:$("apBenefit").value.trim(),price:$("apPrice").value.trim(),old:$("apOldPrice").value.trim(),cta:$("apCta").value.trim(),lang:$("apLang").value,tone:$("apTone").value,aud:$("apAudience").value,layout:$("apLayout").value,scale:+$("apScale").value/100}}
+function status(msg,pct){var s=$("apStatus");if(!msg){s.style.display="none";$("apProg").style.display="none";return}
+ s.style.display="block";s.textContent=msg;
+ if(pct==null){$("apProg").style.display="none"}else{$("apProg").style.display="block";$("apProgBar").style.width=Math.round(pct*100)+"%"}}
+// --- cutout preparation: alpha cleanup + trim transparent margins only (never crops product) ---
+function prepareCutout(source){
+ var max=1200,s=Math.min(1,max/Math.max(source.width,source.height));
+ var c=document.createElement("canvas");c.width=Math.max(1,Math.round(source.width*s));c.height=Math.max(1,Math.round(source.height*s));
+ var x=c.getContext("2d");x.drawImage(source,0,0,c.width,c.height);
+ try{var d=x.getImageData(0,0,c.width,c.height),a=d.data,w=c.width,h=c.height;
+  // alpha cleanup: drop faint fringe/remnants, firm up edges (kills halo)
+  for(var i=0;i<a.length;i+=4){var al=a[i+3];
+   if(al<60){a[i+3]=0}else if(al<235){a[i+3]=Math.round(Math.min(255,(al-60)*1.45))}}
+  // keep the product: largest connected component + sizeable neighbours (e.g. box beside bottle),
+  // drop stray background remnants the model kept
+  var lab=new Int32Array(w*h),sizes=[0],stack=[];
+  for(var p=0;p<w*h;p++){if(lab[p]||a[p*4+3]===0)continue;
+   var id=sizes.length;lab[p]=id;stack.length=0;stack.push(p);var cnt=0;
+   while(stack.length){var q=stack.pop();cnt++;var qx=q%w,qy=(q/w)|0;
+    if(qx>0&&!lab[q-1]&&a[(q-1)*4+3]>0){lab[q-1]=id;stack.push(q-1)}
+    if(qx<w-1&&!lab[q+1]&&a[(q+1)*4+3]>0){lab[q+1]=id;stack.push(q+1)}
+    if(qy>0&&!lab[q-w]&&a[(q-w)*4+3]>0){lab[q-w]=id;stack.push(q-w)}
+    if(qy<h-1&&!lab[q+w]&&a[(q+w)*4+3]>0){lab[q+w]=id;stack.push(q+w)}}
+   sizes.push(cnt)}
+  var biggest=1;for(var k=2;k<sizes.length;k++)if(sizes[k]>sizes[biggest])biggest=k;
+  for(var p2=0;p2<w*h;p2++){var l=lab[p2];
+   if(l&&l!==biggest&&sizes[l]<sizes[biggest]*0.12)a[p2*4+3]=0}
+  // trim transparent margins only — product itself is never cropped
+  var minX=w,minY=h,maxX=-1,maxY=-1;
+  for(var py=0;py<h;py++)for(var px=0;px<w;px++){if(a[(py*w+px)*4+3]>0){
+   if(px<minX)minX=px;if(px>maxX)maxX=px;if(py<minY)minY=py;if(py>maxY)maxY=py}}
+  x.putImageData(d,0,0);
+  if(maxX<0)return c;
+  var pad=Math.round(Math.max(w,h)*.015);
+  minX=Math.max(0,minX-pad);minY=Math.max(0,minY-pad);maxX=Math.min(w-1,maxX+pad);maxY=Math.min(h-1,maxY+pad);
+  var t=document.createElement("canvas");t.width=maxX-minX+1;t.height=maxY-minY+1;
+  t.getContext("2d").drawImage(c,minX,minY,t.width,t.height,0,0,t.width,t.height);
+  return t}catch(e){return c}}
+function floodCutout(){if(!img)return null;var c=document.createElement("canvas");var max=900,s=Math.min(1,max/Math.max(img.width,img.height));
  c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);var x=c.getContext("2d");x.drawImage(img,0,0,c.width,c.height);
- if(!$("apRemoveBg").checked)return c;
- try{var d=x.getImageData(0,0,c.width,c.height),a=d.data,w=c.width,h=c.height,tol=+$("apTol").value,seen=new Uint8Array(w*h),q=[];
+ try{var d=x.getImageData(0,0,c.width,c.height),a=d.data,w=c.width,h=c.height,seen=new Uint8Array(w*h),q=[];
   var corners=[[0,0],[w-1,0],[0,h-1],[w-1,h-1]].map(function(p){var i=(p[1]*w+p[0])*4;return[a[i],a[i+1],a[i+2]]});
   var ref=[0,1,2].map(function(k){return corners.reduce(function(t,c2){return t+c2[k]},0)/4});
   function seed(px,py){var i=py*w+px;if(!seen[i]){seen[i]=1;q.push(i)}}
   for(var i2=0;i2<w;i2++){seed(i2,0);seed(i2,h-1)}for(var j=0;j<h;j++){seed(0,j);seed(w-1,j)}
   while(q.length){var idx=q.pop(),px=idx%w,py=(idx/w)|0,o=idx*4;
    var dist=Math.abs(a[o]-ref[0])+Math.abs(a[o+1]-ref[1])+Math.abs(a[o+2]-ref[2]);
-   if(dist>tol*3)continue;a[o+3]=0;
+   if(dist>165)continue;a[o+3]=0;
    [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(v){var nx=px+v[0],ny=py+v[1];if(nx>=0&&ny>=0&&nx<w&&ny<h)seed(nx,ny)})}
   x.putImageData(d,0,0);}catch(e){}
- return c}
-var cut=null;
+ return prepareCutout(c)}
+var aiLib=null;
+function aiCutout(file){
+ status("جاري تحميل نموذج الذكاء الاصطناعي… أول مرة فقط (~55 ميغابايت) ثم يعمل من ذاكرة المتصفح",0.02);
+ var load=aiLib?Promise.resolve(aiLib):
+  import("https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm")
+   .catch(function(){return import("https://esm.sh/@imgly/background-removal@1.7.0")})
+   .then(function(m){aiLib=m;return m});
+ var timeout=new Promise(function(_,rej){setTimeout(function(){rej(new Error("timeout"))},180000)});
+ return Promise.race([load.then(function(m){
+   var remove=m.default||m.removeBackground;
+   return remove(file,{model:"isnet_quint8",output:{format:"image/png"},
+     progress:function(key,cur,total){if(total>0)status("جاري تحميل نموذج الذكاء الاصطناعي… "+Math.round(cur/total*100)+"٪",cur/total)}});
+  }),timeout]).then(function(blob){
+   return new Promise(function(res,rej){var im=new Image();
+    im.onload=function(){res(prepareCutout(im))};im.onerror=rej;im.src=URL.createObjectURL(blob)})});
+}
+function processImage(){
+ if(!img)return;
+ var mode=$("apBgMode").value;
+ if(mode==="none"){cut=prepareCutout(img);status(null);renderAll();return}
+ if(mode==="fast"){cut=floodCutout();status(null);renderAll();return}
+ status("الذكاء الاصطناعي يفصل منتجك عن الخلفية…",null);
+ aiCutout(lastFile).then(function(c){cut=c;status("✓ تم فصل المنتج بالذكاء الاصطناعي — اسحبه أو غيّر حجمه كما تريد");renderAll();
+   setTimeout(function(){status(null)},4000)})
+ .catch(function(){cut=floodCutout();
+   status("تعذّر تحميل نموذج الذكاء الاصطناعي (تحقق من الاتصال)، فاستخدمنا الإزالة السريعة. جرّب مرة أخرى لاحقًا لدقة أعلى.");renderAll()});
+}
 function wrap(x,text,cx,y,maxW,lh){var words=text.split(/\s+/),line="",lines=[];
  words.forEach(function(wd){var t=line?line+" "+wd:wd;if(x.measureText(t).width>maxW&&line){lines.push(line);line=wd}else line=t});
  if(line)lines.push(line);lines.forEach(function(l,i){x.fillText(l,cx,y+i*lh)});return y+lines.length*lh}
-function drawScene(x,w,h,sc){var g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,sc.bg[0]);g.addColorStop(1,sc.bg[1]);x.fillStyle=g;x.fillRect(0,0,w,h);
- x.save();x.globalAlpha=.18;x.fillStyle=sc.accent;
- if(sc.shape==="arch"){x.beginPath();x.moveTo(w*.18,h);x.lineTo(w*.18,h*.34);x.quadraticCurveTo(w*.5,-h*.05,w*.82,h*.34);x.lineTo(w*.82,h);x.closePath();x.fill()}
- else if(sc.shape==="circles"){[[.85,.14,.24],[.08,.8,.18],[.9,.86,.12]].forEach(function(c){x.beginPath();x.arc(w*c[0],h*c[1],w*c[2],0,7);x.fill()})}
- else if(sc.shape==="sun"){x.beginPath();x.arc(w*.5,h*.42,w*.36,0,7);x.fill()}
- else if(sc.shape==="crescent"){x.globalAlpha=.9;x.beginPath();x.arc(w*.82,h*.13,w*.07,0,7);x.fill();x.globalCompositeOperation="destination-out";x.beginPath();x.arc(w*.85,h*.11,w*.06,0,7);x.fill();x.globalCompositeOperation="source-over";x.globalAlpha=.5;
-  for(var i=0;i<40;i++){x.fillRect((i*137)%w,(i*89)%(h*.5),3,3)}}
- else if(sc.shape==="waves"){for(var k=0;k<3;k++){x.beginPath();x.moveTo(0,h*(.72+k*.09));for(var px=0;px<=w;px+=20)x.lineTo(px,h*(.72+k*.09)+Math.sin(px/90+k)*18);x.lineTo(w,h);x.lineTo(0,h);x.fill()}}
- x.restore();
- x.save();x.globalAlpha=.25;x.fillStyle="#000";x.beginPath();x.ellipse(w/2,h*.78,w*.34,h*.035,0,0,7);x.fill();x.restore()}
-function render(canvas,scale,wm,zoom){var w=canvas.width,h=canvas.height,x=canvas.getContext("2d"),sc=scenes[scene],v=vals();
- drawScene(x,w,h,sc);
- var fs=Math.round(w*.085);x.textAlign="center";x.fillStyle=sc.ink;
+function coverRect(iw,ih,w,h){var s=Math.max(w/iw,h/ih);return{s:s,dw:iw*s,dh:ih*s,dx:(w-iw*s)/2,dy:(h-ih*s)/2}}
+function drawBackdrop(x,w,h,sc){
+ var im=sceneImgs[scene];
+ if(im){var r=coverRect(im.width,im.height,w,h);x.drawImage(im,r.dx,r.dy,r.dw,r.dh);
+  return r.dy+sc.ground*r.dh}
+ var g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,sc.bg[0]);g.addColorStop(1,sc.bg[1]);x.fillStyle=g;x.fillRect(0,0,w,h);
+ var rg=x.createRadialGradient(w/2,h*.42,10,w/2,h*.42,w*.75);
+ rg.addColorStop(0,sc.warm+"0.35)");rg.addColorStop(1,sc.warm+"0)");x.fillStyle=rg;x.fillRect(0,0,w,h);
+ x.save();x.fillStyle=sc.dark?"rgba(255,255,255,.10)":"rgba(0,0,0,.06)";
+ x.beginPath();x.ellipse(w/2,h*sc.ground,w*.36,h*.045,0,0,7);x.fill();
+ x.beginPath();x.ellipse(w/2,h*sc.ground+h*.012,w*.36,h*.045,0,0,7);
+ x.fillStyle=sc.dark?"rgba(0,0,0,.28)":"rgba(0,0,0,.10)";x.fill();x.restore();
+ return h*sc.ground}
+function pill(x,cx,cy,text,fs,bg,fg,padX){x.font="800 "+fs+"px 'IBM Plex Sans Arabic',system-ui,sans-serif";
+ var tw=x.measureText(text).width,bw=tw+padX*2,bh=fs*1.9;
+ x.save();x.shadowColor="rgba(0,0,0,.35)";x.shadowBlur=fs*.35;x.shadowOffsetY=fs*.12;
+ x.fillStyle=bg;x.beginPath();x.roundRect(cx-bw/2,cy-bh/2,bw,bh,bh/2);x.fill();x.restore();
+ x.fillStyle=fg;x.textAlign="center";x.direction="rtl";x.textBaseline="middle";x.fillText(text,cx,cy+fs*.05);x.textBaseline="alphabetic";
+ return bw}
+function render(canvas,wm,zoom,panY){var w=canvas.width,h=canvas.height,x=canvas.getContext("2d"),sc=scenes[scene],v=vals();
+ x.save();if(panY){x.translate(0,panY*h)}
+ var ground=drawBackdrop(x,w,h,sc);
+ // legibility gradients
+ var topG=x.createLinearGradient(0,0,0,h*.3);
+ topG.addColorStop(0,sc.dark?"rgba(0,0,0,.55)":"rgba(255,255,255,.45)");topG.addColorStop(1,"rgba(0,0,0,0)");
+ x.fillStyle=topG;x.fillRect(0,0,w,h*.3);
+ var botG=x.createLinearGradient(0,h*.78,0,h);
+ botG.addColorStop(0,"rgba(0,0,0,0)");botG.addColorStop(1,sc.dark?"rgba(0,0,0,.6)":"rgba(255,255,255,.5)");
+ x.fillStyle=botG;x.fillRect(0,h*.78,w,h*.22);
+ // product — contain-fit, never cropped
+ var prod=null;
+ if(cut){var bw=w*.8,bh=h*.54,s=Math.min(bw/cut.width,bh/cut.height)*v.scale*(zoom||1);
+  var pw=cut.width*s,ph=cut.height*s;
+  var cx=w/2+dragX*w,base=ground+dragY*h;
+  prod={cx:cx,base:base,pw:pw,ph:ph};
+  // reflection (masked, fades out)
+  var rh=Math.round(ph*.38),rc=document.createElement("canvas");rc.width=Math.max(2,Math.round(pw));rc.height=rh;
+  var rx=rc.getContext("2d");rx.translate(0,rh);rx.scale(1,-1);rx.drawImage(cut,0,-(ph-rh),pw,ph);
+  rx.setTransform(1,0,0,1,0,0);rx.globalCompositeOperation="destination-in";
+  var fade=rx.createLinearGradient(0,0,0,rh);
+  fade.addColorStop(0,"rgba(0,0,0,.55)");fade.addColorStop(1,"rgba(0,0,0,0)");
+  rx.fillStyle=fade;rx.fillRect(0,0,rc.width,rh);
+  x.save();x.globalAlpha=.3;x.drawImage(rc,cx-pw/2,base+2,pw,rh);x.restore();
+  // contact shadow
+  x.save();var sh=x.createRadialGradient(cx,base,4,cx,base,pw*.55);
+  sh.addColorStop(0,"rgba(0,0,0,.5)");sh.addColorStop(1,"rgba(0,0,0,0)");
+  x.fillStyle=sh;x.beginPath();x.ellipse(cx,base,pw*.55,Math.max(8,h*.018),0,0,7);x.fill();x.restore();
+  // warm rim glow behind product
+  x.save();var glow=x.createRadialGradient(cx,base-ph*.55,10,cx,base-ph*.55,pw*.95);
+  glow.addColorStop(0,sc.warm+"0.28)");glow.addColorStop(1,sc.warm+"0)");
+  x.globalCompositeOperation="screen";x.fillStyle=glow;x.fillRect(cx-pw,base-ph*1.6,pw*2,ph*1.7);x.restore();
+  x.drawImage(cut,cx-pw/2,base-ph,pw,ph);
+  // gentle warm grade clipped to product alpha
+  var gc=document.createElement("canvas");gc.width=Math.max(2,Math.round(pw));gc.height=Math.max(2,Math.round(ph));
+  var gx=gc.getContext("2d");gx.drawImage(cut,0,0,gc.width,gc.height);
+  gx.globalCompositeOperation="source-in";gx.fillStyle="#ffb45e";gx.fillRect(0,0,gc.width,gc.height);
+  x.save();x.globalCompositeOperation="overlay";x.globalAlpha=.16;
+  x.drawImage(gc,cx-pw/2,base-ph,pw,ph);x.restore();
+ }else{x.save();x.strokeStyle=sc.accent;x.setLineDash([10,8]);x.lineWidth=3;
+  x.beginPath();x.roundRect(w*.2,h*.36,w*.6,h*.32,24);x.stroke();
+  x.fillStyle=sc.ink;x.textAlign="center";x.font="700 "+Math.round(w*.04)+"px 'IBM Plex Sans Arabic',system-ui,sans-serif";
+  x.fillText(v.lang==="en"?"Upload product photo":"ارفع صورة منتجك",w/2,h*.53);x.restore()}
+ // typography
+ x.textAlign="center";x.direction=v.lang==="ar"?"rtl":"ltr";
+ var headY=v.layout==="bottom"?h*.845:h*.085;
+ if(v.layout!=="bottom"){
+  x.fillStyle=sc.accent;x.fillRect(w/2-w*.07,headY-w*.1,w*.14,Math.max(3,h*.004));}
+ x.save();x.shadowColor=sc.dark?"rgba(0,0,0,.65)":"rgba(255,255,255,.7)";x.shadowBlur=w*.02;
+ x.fillStyle=sc.ink;var fs=Math.round(w*.088);
  x.font="800 "+fs+"px 'IBM Plex Sans Arabic',system-ui,sans-serif";
- var y=wrap(x,v.name,w/2,h*.1,w*.86,fs*1.25);
- if(v.benefit){x.font="600 "+Math.round(w*.042)+"px 'IBM Plex Sans Arabic',system-ui,sans-serif";x.globalAlpha=.92;wrap(x,v.benefit,w/2,y+w*.01,w*.84,w*.055);x.globalAlpha=1}
- if(cut){var bw=w*.78,bh=h*.5,s=Math.min(bw/cut.width,bh/cut.height)*(zoom||1);
-  x.drawImage(cut,(w-cut.width*s)/2,h*.76-cut.height*s,cut.width*s,cut.height*s)}
- else{x.save();x.strokeStyle=sc.accent;x.setLineDash([10,8]);x.lineWidth=3;x.strokeRect(w*.2,h*.34,w*.6,h*.36);
-  x.fillStyle=sc.ink;x.font="700 "+Math.round(w*.04)+"px system-ui";x.fillText(v.lang==="en"?"Upload product photo":"ارفع صورة منتجك",w/2,h*.53);x.restore()}
- if(v.price){var bw2=w*.42,bx=w/2-bw2/2,by=h*.8;x.fillStyle=sc.accent;
-  x.beginPath();x.roundRect(bx,by,bw2,h*.062,h*.031);x.fill();
-  x.fillStyle="#111827";x.font="800 "+Math.round(w*.05)+"px system-ui";
-  x.fillText(v.old?v.price+"  بدل "+v.old:v.price,w/2,by+h*.045)}
- if(v.cta){x.fillStyle=sc.ink;x.font="700 "+Math.round(w*.038)+"px 'IBM Plex Sans Arabic',system-ui,sans-serif";wrap(x,v.cta,w/2,h*.925,w*.88,w*.05)}
- if(wm){x.save();x.translate(w/2,h/2);x.rotate(-.5);x.globalAlpha=.28;x.fillStyle="#fff";x.font="800 "+Math.round(w*.09)+"px system-ui";
-  x.fillText("QuickTiny",0,0);x.restore()}}
-function renderAll(){cut=cutout();render($("apSq"),1,!unlocked);render($("apPort"),1,!unlocked);render($("apStory"),1,!unlocked);render($("apVideo"),1,!unlocked)}
-$("apFile").addEventListener("change",function(){var f=this.files[0];if(!f)return;if(!started){started=true;emit("adpack_start")}
- var im=new Image();im.onload=function(){img=im;renderAll()};im.src=URL.createObjectURL(f)});
-["apName","apBenefit","apPrice","apOldPrice","apCta","apLang","apRemoveBg","apTol"].forEach(function(id){$(id).addEventListener("input",renderAll)});
+ var yEnd=wrap(x,v.name,w/2,headY,w*.86,fs*1.22);
+ if(v.benefit&&v.layout!=="minimal"){x.font="600 "+Math.round(w*.043)+"px 'IBM Plex Sans Arabic',system-ui,sans-serif";
+  x.globalAlpha=.95;wrap(x,v.benefit,w/2,yEnd+w*.008,w*.84,w*.056);x.globalAlpha=1}
+ x.restore();
+ // price badge + CTA
+ var priceY=v.layout==="bottom"?h*.925:h*.885;
+ if(v.price){var label=v.old?v.price+"  ·  بدل "+v.old:v.price;
+  var gold=x.createLinearGradient(0,priceY-w*.05,0,priceY+w*.05);
+  gold.addColorStop(0,"#ffe9a8");gold.addColorStop(.5,"#f5c451");gold.addColorStop(1,"#d99a1f");
+  pill(x,w/2,priceY,label,Math.round(w*.05),gold,"#3a2703",w*.055)}
+ if(v.cta&&v.layout!=="bottom"){
+  pill(x,w/2,h*.955,v.cta,Math.round(w*.036),sc.dark?"rgba(6,40,30,.88)":"rgba(6,78,59,.92)","#ffffff",w*.045)}
+ // vignette
+ var vg=x.createRadialGradient(w/2,h/2,Math.min(w,h)*.45,w/2,h/2,Math.max(w,h)*.78);
+ vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,0,0,.28)");x.fillStyle=vg;x.fillRect(0,0,w,h);
+ if(wm){x.save();x.translate(w/2,h/2);x.rotate(-.5);x.globalAlpha=.25;x.fillStyle="#fff";
+  x.font="800 "+Math.round(w*.09)+"px system-ui";x.textAlign="center";x.fillText("QuickTiny",0,0);x.restore()}
+ x.restore()}
+function renderAll(){render($("apSq"),!unlocked);render($("apPort"),!unlocked);render($("apStory"),!unlocked);render($("apVideo"),!unlocked)}
+$("apFile").addEventListener("change",function(){var f=this.files[0];if(!f)return;lastFile=f;
+ if(!started){started=true;emit("adpack_start")}
+ var im=new Image();im.onload=function(){img=im;dragX=0;dragY=0;processImage()};im.src=URL.createObjectURL(f)});
+$("apBgMode").addEventListener("change",processImage);
+["apName","apBenefit","apPrice","apOldPrice","apCta","apLang","apScale","apLayout"].forEach(function(id){$(id).addEventListener("input",renderAll)});
+// drag product on portrait canvas
+(function(){var c=$("apPort"),dragging=false,lx=0,ly=0;
+ c.addEventListener("pointerdown",function(e){dragging=true;lx=e.clientX;ly=e.clientY;c.setPointerCapture(e.pointerId)});
+ c.addEventListener("pointermove",function(e){if(!dragging)return;var r=c.getBoundingClientRect();
+  dragX=Math.max(-.35,Math.min(.35,dragX+(e.clientX-lx)/r.width));
+  dragY=Math.max(-.3,Math.min(.18,dragY+(e.clientY-ly)/r.height));
+  lx=e.clientX;ly=e.clientY;renderAll()});
+ ["pointerup","pointercancel"].forEach(function(ev){c.addEventListener(ev,function(){dragging=false})})})();
 function copyPack(){var v=vals(),ar=v.lang==="ar";
  if(ar)return "النصوص الإعلانية\n١) مباشر: "+v.name+" — "+v.benefit+". الآن بـ"+v.price+(v.old?" بدل "+v.old:"")+". "+v.cta+"\n٢) فاخر: قطعة تُشبه ذوقك… "+v.name+" بتفاصيل تليق بحضورك، و"+v.benefit+".\n٣) سؤال: ليش تدفع أكثر؟ "+v.name+" يعطيك "+v.benefit+" بسعر "+v.price+" فقط.\n\nهوگات لأول ٣ ثوانٍ\n• وقّف التمرير… هذا "+v.name+" اللي الكل يسأل عنه\n• جربته مرة، وما عاد أستغني عنه\n• بـ"+v.price+" بس؟ شوف بنفسك\n• الخطأ اللي يكلفك كل مرة تشتري بديل\n• قبل ما تطلب، شوف الفرق\n\nكابشن\n"+v.name+" ✨ "+v.benefit+"\nالسعر: "+v.price+(v.old?" (بدل "+v.old+")":"")+"\n"+v.cta+"\n#تسوق_الخليج #الكويت #السعودية #الامارات #قطر #عمان #البحرين #منتجات\n\nعنوان المنتج: "+v.name+" | "+v.benefit+"\nوصف المنتج: "+v.name+" مصمم لمن يبحث عن الجودة والقيمة معًا. "+v.benefit+"، بسعر "+v.price+" وتوصيل سريع داخل الخليج.";
  return "Ad copy\n1) Direct: "+v.name+" — "+v.benefit+". Now "+v.price+(v.old?" instead of "+v.old:"")+". "+v.cta+"\n2) Luxury: Made for your taste. "+v.name+", with "+v.benefit+".\n3) Question: Why pay more? Get "+v.benefit+" for just "+v.price+".\n\nHooks (first 3 seconds)\n• Stop scrolling — this is "+v.name+"\n• I tried it once and never went back\n• Only "+v.price+"? See for yourself\n• The mistake costing you every time\n• Before you order, see the difference\n\nCaption\n"+v.name+" ✨ "+v.benefit+"\nPrice: "+v.price+"\n"+v.cta+"\n#gulfshopping #kuwait #saudi #uae #qatar #oman #bahrain\n\nProduct title: "+v.name+" | "+v.benefit+"\nDescription: "+v.name+" for people who want quality and value together. "+v.benefit+", for "+v.price+" with fast Gulf delivery."}
 $("apGenerate").onclick=function(){if(!started){started=true;emit("adpack_start")}renderAll();$("apCopy").textContent=copyPack();emit("adpack_generate")};
 function dl(blob,name){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},3000)}
-function fullCanvas(w,h){var c=document.createElement("canvas");c.width=w;c.height=h;render(c,1,!unlocked);return c}
-$("apDlFree").onclick=function(){fullCanvas(540,540).toBlob(function(b){dl(b,"adpack-preview.png")},"image/png")};
+function fullCanvas(w,h){var c=document.createElement("canvas");c.width=w;c.height=h;render(c,!unlocked);return c}
+$("apDlFree").onclick=function(){fullCanvas(540,675).toBlob(function(b){dl(b,"adpack-preview.png")},"image/png")};
 function locked(){emit("paywall_click");$("apPayMsg").innerHTML='<div class="ap-note">الحزمة الكاملة $4.99 — زر الشراء يُفعَّل قريبًا. إذا اشتريت، أدخل رمز الوصول أعلاه لفتح كل شيء.</div>';$("apPayMsg").scrollIntoView({behavior:"smooth"})}
 $("apDlFull").onclick=function(){if(!unlocked)return locked();
  [[1080,1080,"adpack-square.png"],[1080,1350,"adpack-portrait.png"],[1080,1920,"adpack-story.png"]].forEach(function(s,i){
@@ -156,16 +311,18 @@ $("apDlFull").onclick=function(){if(!unlocked)return locked();
 $("apCopyBtn").onclick=function(){navigator.clipboard&&navigator.clipboard.writeText($("apCopy").textContent);this.textContent="تم النسخ ✓"};
 var anim=null;
 function animate(cb){var c=$("apVideo"),t0=performance.now();
- function frame(t){var p=Math.min(1,(t-t0)/7000);render(c,1,!unlocked,.85+p*.3);
+ function frame(t){var p=Math.min(1,(t-t0)/7000),e=1-Math.pow(1-p,3);
+  render(c,!unlocked,.88+e*.22,(1-e)*.015);
   var x=c.getContext("2d");if(p>.78){x.fillStyle="rgba(6,40,30,"+Math.min(.85,(p-.78)*4)+")";x.fillRect(0,0,c.width,c.height);
-   x.fillStyle="#fff";x.textAlign="center";x.font="800 64px system-ui";wrap(x,vals().cta||"اطلب الآن",c.width/2,c.height*.48,c.width*.85,80);
-   x.font="800 72px system-ui";x.fillText(vals().price,c.width/2,c.height*.6)}
+   x.fillStyle="#fff";x.textAlign="center";x.font="800 58px 'IBM Plex Sans Arabic',system-ui,sans-serif";
+   wrap(x,vals().cta||"اطلب الآن",c.width/2,c.height*.47,c.width*.85,76);
+   x.font="800 76px system-ui";x.fillText(vals().price,c.width/2,c.height*.585)}
   if(p<1)anim=requestAnimationFrame(frame);else if(cb)cb()}
  anim=requestAnimationFrame(frame)}
 $("apPlay").onclick=function(){animate()};
 $("apRecord").onclick=function(){if(!unlocked)return locked();
  var c=$("apVideo");if(!c.captureStream||!window.MediaRecorder){alert("متصفحك لا يدعم تصدير الفيديو. جرّب Chrome.");return}
- var stream=c.captureStream(30),rec=new MediaRecorder(stream,{mimeType:MediaRecorder.isTypeSupported("video/webm;codecs=vp9")?"video/webm;codecs=vp9":"video/webm",videoBitsPerSecond:6000000}),chunks=[];
+ var stream=c.captureStream(30),rec=new MediaRecorder(stream,{mimeType:MediaRecorder.isTypeSupported("video/webm;codecs=vp9")?"video/webm;codecs=vp9":"video/webm",videoBitsPerSecond:8000000}),chunks=[];
  rec.ondataavailable=function(e){chunks.push(e.data)};
  rec.onstop=function(){dl(new Blob(chunks,{type:"video/webm"}),"adpack-video.webm")};
  rec.start();animate(function(){setTimeout(function(){rec.stop()},300)})};
