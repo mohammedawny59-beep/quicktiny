@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>معاينة نتائج البحث والسوشيال — فاحص مقتطف جوجل وOpen Graph | QuickTiny</title><meta property="og:locale" content="ar_AR">
+  <meta name="description" content="عاين كيف تظهر صفحتك في نتائج جوجل وفيسبوك وX وواتساب قبل النشر، وافحص وسوم Open Graph.">
+  <link rel="canonical" href="https://quicktinyv2.vercel.app/ar/meta-tag-preview"><link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/meta-tag-preview"><link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/meta-tag-preview"><link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/meta-tag-preview">
+  <meta property="og:title" content="معاينة نتائج البحث والسوشيال — فاحص مقتطف جوجل وOpen Graph | QuickTiny">
+  <meta property="og:description" content="عاين كيف تظهر صفحتك في نتائج جوجل وفيسبوك وX وواتساب قبل النشر، وافحص وسوم Open Graph.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quicktinyv2.vercel.app/ar/meta-tag-preview">
+  <meta property="og:site_name" content="QuickTiny">
+  <meta property="og:image" content="https://quicktinyv2.vercel.app/assets/og/marketing.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://quicktinyv2.vercel.app/assets/og/marketing.jpg">
+  <meta name="theme-color" content="#05060f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%2305060f'/%3E%3Crect x='2' y='2' width='96' height='96' rx='14' fill='none' stroke='%237b7bff' stroke-opacity='.35' stroke-width='1.5'/%3E%3Ctext x='50' y='69' font-family='Georgia,serif' font-size='54' font-weight='700' fill='%237b7bff' text-anchor='middle'%3EQ%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(function(){try{var t=localStorage.getItem("qt-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .mp-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px}
+    @media (max-width:900px){.mp-grid{grid-template-columns:1fr}}
+    .mp-meter{position:relative;height:24px;border-radius:8px;background:rgba(255,255,255,.05);overflow:hidden;margin:-8px 0 14px;font-size:12px}
+    .mp-meter i{position:absolute;left:0;top:0;bottom:0;background:rgba(255,255,255,.12)}
+    .mp-meter.ok i{background:rgba(61,220,148,.35)}.mp-meter.warn i{background:rgba(255,200,90,.4)}.mp-meter.bad i{background:rgba(255,122,138,.45)}
+    .mp-meter span{position:relative;display:block;padding:4px 10px;color:var(--text-dim)}
+    .mp-label{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:16px 0 6px}
+    .mp-card{background:#fff;color:#202124;border-radius:12px;padding:16px;font-family:Arial,Helvetica,sans-serif}
+    .g-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+    .g-fav{width:26px;height:26px;border-radius:50%;background:#f1f3f4;border:1px solid #dadce0;display:grid;place-items:center;font-size:12px;color:#5f6368;flex:none}
+    .g-site{font-size:14px;color:#202124;line-height:1.3}.g-url{font-size:12px;color:#4d5156;line-height:1.3}
+    .g-title{font-size:20px;line-height:1.3;color:#1a0dab;max-width:600px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    /* Desktop snippet is pinned to Google's real 600 px column so the cut-off matches the meter. */
+    #mpGoogle{overflow-x:auto}
+    #mpGoogle .g-title,#mpGoogle .g-desc{width:600px;max-width:none}
+    .g-title.m{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:18px;max-width:360px}
+    .g-desc{font-size:14px;line-height:1.58;color:#4d5156;max-width:600px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .g-desc.m{-webkit-line-clamp:3;max-width:360px}
+    .mp-social{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    @media (max-width:600px){.mp-social{grid-template-columns:1fr}}
+    .s-card{background:#fff;color:#1c1e21;border-radius:10px;overflow:hidden;border:1px solid #dddfe2;font-family:Helvetica,Arial,sans-serif}
+    .s-img{aspect-ratio:1.91/1;background:#e4e6eb center/cover no-repeat}
+    .s-img.empty{display:grid;place-items:center;color:#5f6368;font-size:13px}
+    .s-body{padding:10px 12px}.s-body.fb{background:#f0f2f5}
+    .s-host{font-size:12px;color:#65676b;text-transform:none}
+    .s-title{font-size:16px;font-weight:700;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:2px 0}
+    .s-desc{font-size:14px;color:#65676b;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+    .x-card{background:#000;color:#e7e9ea;border-radius:16px;padding:0;font-family:Helvetica,Arial,sans-serif;border:1px solid #2f3336;overflow:hidden}
+    .x-wrap{position:relative}.x-wrap .s-img{border-radius:0}
+    .x-host{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.75);color:#fff;font-size:12px;padding:2px 6px;border-radius:4px}
+    .x-title{padding:8px 12px;font-size:14px;color:#71767b}
+    .wa{background:#0b141a;padding:14px;border-radius:12px}
+    .wa-bubble{background:#005c4b;border-radius:10px;padding:5px;max-width:330px;margin-left:auto;font-family:Helvetica,Arial,sans-serif}
+    .wa-card{background:rgba(0,0,0,.2);border-radius:8px;overflow:hidden}
+    .wa-img{aspect-ratio:1.91/1;background:center/cover no-repeat}
+    .wa-body{padding:8px 10px}.wa-title{color:#e9edef;font-weight:700;font-size:14px}.wa-desc{color:#aebac1;font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.wa-host{color:#8696a0;font-size:12px;margin-top:2px}
+    .wa-link{color:#53bdeb;font-size:13.5px;padding:6px 6px 2px;word-break:break-all}
+    #mpCode{display:block;white-space:pre;overflow:auto;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:14px;font:12.5px/1.65 var(--mono);color:#cfd2ff;max-height:340px}
+    #mpTips{margin:8px 0 0;padding-left:18px;font-size:13px;color:#ffd88a;line-height:1.6}
+    #mpTips:empty{display:none}
+  </style>
+<link rel="stylesheet" href="/assets/qt-unify.css?v=glassall20261224"><style>pre,code{direction:ltr;text-align:left}textarea.code{direction:ltr}</style><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied"});gtag("js",new Date());gtag("config","G-GGCXN4V1KQ");</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-GGCXN4V1KQ"></script></head>
+<body>
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+<div class="aurora" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="logo" href="/ar">QuickTiny<span class="dot">.</span></a>
+    <div class="nav-right">
+      <nav class="nav-links" id="navLinks">
+        <a href="/ar#tools">الأدوات</a>
+        <a href="/ar/batch-image-compressor">Pro</a>
+        <a href="/privacy">الخصوصية</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="تبديل القائمة" aria-expanded="false" aria-controls="navLinks">☰</button>
+    </div>
+  </div>
+</header>
+<div class="wrap" id="main" role="main" tabindex="-1">
+  <div class="breadcrumb"><a href="/ar">الرئيسية</a> <span>/</span><a href="/ar/tools">الأدوات</a> <span>/</span><span style="color:var(--text-dim)">معاينة البحث والسوشيال — صفحتك كما تظهر في جوجل وفيسبوك وX وواتساب</span></div>
+  <section class="hero compact">
+    <div class="hero-badges">
+      <span class="badge">التسويق</span><span class="badge">SEO</span>
+      <span class="badge local"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>يعمل في متصفحك</span>
+      <span class="badge">جديد</span>
+    </div>
+    <h1>معاينة البحث والسوشيال — صفحتك كما تظهر في جوجل وفيسبوك وX وواتساب</h1>
+    <p>عاين كيف تظهر صفحتك في نتائج جوجل وفيسبوك وX وواتساب قبل النشر، وافحص وسوم Open Graph.</p>
+    <a href="#tool" class="jump-to-tool">Preview my page <svg class="jump-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+  </section>
+
+  <div class="tool-panel" id="tool">
+    <div class="mp-grid">
+      <div>
+        <details class="faq-item" style="margin-bottom:14px"><summary>Import from my page's HTML</summary>
+          <p style="margin-bottom:8px">Open your page, press Ctrl+U (view source), copy everything and paste it here.</p>
+          <textarea id="mpHtml" placeholder="&lt;html&gt;&lt;head&gt;&lt;title&gt;…" spellcheck="false" style="min-height:110px"></textarea>
+          <div class="btn-row"><button class="btn btn-secondary" type="button" id="mpImport">استيراد الوسوم</button></div>
+          <div id="mpImportStatus" class="result"></div>
+        </details>
+        <label class="field-label" for="mpUrl">رابط الصفحة</label>
+        <input type="text" id="mpUrl" value="https://quicktinyv2.vercel.app/qr-code-generator" autocomplete="off">
+        <label class="field-label" for="mpTitle">العنوان <span id="mpTitleCount" style="float:right;text-transform:none;letter-spacing:0"></span></label>
+        <input type="text" id="mpTitle" value="Free QR Code Generator — Custom Design, Logo, Never Expires" autocomplete="off" dir="auto">
+        <div class="mp-meter" id="mpTitleMeter"></div>
+        <label class="field-label" for="mpDesc">الوصف التعريفي</label>
+        <textarea id="mpDesc" dir="auto" style="min-height:90px;font-family:inherit">Create custom QR codes with logo, colors and frames that never expire. Every code is scan-tested. Free, no sign-up.</textarea>
+        <div class="mp-meter" id="mpDescMeter"></div>
+        <div class="row-2">
+          <div><label class="field-label" for="mpSite">اسم الموقع</label><input type="text" id="mpSite" value="QuickTiny" autocomplete="off"></div>
+          <div><label class="field-label" for="mpHandle">حساب X / تويتر</label><input type="text" id="mpHandle" placeholder="@yourbrand" autocomplete="off"></div>
+        </div>
+        <label class="field-label" for="mpImg">Share image (to preview)</label>
+        <input type="file" id="mpImg" accept="image/*">
+        <label class="field-label" for="mpImgUrl">Share image URL (for the og:image tag)</label>
+        <input type="text" id="mpImgUrl" placeholder="https://yoursite.com/og-image.png" autocomplete="off">
+        <ul id="mpTips"></ul>
+      </div>
+      <div>
+        <div class="mp-label">Google — desktop</div><div class="mp-card" id="mpGoogle" tabindex="0"></div>
+        <div class="mp-label">Google — mobile</div><div class="mp-card" id="mpGoogleM" style="max-width:400px"></div>
+        <div class="mp-social">
+          <div><div class="mp-label">Facebook</div><div class="s-card" id="mpFacebook"></div></div>
+          <div><div class="mp-label">LinkedIn</div><div class="s-card" id="mpLinkedIn"></div></div>
+          <div><div class="mp-label">X / Twitter</div><div class="x-card" id="mpX"></div></div>
+          <div><div class="mp-label">WhatsApp</div><div class="wa"><div class="wa-bubble" id="mpWhatsApp"></div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="mp-label" style="margin-top:22px">Your meta tags — paste inside &lt;head&gt;</div>
+    <code id="mpCode" tabindex="0"></code>
+    <div class="btn-row" style="margin-top:10px"><button class="btn" type="button" id="mpCopy">نسخ الوسوم</button></div>
+    <div id="mpCopyStatus" class="result"></div>
+  </div>
+  <script src="/meta-tag-preview.js"></script>
+
+  <div class="content">
+    <h2>Why pixel width matters</h2>
+    <p>Google cuts titles by width, not by character count — "WWWW" takes far more room than "iiii". The meter measures your title in the same font and size Google uses on desktop (about 600 px), so you can see the cut-off before it happens.</p>
+    <h2>Tips for titles and descriptions that get clicks</h2>
+    <ul class="benefits">
+      <li>Put the main keyword near the start of the title.</li>
+      <li>Give a reason to click: free, fast, a number, a result.</li>
+      <li>Keep descriptions around 120–155 characters and write them for people, not robots.</li>
+      <li>Use a 1200×630 share image — it fits Facebook, LinkedIn, X and WhatsApp.</li>
+    </ul>
+    <h2>الأسئلة الشائعة</h2>
+    <details class="faq-item"><summary>Does Google always use my description?</summary><p>No — Google sometimes writes its own snippet from your page when it fits the search better. A clear, relevant description makes it much more likely yours is used.</p></details>
+    <details class="faq-item"><summary>Why didn't my share image import?</summary><p>For privacy, this page doesn't contact other websites. Upload the image file to preview it; the og:image URL is still added to your tags.</p></details>
+  </div>
+
+  <div class="section related-section">
+    <h2 class="related-title">أدوات تسويق أخرى</h2>
+    <div class="related-grid">
+      <a href="/social-image-resizer">تغيير حجم صور السوشيال<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="/ar/seo-slug-generator">مولّد رابط SEO<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="/ar/utm-builder">منشئ UTM<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h2 class="fc-title">أدوات مجانية</h2>
+        <a href="/compress-image">ضاغط الصور</a>
+        <a href="/word-counter">عدّاد الكلمات</a>
+        <a href="/ar/clean-text">تنظيف النص</a>
+        <a href="/ar/json-formatter">منسّق JSON</a>
+        <a href="/ar/seo-slug-generator">مولّد رابط SEO</a>
+        <a href="/ar/case-converter">محول حالة الأحرف</a>
+      </div>
+      <div class="footer-col">
+        <h2 class="fc-title">أدوات أخرى</h2>
+        <a href="/ar/remove-duplicate-lines">إزالة الأسطر المكررة</a>
+        <a href="/ar/sort-lines">ترتيب الأسطر</a>
+        <a href="/ar/base64-encode-decode">ترميز/فك Base64</a>
+        <a href="/ar/url-encode-decode">ترميز/فك URL</a>
+        <a href="/ar/timestamp-converter">محول الطابع الزمني</a>
+        <a href="/ar/password-generator">مولّد كلمات المرور</a>
+        <a href="/ar/batch-image-compressor">ضاغط الصور بالجملة (Pro)</a>
+        <a href="/ar/controller-tester">اختبار يد التحكم</a>
+        <a href="/ar/mouse-test">اختبار الفأرة</a>
+        <a href="/ar/sensitivity-converter">محول الحساسية</a>
+        <a href="/ar/fancy-name-generator">مولّد الأسماء المزخرفة</a>
+        <a href="/qr-code-generator">مولّد رمز QR</a>
+        <a href="/ar/utm-builder">منشئ UTM</a>
+        <a href="/social-image-resizer">تغيير حجم صور السوشيال</a>
+        <a href="/ar/meta-tag-preview">معاينة البحث والسوشيال</a>
+        <a href="/ar/color-palette-extractor">لوحة ألوان العلامة</a>
+        <a href="/ar/regex-tester">مختبر Regex</a>
+        <a href="/ar/diff-checker">مقارن الفروق</a>
+        <a href="/ar/jwt-decoder">فك تشفير JWT</a>
+        <a href="/ar/cron-explainer">شارح Cron</a>
+        <a href="/ai-clip-maker">صانع مقاطع بالذكاء الاصطناعي</a>
+        <a href="/video-templates">قوالب فيديو</a>
+        <a href="/horizontal-to-vertical-video">فيديو أفقي إلى عمودي</a>
+        <a href="/remove-silence-from-video">إزالة الصمت</a>
+        <a href="/youtube-thumbnail-maker">صانع صور يوتيوب المصغرة</a>
+        <a href="/add-subtitles-to-video">ترجمة تلقائية</a>
+        <a href="/creator-studio">استوديو صانع المحتوى</a>
+        <a href="/animated-captions">تعليقات متحركة</a>
+        <a href="/glass-slides">شرائح زجاجية</a>
+        <a href="/motion-titles">عناوين متحركة</a>
+        <a href="/paper-animation">استوديو الحركة الورقية</a>
+        <a href="/image-to-text">الصورة إلى نص</a>
+        <a href="/cv-builder">منشئ السيرة الذاتية</a>
+        <a href="/ar/saudi-salary-calculator">حاسبة الراتب السعودي</a>
+        <a href="/unit-converter">محول الوحدات</a>
+        <a href="/ramadan-countdown">عدّاد رمضان</a>
+        <a href="/zakat-al-fitr-calculator">حاسبة زكاة الفطر</a>
+        <a href="/gpa-calculator">حاسبة المعدل التراكمي</a>
+        <a href="/ar/weighted-grade-calculator">حاسبة الدرجة الموزونة</a>
+        <a href="/prayer-times">مواقيت الصلاة</a>
+        <a href="/days-between-dates">الأيام بين تاريخين</a>
+        <a href="/loan-calculator">حاسبة القروض</a>
+        <a href="/bmi-calculator">حاسبة مؤشر كتلة الجسم</a>
+        <a href="/ar/pregnancy-due-date-calculator">حاسبة موعد الولادة</a>
+        <a href="/compress-image-to-kb">ضغط الصورة إلى كيلوبايت</a>
+        <a href="/percentage-calculator">حاسبة النسبة المئوية</a>
+        <a href="/image-converter">محول الصور</a>
+      </div>
+      <div class="footer-col">
+        <h2 class="fc-title">الشركة</h2>
+        <a href="/ar">الرئيسية</a>
+        <a href="/privacy">الخصوصية</a>
+        <a href="/ar/terms">الشروط</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year></span> QuickTiny</span>
+      <span>بدون تسجيل · يعمل في المتصفح · يحترم الخصوصية</span>
+      <a href="https://tools.launchllama.co?utm_source=badge&utm_medium=referral" target="_blank" rel="noopener noreferrer">
+        <img src="https://tools.launchllama.co/featured-badge-white.jpg?v=5" loading="lazy" decoding="async"
+          alt="As seen on Launch Llama Newsletter"
+          width="200" height="52" />
+      </a>
+    </div>
+  </div>
+</footer>
+<script src="/site.js"></script>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); }; window.va("beforeSend", function (e) { try { if (localStorage.getItem("va-disable")) return null; } catch (x) {} return e; });</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"QuickTiny SERP and Social Preview","url":"https://quicktinyv2.vercel.app/ar/meta-tag-preview","description":"عاين كيف تظهر صفحتك في نتائج جوجل وفيسبوك وX وواتساب قبل النشر، وافحص وسوم Open Graph.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://quicktinyv2.vercel.app/"},{"@type":"ListItem","position":2,"name":"SERP &amp; Social Preview","item":"https://quicktinyv2.vercel.app/ar/meta-tag-preview"}]}</script>
+</body>
+</html>

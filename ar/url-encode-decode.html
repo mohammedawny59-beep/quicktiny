@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ترميز وفك ترميز URL أونلاين — أداة مجانية | QuickTiny</title><meta property="og:locale" content="ar_AR">
+  <meta name="description" content="رمّز روابط URL وافك ترميزها بأمان، مع دعم كامل للأحرف العربية والرموز الخاصة.">
+  <link rel="canonical" href="https://quicktinyv2.vercel.app/ar/url-encode-decode"><link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/url-encode-decode"><link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/url-encode-decode"><link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/url-encode-decode">
+  <meta property="og:title" content="ترميز وفك ترميز URL أونلاين — أداة مجانية | QuickTiny">
+  <meta property="og:description" content="رمّز روابط URL وافك ترميزها بأمان، مع دعم كامل للأحرف العربية والرموز الخاصة.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quicktinyv2.vercel.app/ar/url-encode-decode">
+  <meta property="og:site_name" content="QuickTiny">
+  <meta property="og:image" content="https://quicktinyv2.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://quicktinyv2.vercel.app/og-image.png">
+  <meta name="theme-color" content="#05060f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%2305060f'/%3E%3Crect x='2' y='2' width='96' height='96' rx='14' fill='none' stroke='%237b7bff' stroke-opacity='.35' stroke-width='1.5'/%3E%3Ctext x='50' y='69' font-family='Georgia,serif' font-size='54' font-weight='700' fill='%237b7bff' text-anchor='middle'%3EQ%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(function(){try{var t=localStorage.getItem("qt-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+  <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/assets/qt-unify.css?v=glassall20261224"><style>pre,code{direction:ltr;text-align:left}textarea.code{direction:ltr}</style><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied"});gtag("js",new Date());gtag("config","G-GGCXN4V1KQ");</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-GGCXN4V1KQ"></script></head>
+<body>
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+<div class="aurora" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="logo" href="/ar">QuickTiny<span class="dot">.</span></a>
+    <div class="nav-right">
+      <nav class="nav-links" id="navLinks">
+        <a href="/ar#tools">الأدوات</a>
+        <a href="/ar/batch-image-compressor">Pro</a>
+        <a href="/privacy">الخصوصية</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="تبديل القائمة" aria-expanded="false" aria-controls="navLinks">☰</button>
+    </div>
+  </div>
+</header>
+<div class="wrap" id="main" role="main" tabindex="-1">
+  <div class="breadcrumb"><a href="/ar">الرئيسية</a> <span>/</span><a href="/ar/tools">الأدوات</a> <span>/</span><span style="color:var(--text-dim)">ترميز / فك ترميز URL</span></div>
+  <section class="hero compact">
+    <div class="hero-badges">
+      <span class="badge">بيانات</span>
+      <span class="badge local"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>تتم المعالجة في متصفحك</span>
+      <span class="badge">مجاني</span>
+    </div>
+    <h1>ترميز / فك ترميز URL</h1>
+    <p>رمّز روابط URL وافك ترميزها بأمان، مع دعم كامل للأحرف العربية والرموز الخاصة.</p>
+    <a href="#tool" class="jump-to-tool">جرّبه الآن <svg class="jump-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+  </section>
+
+  <div class="tool-panel" id="tool">
+
+      <label class="field-label" for="urlenc">Text or encoded URL</label>
+      <textarea id="urlenc" placeholder="Type text to encode, or a %-encoded string to decode..."></textarea>
+      <p class="privacy-note">🔒 Your input stays in your browser — nothing is sent to a server.</p>
+      <div class="btn-row">
+        <button class="btn" onclick="qtUrlEnc('encode')">ترميز</button>
+        <button class="btn btn-secondary" onclick="qtUrlEnc('decode')">فك الترميز</button>
+        <button class="btn btn-secondary" onclick="qtCopyUrlEnc()">نسخ</button>
+        <button class="btn btn-secondary" onclick="qtDiagnoseClick()">تشخيص</button>
+      </div>
+      <div id="urlencout" class="result"></div>
+
+      <div class="field-label" style="margin-top:18px">Or try an example</div>
+      <div class="chip-row">
+        <button class="chip" onclick="qtLoadExample('hello%2520world')">Double-encoded space</button>
+        <button class="chip" onclick="qtLoadExample('users%252F123')">Double-encoded slash</button>
+        <button class="chip" onclick="qtLoadExample('hello%2')">Malformed escape</button>
+        <button class="chip" onclick="qtLoadExample('hello+world')">Space as +</button>
+        <button class="chip" onclick="qtLoadExample('hello%20world%3Fpage%3D1')">Encoded URL component</button>
+      </div>
+
+      <div id="urlDiagnosis" hidden></div>
+  </div>
+  <script>
+      function qtUrlEnc(mode){
+        var el = document.querySelector("#urlenc");
+        var out = document.querySelector("#urlencout");
+        try {
+          el.value = mode === "encode" ? encodeURIComponent(el.value) : decodeURIComponent(el.value);
+          out.textContent = mode === "encode" ? "Encoded ✓" : "Decoded ✓";
+          out.className = "result success";
+        } catch (e) {
+          out.textContent = "Could not decode — the input isn't valid percent-encoding.";
+          out.className = "result error";
+        }
+      }
+      async function qtCopyUrlEnc(){
+        var el = document.querySelector("#urlenc");
+        var out = document.querySelector("#urlencout");
+        if (!el.value) { out.textContent = "Nothing to copy yet."; out.className = "result"; return; }
+        await qtCopy(el.value, out, "تم النسخ");
+      }
+
+      document.addEventListener("DOMContentLoaded", function qtConsumeSmartHandoff(){
+        if (typeof qtHandoffConsume !== "function") return;
+        var payload = qtHandoffConsume("/url-encode-decode");
+        if (!payload) return;
+        document.querySelector("#urlenc").value = payload.value;
+        if (payload.action === "inspect") {
+          qtDiagnoseClick();
+        } else if (payload.action === "encode") {
+          qtUrlEnc("encode");
+        } else {
+          qtUrlEnc("decode");
+        }
+      });
+
+      function qtLoadExample(value){
+        var el = document.querySelector("#urlenc");
+        el.value = value;
+        qtDiagnoseClick();
+      }
+
+      /* ---------- URL Encoding Debugger (all client-side; input never leaves the browser) ---------- */
+
+      var QT_RESERVED_MAP = [
+        ["%2F", "/"], ["%3F", "?"], ["%3D", "="], ["%26", "&"], ["%23", "#"],
+        ["%3A", ":"], ["%40", "@"], ["%2C", ","], ["%3B", ";"], ["%24", "$"],
+        ["%2B", "+"], ["%25", "%"]
+      ];
+
+      function qtIsHex(c){ return /^[0-9a-fA-F]$/.test(c); }
+
+      function qtFindMalformedPercent(str){
+        var issues = [];
+        for (var i = 0; i < str.length; i++) {
+          if (str[i] !== "%") continue;
+          var h1 = str[i + 1], h2 = str[i + 2];
+          if (!h1 || !h2 || !qtIsHex(h1) || !qtIsHex(h2)) {
+            issues.push({ index: i, snippet: str.slice(i, Math.min(str.length, i + 6)) });
+          }
+        }
+        return issues;
+      }
+
+      function qtScanReserved(str){
+        var found = [];
+        var upper = str.toUpperCase();
+        for (var i = 0; i < QT_RESERVED_MAP.length; i++) {
+          var code = QT_RESERVED_MAP[i][0];
+          if (upper.indexOf(code) !== -1) found.push({ code: code, ch: QT_RESERVED_MAP[i][1] });
+        }
+        return found;
+      }
+
+      function qtBuildDecodeChain(raw, maxDepth){
+        maxDepth = maxDepth || 8;
+        var chain = [raw];
+        var current = raw;
+        var malformedAtStep = null;
+        var reservedByLevel = [];
+        for (var step = 1; step <= maxDepth; step++) {
+          reservedByLevel.push({ level: step - 1, reserved: qtScanReserved(current) });
+          var next;
+          try { next = decodeURIComponent(current); }
+          catch (e) { malformedAtStep = step; break; }
+          if (next === current) break;
+          chain.push(next);
+          current = next;
+        }
+        return {
+          chain: chain,
+          decodeCount: chain.length - 1,
+          malformedAtStep: malformedAtStep,
+          reservedByLevel: reservedByLevel,
+          maxDepthReached: malformedAtStep === null && chain.length - 1 === maxDepth
+        };
+      }
+
+      function qtDiagnose(raw){
+        if (raw === "") return { empty: true };
+
+        var hasPercent = raw.indexOf("%") !== -1;
+        var hasPlus = raw.indexOf("+") !== -1;
+        var hasLiteralSpace = raw.indexOf(" ") !== -1;
+        var hasEncodedSpace = /%20/i.test(raw);
+
+        var malformed = qtFindMalformedPercent(raw);
+        var decode = qtBuildDecodeChain(raw);
+        // A throw only means "invalid input" when it blocks decoding the raw
+        // pasted string itself (step 1). A throw at a later step just means
+        // there's nothing more to decode -- e.g. "100%25" -> "100%", where
+        // decoding "100%" again throws but that's expected, not an error.
+        var malformedTopLevel = decode.malformedAtStep === 1;
+        var likelyDoubleEncoded = decode.decodeCount >= 2;
+
+        var reservedFound = [];
+        decode.reservedByLevel.forEach(function (entry) {
+          entry.reserved.forEach(function (r) {
+            if (!reservedFound.some(function (existing) { return existing.code === r.code; })) {
+              reservedFound.push({ code: r.code, ch: r.ch, level: entry.level });
+            }
+          });
+        });
+        // %25 alone just encodes a literal "%" -- extremely common and not
+        // worth flagging as a standalone "reserved character" finding.
+        reservedFound = reservedFound.filter(function (r) { return r.code !== "%25"; });
+
+        var plusAmbiguity = hasPlus;
+        var mixedEncoding = (hasEncodedSpace && hasLiteralSpace) || (hasEncodedSpace && hasPlus);
+        var noEncodingDetected = !hasPercent && !hasPlus;
+
+        var classifications = [];
+        if (malformedTopLevel) classifications.push("MALFORMED_PERCENT_ENCODING");
+        if (likelyDoubleEncoded) classifications.push("LIKELY_DOUBLE_ENCODING");
+        if (reservedFound.length) classifications.push("ENCODED_RESERVED_CHARACTER");
+        if (plusAmbiguity) classifications.push("PLUS_AS_SPACE_AMBIGUITY");
+        if (mixedEncoding) classifications.push("MIXED_ENCODING");
+        if (!classifications.length && hasPercent) classifications.push("VALID_PERCENT_ENCODING");
+        if (!classifications.length && noEncodingDetected) classifications.push("NO_ENCODING_DETECTED");
+
+        var encodeURIResult = null, encodeURIError = null;
+        var encodeURIComponentResult = null, encodeURIComponentError = null;
+        try { encodeURIResult = encodeURI(raw); } catch (e) { encodeURIError = "Could not compute — input contains an invalid character sequence."; }
+        try { encodeURIComponentResult = encodeURIComponent(raw); } catch (e) { encodeURIComponentError = "Could not compute — input contains an invalid character sequence."; }
+
+        return {
+          empty: false, raw: raw,
+          hasPercent: hasPercent, hasPlus: hasPlus, hasLiteralSpace: hasLiteralSpace, hasEncodedSpace: hasEncodedSpace,
+          malformed: malformed, malformedTopLevel: malformedTopLevel,
+          decode: decode, likelyDoubleEncoded: likelyDoubleEncoded,
+          reservedFound: reservedFound, plusAmbiguity: plusAmbiguity, mixedEncoding: mixedEncoding,
+          noEncodingDetected: noEncodingDetected, classifications: classifications,
+          encodeURIResult: encodeURIResult, encodeURIError: encodeURIError,
+          encodeURIComponentResult: encodeURIComponentResult, encodeURIComponentError: encodeURIComponentError
+        };
+      }
+
+      var QT_CLASSIFICATION_COPY = {
+        VALID_PERCENT_ENCODING: { label: "Valid percent-encoding", tone: "local", text: "This decodes cleanly — every % is followed by two valid hex digits." },
+        NO_ENCODING_DETECTED: { label: "No encoding detected", tone: "local", text: "No % sequences or + characters found — this looks like plain, unencoded text." },
+        MALFORMED_PERCENT_ENCODING: { label: "Malformed percent-encoding", tone: "danger", text: "" },
+        LIKELY_DOUBLE_ENCODING: { label: "Likely double-encoded", tone: "accent", text: "" },
+        ENCODED_RESERVED_CHARACTER: { label: "Encoded reserved character", tone: "accent", text: "" },
+        PLUS_AS_SPACE_AMBIGUITY: { label: "+ is ambiguous here", tone: "accent", text: "A literal + can mean a plus sign, or an encoded space under the application/x-www-form-urlencoded convention (used by HTML forms) — percent-encoding itself never produces a +." },
+        MIXED_ENCODING: { label: "Mixed encoding", tone: "accent", text: "This string represents spaces inconsistently — some are %20, others are a literal space or +. Pick one convention throughout." }
+      };
+
+      function qtEsc(s){
+        var d = document.createElement("div");
+        d.textContent = s;
+        return d.innerHTML;
+      }
+
+      function qtTruncateForDisplay(s){
+        return s.length > 300 ? qtEsc(s.slice(0, 300)) + "<span style=\"color:var(--muted)\">… (truncated for display, " + s.length + " chars total)</span>" : qtEsc(s);
+      }
+
+      var qtLastDiagnosis = null;
+
+      function qtDiagnoseClick(){
+        var el = document.querySelector("#urlenc");
+        var panel = document.querySelector("#urlDiagnosis");
+        var raw = el.value;
+        qtTrack("url_debugger_used");
+
+        if (!raw) {
+          panel.hidden = false;
+          panel.innerHTML = '<div class="result">Enter a value above, or try an example, then click Diagnose.</div>';
+          qtLastDiagnosis = null;
+          return;
+        }
+
+        var d = qtDiagnose(raw);
+        qtLastDiagnosis = d;
+        panel.hidden = false;
+
+        var issueCodes = d.classifications.filter(function(c){ return c !== "VALID_PERCENT_ENCODING" && c !== "NO_ENCODING_DETECTED"; });
+        if (issueCodes.length) qtTrack("url_issue_detected", { types: issueCodes.join(",") });
+        if (d.decode.decodeCount >= 2) qtTrack("url_decode_chain_used", { steps: d.decode.decodeCount });
+
+        var html = "";
+
+        html += '<div class="diag-badges">' + d.classifications.map(function(code){
+          var c = QT_CLASSIFICATION_COPY[code];
+          return '<span class="badge ' + c.tone + '">' + qtEsc(c.label) + '</span>';
+        }).join("") + '</div>';
+
+        html += '<div class="diag-block">';
+        if (d.malformedTopLevel) {
+          var m = d.malformed[0];
+          html += '<p>' + QT_CLASSIFICATION_COPY.MALFORMED_PERCENT_ENCODING.text + ' A percent-encoded byte requires two hexadecimal characters after %. <code>' + qtEsc(m ? m.snippet : "%") + '</code> is incomplete or invalid — decoding this as-is would throw <code>URIError: URI malformed</code>. If the % itself is meant to be a literal percent sign, encode it first as <code>%25</code>.</p>';
+        } else {
+          if (d.likelyDoubleEncoded) {
+            html += '<p>' + QT_CLASSIFICATION_COPY.LIKELY_DOUBLE_ENCODING.label + ' — decoding it ' + d.decode.decodeCount + ' times changes the value each time before settling, which usually means this value was percent-encoded more than once (for example, by two layers of code each doing their own encoding step). See the decode chain below.</p>';
+          }
+          if (d.reservedFound.length) {
+            html += '<p>Contains ' + (d.reservedFound.length > 1 ? "encoded reserved characters" : "an encoded reserved character") + ': ' + d.reservedFound.map(function(r){ return '<code>' + r.code + '</code> (' + qtEsc(r.ch) + (r.level > 0 ? ", revealed after decoding once" : "") + ')'; }).join(", ") + '. That\'s expected when a value like a path segment, username, or query value needs to safely contain that character.</p>';
+          }
+          if (d.plusAmbiguity) {
+            html += '<p>' + qtEsc(QT_CLASSIFICATION_COPY.PLUS_AS_SPACE_AMBIGUITY.text) + '</p>';
+          }
+          if (d.mixedEncoding) {
+            html += '<p>' + qtEsc(QT_CLASSIFICATION_COPY.MIXED_ENCODING.text) + '</p>';
+          }
+          if (d.classifications.length === 1 && d.classifications[0] === "VALID_PERCENT_ENCODING") {
+            html += '<p>' + qtEsc(QT_CLASSIFICATION_COPY.VALID_PERCENT_ENCODING.text) + '</p>';
+          }
+          if (d.classifications.length === 1 && d.classifications[0] === "NO_ENCODING_DETECTED") {
+            html += '<p>' + qtEsc(QT_CLASSIFICATION_COPY.NO_ENCODING_DETECTED.text) + '</p>';
+          }
+        }
+        html += '</div>';
+
+        if (d.decode.chain.length > 1) {
+          html += '<div class="diag-block"><div class="field-label">Decode chain</div>';
+          d.decode.chain.forEach(function(val, i){
+            html += '<div class="diag-step"><span class="diag-step-n">' + (i === 0 ? "Input" : "Decode " + i + "×") + '</span><code>' + qtTruncateForDisplay(val) + '</code></div>';
+          });
+          if (d.decode.maxDepthReached) html += '<p style="color:var(--muted);font-size:12.5px;margin:6px 0 0">Stopped at maximum depth — this value may still contain further encoding.</p>';
+          html += '</div>';
+        }
+
+        if (d.plusAmbiguity) {
+          html += '<div class="diag-block"><div class="field-label">+ interpreted two ways</div>';
+          html += '<div class="row-2"><div><div class="field-label">As a literal +</div><pre><code>' + qtTruncateForDisplay(raw) + '</code></pre></div>';
+          html += '<div><div class="field-label">As an encoded space (form convention)</div><pre><code>' + qtTruncateForDisplay(raw.split("+").join(" ")) + '</code></pre></div></div></div>';
+        }
+
+        html += '<div class="diag-block"><div class="field-label">encodeURI() vs encodeURIComponent()</div>';
+        html += '<div class="row-2"><div><div class="field-label">encodeURI — for a full URL</div><pre><code>' + (d.encodeURIError ? qtEsc(d.encodeURIError) : qtTruncateForDisplay(d.encodeURIResult)) + '</code></pre></div>';
+        html += '<div><div class="field-label">encodeURIComponent — for one value</div><pre><code>' + (d.encodeURIComponentError ? qtEsc(d.encodeURIComponentError) : qtTruncateForDisplay(d.encodeURIComponentResult)) + '</code></pre></div></div>';
+        html += '<p style="color:var(--muted);font-size:12.5px;margin:8px 0 0">encodeURI leaves URL-structural characters like <code>: / ? & =</code> alone since they\'re meaningful in a full URL; encodeURIComponent escapes them too, since a single value shouldn\'t contain them unescaped.</p></div>';
+
+        html += '<div class="btn-row" style="margin-top:4px"><button class="btn btn-secondary" onclick="qtCopyDiagnosis()">Copy diagnosis</button></div>';
+        html += '<div id="urlDiagOut" class="result"></div>';
+
+        panel.innerHTML = html;
+      }
+
+      function qtDiagnosisText(d){
+        var lines = [];
+        lines.push("QuickTiny URL Encoding Debugger — Diagnosis");
+        lines.push("");
+        lines.push("Input: " + d.raw);
+        lines.push("Detected: " + d.classifications.map(function(c){ return QT_CLASSIFICATION_COPY[c].label; }).join(", "));
+        if (d.decode.chain.length > 1) {
+          lines.push("");
+          d.decode.chain.slice(1).forEach(function(val, i){
+            lines.push("Decode " + (i + 1) + "x: " + val);
+          });
+        }
+        if (d.reservedFound.length) {
+          lines.push("");
+          lines.push("Encoded reserved characters: " + d.reservedFound.map(function(r){ return r.code + " (" + r.ch + ")"; }).join(", "));
+        }
+        lines.push("");
+        lines.push("encodeURI: " + (d.encodeURIError || d.encodeURIResult));
+        lines.push("encodeURIComponent: " + (d.encodeURIComponentError || d.encodeURIComponentResult));
+        return lines.join("\n");
+      }
+
+      async function qtCopyDiagnosis(){
+        var out = document.querySelector("#urlDiagOut");
+        if (!qtLastDiagnosis) { if (out) { out.textContent = "Nothing to copy yet."; out.className = "result"; } return; }
+        await qtCopy(qtDiagnosisText(qtLastDiagnosis), out, "Diagnosis copied");
+        qtTrack("url_copy_diagnosis");
+      }</script>
+
+  <div class="content">
+    <h2>كيفية استخدام الأداة</h2>
+    <ol>
+      <li>Type or paste text or a URL component into the box.</li>
+      <li>Click &quot;Encode&quot; to percent-encode it, or &quot;Decode&quot; to reverse it.</li>
+      <li>Copy the result.</li>
+    </ol>
+
+    <h2>Common URL encoding errors, explained</h2>
+    <p>Landed here searching for one of these exact messages? Here's what each one means and how to fix it — or paste the string into the tool above and click <strong>تشخيص</strong> for an automatic breakdown of what's happening and why.</p>
+
+    <h3>"URIError: URI malformed"</h3>
+    <div class="error-quote"><strong>JavaScript — decodeURIComponent()</strong>URIError: URI malformed</div>
+    <p>This fires when you try to decode a string that isn't valid percent-encoding — usually a stray <code>%</code> not followed by two hex digits, or a percent-encoded sequence that was cut off partway through (common when a string gets truncated or copy-pasted incompletely).</p>
+    <div class="row-2">
+      <div>
+        <div class="field-label">Broken (literal % not itself encoded)</div>
+        <pre><code>100% off</code></pre>
+      </div>
+      <div>
+        <div class="field-label">Fixed (encoded first)</div>
+        <pre><code>100%25%20off</code></pre>
+      </div>
+    </div>
+    <p>Every literal <code>%</code> in the original text needs to itself be encoded as <code>%25</code> before decoding will work — a raw <code>%</code> followed by non-hex characters is exactly what triggers this error. Paste the string above and click Encode to produce a version that decodes cleanly.</p>
+
+    <h3>%20 vs. + for encoding a space</h3>
+    <p>QuickTiny's encoder always outputs <code>%20</code> for a space, matching JavaScript's <code>encodeURIComponent</code> and the RFC 3986 percent-encoding standard used in URL paths and query values. A literal <code>+</code> for a space is a separate, older convention — <code>application/x-www-form-urlencoded</code>, used by HTML form submissions and encoders like PHP's <code>urlencode()</code> — not a different standard for the same thing. The two aren't interchangeable: decoding a <code>+</code> as a literal plus sign, or leaving a <code>%20</code> undecoded, are both common sources of "why does my URL have a plus sign / %20 in it" confusion.</p>
+
+    <h3>encodeURI vs. encodeURIComponent — which one is this?</h3>
+    <p>This tool matches <code>encodeURIComponent</code>: it encodes everything that isn't a plain letter, digit, or a small set of unreserved characters — including <code>&amp;</code>, <code>=</code>, <code>/</code>, and <code>:</code>. That's correct for encoding a single value (a query parameter, a path segment) but wrong for encoding a full URL, since it would also encode the <code>://</code> and any <code>&amp;</code> that need to stay literal for the URL to work. If you're encoding a complete URL rather than one piece of it, encode only the individual values before assembling them, not the whole string.</p>
+    <div class="row-2">
+      <div>
+        <div class="field-label">Encoding one value (correct use)</div>
+        <pre><code>a b&c</code></pre>
+      </div>
+      <div>
+        <div class="field-label">النتيجة</div>
+        <pre><code>a%20b%26c</code></pre>
+      </div>
+    </div>
+
+    <h3>Double-encoded URL (%2520 instead of %20)</h3>
+    <p>If you see <code>%25</code> followed by what looks like another encoded sequence — like <code>%2520</code> instead of <code>%20</code> — the string has been percent-encoded twice. This usually happens when a value already containing <code>%20</code> gets passed through an encoding step a second time, re-encoding the <code>%</code> itself into <code>%25</code>. Decode it twice to recover the original value: once to turn <code>%2520</code> into <code>%20</code>, and again to turn that into an actual space.</p>
+
+    <h2>المزايا الرئيسية</h2>
+    <ul class="benefits">
+      <li>Uses the browser's native, standards-compliant encoder.</li>
+      <li>Clear error for malformed encoded input.</li>
+      <li>Handy for query strings, API parameters and redirect URLs.</li>
+      <li>Runs locally in your browser.</li>
+    </ul>
+
+    <h2>الخصوصية</h2>
+    <p>URL Encode/Decode runs entirely in your browser using local JavaScript. Your files and text are processed on your own device and are never uploaded to QuickTiny's servers.</p>
+
+    <h2>الأسئلة الشائعة</h2>
+    <details class="faq-item"><summary>What characters get encoded?</summary><p>Reserved and unsafe characters for a URL component (like spaces, &amp;, ?, #, and non-ASCII characters) are converted to percent-encoded sequences.</p></details>
+    <details class="faq-item"><summary>Does this encode a full URL or just a component?</summary><p>It encodes the whole input as a single component, matching JavaScript's encodeURIComponent. Don't use it on a full URL that already contains :// or you'll encode those characters too.</p></details>
+    <details class="faq-item"><summary>Why does decoding sometimes fail?</summary><p>Decoding fails if the input contains a % that isn't followed by a valid two-digit hex code — that's standard URL-encoding validation.</p></details>
+    <details class="faq-item"><summary>Why do I get "URIError: URI malformed" when decoding?</summary><p>The string being decoded contains a stray % that isn't followed by two valid hex digits — often a truncated or incompletely-copied percent-encoded sequence, or a literal % that was never encoded itself (as %25). Encode the original text above first, then decode that to confirm it round-trips.</p></details>
+    <details class="faq-item"><summary>What's the difference between %20 and + for a space?</summary><p>%20 is standard percent-encoding (RFC 3986), used in URL paths and query values — this tool always produces %20. A literal + for a space is a separate, older convention from HTML form submissions (application/x-www-form-urlencoded), not this kind of encoding. They aren't interchangeable when decoding.</p></details>
+    <details class="faq-item"><summary>Should I use this on a full URL or just part of it?</summary><p>Just one piece — a query parameter value or path segment. This matches JavaScript's encodeURIComponent, which encodes everything including & and : and /, so running it on a complete URL would break the :// and any & separating query parameters.</p></details>
+    <details class="faq-item"><summary>Why does my string have %2520 instead of %20?</summary><p>It's been percent-encoded twice — the first encoding's % got encoded again into %25. Decode it twice: once to get back to %20, and again to get the actual space.</p></details>
+  </div>
+
+  <div class="section related-section">
+    <h2 class="related-title">أدوات ذات صلة</h2>
+    <div class="related-grid">
+      <a href="/ar/base64-encode-decode">ترميز/فك Base64<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="/ar/seo-slug-generator">مولّد رابط SEO<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="/ar/json-formatter">منسّق JSON<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="/ar/batch-image-compressor" class="related-pro" onclick="qtTrack('pro_cta_click',{source:'url-encode-decode'})"><span>ضاغط الصور بالجملة<span class="pro-tag">PRO &middot; $4.99</span></span><svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h2 class="fc-title">أدوات مجانية</h2>
+        <a href="/compress-image">ضاغط الصور</a>
+        <a href="/word-counter">عدّاد الكلمات</a>
+        <a href="/ar/clean-text">تنظيف النص</a>
+        <a href="/ar/json-formatter">منسّق JSON</a>
+        <a href="/ar/seo-slug-generator">مولّد رابط SEO</a>
+        <a href="/ar/case-converter">محول حالة الأحرف</a>
+      </div>
+      <div class="footer-col">
+        <h2 class="fc-title">أدوات أخرى</h2>
+        <a href="/ar/remove-duplicate-lines">إزالة الأسطر المكررة</a>
+        <a href="/ar/sort-lines">ترتيب الأسطر</a>
+        <a href="/ar/base64-encode-decode">ترميز/فك Base64</a>
+        <a href="/ar/url-encode-decode">ترميز/فك URL</a>
+        <a href="/ar/timestamp-converter">محول الطابع الزمني</a>
+        <a href="/ar/password-generator">مولّد كلمات المرور</a>
+        <a href="/ar/batch-image-compressor">ضاغط الصور بالجملة (Pro)</a>
+        <a href="/ar/controller-tester">اختبار يد التحكم</a>
+        <a href="/ar/mouse-test">اختبار الفأرة</a>
+        <a href="/ar/sensitivity-converter">محول الحساسية</a>
+        <a href="/ar/fancy-name-generator">مولّد الأسماء المزخرفة</a>
+        <a href="/qr-code-generator">مولّد رمز QR</a>
+        <a href="/ar/utm-builder">منشئ UTM</a>
+        <a href="/social-image-resizer">تغيير حجم صور السوشيال</a>
+        <a href="/ar/meta-tag-preview">معاينة البحث والسوشيال</a>
+        <a href="/ar/color-palette-extractor">لوحة ألوان العلامة</a>
+        <a href="/ar/regex-tester">مختبر Regex</a>
+        <a href="/ar/diff-checker">مقارن الفروق</a>
+        <a href="/ar/jwt-decoder">فك تشفير JWT</a>
+        <a href="/ar/cron-explainer">شارح Cron</a>
+        <a href="/ai-clip-maker">صانع مقاطع بالذكاء الاصطناعي</a>
+        <a href="/video-templates">قوالب فيديو</a>
+        <a href="/horizontal-to-vertical-video">فيديو أفقي إلى عمودي</a>
+        <a href="/remove-silence-from-video">إزالة الصمت</a>
+        <a href="/youtube-thumbnail-maker">صانع صور يوتيوب المصغرة</a>
+        <a href="/add-subtitles-to-video">ترجمة تلقائية</a>
+        <a href="/creator-studio">استوديو صانع المحتوى</a>
+        <a href="/animated-captions">تعليقات متحركة</a>
+        <a href="/glass-slides">شرائح زجاجية</a>
+        <a href="/motion-titles">عناوين متحركة</a>
+        <a href="/paper-animation">استوديو الحركة الورقية</a>
+        <a href="/image-to-text">الصورة إلى نص</a>
+        <a href="/cv-builder">منشئ السيرة الذاتية</a>
+        <a href="/ar/saudi-salary-calculator">حاسبة الراتب السعودي</a>
+        <a href="/unit-converter">محول الوحدات</a>
+        <a href="/ramadan-countdown">عدّاد رمضان</a>
+        <a href="/zakat-al-fitr-calculator">حاسبة زكاة الفطر</a>
+        <a href="/gpa-calculator">حاسبة المعدل التراكمي</a>
+        <a href="/ar/weighted-grade-calculator">حاسبة الدرجة الموزونة</a>
+        <a href="/prayer-times">مواقيت الصلاة</a>
+        <a href="/days-between-dates">الأيام بين تاريخين</a>
+        <a href="/loan-calculator">حاسبة القروض</a>
+        <a href="/bmi-calculator">حاسبة مؤشر كتلة الجسم</a>
+        <a href="/ar/pregnancy-due-date-calculator">حاسبة موعد الولادة</a>
+        <a href="/compress-image-to-kb">ضغط الصورة إلى كيلوبايت</a>
+        <a href="/percentage-calculator">حاسبة النسبة المئوية</a>
+        <a href="/image-converter">محول الصور</a>
+      </div>
+      <div class="footer-col">
+        <h2 class="fc-title">الشركة</h2>
+        <a href="/ar">الرئيسية</a>
+        <a href="/privacy">الخصوصية</a>
+        <a href="/ar/terms">الشروط</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year></span> QuickTiny</span>
+      <span>بدون تسجيل · يعمل في المتصفح · يحترم الخصوصية</span>
+      <a href="https://tools.launchllama.co?utm_source=badge&utm_medium=referral" target="_blank" rel="noopener noreferrer">
+        <img src="https://tools.launchllama.co/featured-badge-white.jpg?v=5" loading="lazy" decoding="async"
+          alt="As seen on Launch Llama Newsletter"
+          width="200" height="52" />
+      </a>
+    </div>
+  </div>
+</footer>
+<script src="/site.js"></script>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); }; window.va("beforeSend", function (e) { try { if (localStorage.getItem("va-disable")) return null; } catch (x) {} return e; });</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"QuickTiny URL Encode/Decode","url":"https://quicktinyv2.vercel.app/ar/url-encode-decode","description":"رمّز روابط URL وافك ترميزها بأمان، مع دعم كامل للأحرف العربية والرموز الخاصة.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://quicktinyv2.vercel.app/"},{"@type":"ListItem","position":2,"name":"URL Encode/Decode","item":"https://quicktinyv2.vercel.app/ar/url-encode-decode"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What characters get encoded?","acceptedAnswer":{"@type":"Answer","text":"Reserved and unsafe characters for a URL component (like spaces, &, ?, #, and non-ASCII characters) are converted to percent-encoded sequences."}},{"@type":"Question","name":"Does this encode a full URL or just a component?","acceptedAnswer":{"@type":"Answer","text":"It encodes the whole input as a single component, matching JavaScript's encodeURIComponent. Don't use it on a full URL that already contains :// or you'll encode those characters too."}},{"@type":"Question","name":"Why does decoding sometimes fail?","acceptedAnswer":{"@type":"Answer","text":"Decoding fails if the input contains a % that isn't followed by a valid two-digit hex code — that's standard URL-encoding validation."}},{"@type":"Question","name":"Why do I get \"URIError: URI malformed\" when decoding?","acceptedAnswer":{"@type":"Answer","text":"The string being decoded contains a stray % that isn't followed by two valid hex digits — often a truncated or incompletely-copied percent-encoded sequence, or a literal % that was never encoded itself (as %25). Encode the original text above first, then decode that to confirm it round-trips."}},{"@type":"Question","name":"What's the difference between %20 and + for a space?","acceptedAnswer":{"@type":"Answer","text":"%20 is standard percent-encoding (RFC 3986), used in URL paths and query values — this tool always produces %20. A literal + for a space is a separate, older convention from HTML form submissions (application/x-www-form-urlencoded), not this kind of encoding. They aren't interchangeable when decoding."}},{"@type":"Question","name":"Should I use this on a full URL or just part of it?","acceptedAnswer":{"@type":"Answer","text":"Just one piece — a query parameter value or path segment. This matches JavaScript's encodeURIComponent, which encodes everything including & and : and /, so running it on a complete URL would break the :// and any & separating query parameters."}},{"@type":"Question","name":"Why does my string have %2520 instead of %20?","acceptedAnswer":{"@type":"Answer","text":"It's been percent-encoded twice — the first encoding's % got encoded again into %25. Decode it twice: once to get back to %20, and again to get the actual space."}}]}</script>
+</body>
+</html>
