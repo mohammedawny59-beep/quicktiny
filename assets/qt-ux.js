@@ -299,16 +299,16 @@
             el.classList.add('qt-inview');
             io.unobserve(el);
             window.setTimeout(function () {
-              el.classList.remove('qt-reveal', 'qt-inview');
+              el.classList.remove('qt-ux-reveal', 'qt-inview');
               el.style.removeProperty('--qt-reveal-delay');
             }, 750);
           }
         });
       }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
       list.forEach(function (el, i) {
-        if (el.classList.contains('qt-reveal')) return;
+        if (el.classList.contains('qt-ux-reveal')) return;
         el.style.setProperty('--qt-reveal-delay', ((i % 4) * 60) + 'ms');
-        el.classList.add('qt-reveal');
+        el.classList.add('qt-ux-reveal');
         io.observe(el);
       });
       // Safety net: nothing may stay masked if IO misbehaves.
@@ -351,7 +351,7 @@
         staged = null;
         root.classList.remove('qt-staged');
       }
-      var STAGE_SEL = 'input[type="search"],[role="search"],.search-box,' +
+      var STAGE_SEL = '' +
         '[data-qt-palette],.command-palette,[role="dialog"],.modal.open,.modal[open]';
       doc.addEventListener('focusin', function (ev) {
         var el = ev.target.closest && ev.target.closest(STAGE_SEL);
@@ -1268,3 +1268,9 @@
     });
   });
 })();
+
+/* FIX additions: toast + magnetic lean (desktop, reduced-motion off) */
+(function(){try{var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button,.btn');if(!b)return;var t=(b.textContent||'').toLowerCase();if(/copy|نسخ/.test(t)){var st=document.querySelector('.qt-toast-stack')||Object.assign(document.createElement('div'),{className:'qt-toast-stack'});document.body.appendChild(st);var d=document.createElement('div');d.className='qt-toast';d.textContent=document.documentElement.lang==='ar'?'✓ تم النسخ':'✓ Copied';st.appendChild(d);setTimeout(function(){d.remove()},2600);}});
+if(!reduced&&matchMedia('(pointer:fine)').matches){document.addEventListener('pointermove',function(e){var b=e.target.closest&&e.target.closest('.btn-primary,.buy-btn,.btn-cta');if(!b)return;var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.06)+'px,'+((e.clientY-r.top-r.height/2)*.12)+'px)';b.addEventListener('pointerleave',function(){b.style.transform=''},{once:true});});}
+}catch(e){}})();
