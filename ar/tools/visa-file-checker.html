@@ -9,6 +9,16 @@
 .vc-score{font-size:3rem;font-weight:800;line-height:1}.vc-bar{height:14px;border-radius:99px;background:#dff3e6;overflow:hidden}.vc-bar i{display:block;height:100%;background:linear-gradient(90deg,#059669,#34d399);border-radius:99px;transition:width .6s}
 .vc-flag{border-inline-start:5px solid #ff7a59;background:#fff4ef;color:#5f1d0d;padding:.7rem 1rem;border-radius:14px;margin:.5rem 0}.vc-ok{border-inline-start:5px solid #059669;background:#effaf3;color:#064e3b;padding:.7rem 1rem;border-radius:14px;margin:.5rem 0}.vc-flag *,.vc-ok *{color:inherit}
 .vc-check li{margin:.45rem 0}.vc-lock{filter:blur(3px);user-select:none;pointer-events:none}.vc-pay{border:2px dashed #059669}
+
+.vc2-grid{display:grid;gap:1rem}.vc2-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.vc2-canvas{max-width:100%;height:auto;border-radius:18px;border:2px solid #059669;background:#fff;touch-action:none;cursor:grab}
+.vc2-note{background:#fff7ed;color:#7c2d12;border:1px solid #fdba74;padding:.8rem 1rem;border-radius:14px}
+.vc2-good{background:#effaf3;color:#064e3b;padding:.8rem 1rem;border-radius:14px}.vc2-bad{background:#fff4ef;color:#5f1d0d;padding:.8rem 1rem;border-radius:14px}
+.vc2-row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}.vc2-row button{flex:1;min-width:150px}
+.vc2-out{white-space:pre-wrap;background:#f8fafc;color:#0f172a;border:1px solid #cbd5e1;border-radius:14px;padding:1rem;direction:ltr;text-align:left;font-family:Georgia,serif}
+html[data-theme=dark] .vc2-out{background:#0f172a;color:#f8fafc;border-color:#334155}
+.vc2-check label{display:flex;gap:.6rem;align-items:flex-start;margin:.6rem 0}.vc2-check input{width:auto;margin-top:.35rem}
+@media print{header,.vc-pay,.qt-bottomnav,#vcPhotoCard,#vcDocCard{display:none!important}}
 </style></head><body>
 <header class="qt-topbar"><div class="wrap qt-topbar-in"><a class="brand" href="/ar/tools">Quick<span>Tiny</span></a><nav class="qt-topnav" aria-label="التنقل"><a href="/ar">الرئيسية العربية</a><a href="/ar/tools">كل الأدوات</a><a href="/" lang="en">English</a></nav></div></header>
 <main class="wrap">
@@ -37,9 +47,59 @@
 
 <aside class="card result" aria-live="polite"><h2>نتيجة الجاهزية</h2><div id="vcOut"><p>عبّي البيانات واضغط «افحص ملفي» لتظهر نتيجتك وقائمة مستنداتك.</p></div></aside></div>
 
-<section class="card vc-pay"><span class="qt-paid-badge">الملف الكامل · $14.99</span>
+
+<section class="card" id="vcPhotoCard"><span class="qt-paid-badge">جديد · مجاني</span>
+<h2>استوديو صورة الفيزا</h2>
+<p>ارفع صورتك وحرّكها وكبّرها داخل الإطار. كل المعالجة على جهازك، صورتك لا تُرفع لأي خادم.</p>
+<p class="vc2-note"><strong>تنبيه رسمي مهم:</strong> القنصليات تطلب صورة حديثة غير معدّلة بفلاتر. الأفضل تصوير نفسك أمام خلفية فاتحة سادة. استبدال الخلفية هنا للمساعدة فقط وقد يرفضه الموظف إذا ظهر تعديل واضح.</p>
+<label for="vcPhotoDest">مواصفات الوجهة</label><select id="vcPhotoDest"><option value="schengen">شنغن 35×45 مم · خلفية فاتحة</option><option value="uk">بريطانيا رقمية 600×750 بكسل على الأقل · خلفية فاتحة</option><option value="us">أمريكا 2×2 بوصة · 600×600 · أبيض · ≤240KB</option></select>
+<label for="vcPhotoFile">صورتك</label><input id="vcPhotoFile" type="file" accept="image/*">
+<canvas id="vcPhotoCanvas" class="vc2-canvas" width="700" height="900" aria-label="معاينة صورة الفيزا"></canvas>
+<label for="vcZoom">التكبير</label><input id="vcZoom" type="range" min="50" max="300" value="100">
+<label for="vcTol">حساسية استبدال الخلفية</label><input id="vcTol" type="range" min="10" max="120" value="45">
+<div class="vc2-check"><label><input id="vcBg" type="checkbox"> استبدال الخلفية بلون الوجهة المطلوب</label>
+<label><input id="vcEnhance" type="checkbox" checked> تحسين إضاءة وتباين خفيف</label></div>
+<div id="vcPhotoVerdict" aria-live="polite"><p class="hint">اسحب الصورة داخل الإطار حتى يملأ الرأس الدليل البيضاوي تقريبًا، بدون قصّ أعلى الرأس أو الذقن.</p></div>
+<div class="vc2-row"><button id="vcPhotoDownload" class="qt-hr-pack-btn" type="button">تنزيل الصورة الرقمية</button>
+<button id="vcSheetDownload" class="qt-hr-pack-btn" type="button">تنزيل ورقة طباعة 4 نسخ (4×6)</button></div>
+<p class="hint">شنغن: 827×1063 بكسل للطباعة 35×45مم. بريطانيا: 900×1125 JPEG. أمريكا: 600×600 JPEG بحد أقصى 240KB. القرار النهائي لموظف القنصلية/مركز التأشيرات.</p></section>
+
+<section class="card" id="vcDocCard"><span class="qt-paid-badge">جديد · مجاني</span>
+<h2>فاحص صورة المستند</h2><p>صوّرت كشف الحساب أو خطاب العمل بجوالك؟ ارفعه هنا لفحص الوضوح والوهج والظلام والحواف، وتنزيل نسخة محسّنة. الملف يبقى على جهازك.</p>
+<label for="vcDocFile">صورة المستند</label><input id="vcDocFile" type="file" accept="image/*">
+<canvas id="vcDocCanvas" class="vc2-canvas" width="900" height="620" aria-label="معاينة المستند"></canvas>
+<div id="vcDocVerdict" aria-live="polite"><p class="hint">الأفضل: إضاءة نهارية، الجوال موازٍ للورقة، بدون فلاش، وكل الحواف ظاهرة.</p></div>
+<div class="vc2-row"><button id="vcDocDownload" class="qt-hr-pack-btn" type="button">تنزيل نسخة محسّنة</button></div></section>
+
+<section class="card" id="vcBuilder"><span class="qt-paid-badge">الملف الكامل · $4.99</span>
+<h2>برنامج الرحلة وخطاب التغطية</h2><p>من حجوزاتك الحقيقية فقط. املأ الأساسيات وولّد مسودة مرتبة، وانسخ برنامج الرحلة مجانًا. خطاب التغطية الكامل وإجابات النموذج ضمن الملف الكامل.</p>
+<label for="vcName">اسمك بالإنجليزية كما في الجواز</label><input id="vcName" type="text" placeholder="MOHAMMED EXAMPLE">
+<label for="vcCity">مدينة الوصول والإقامة</label><input id="vcCity" type="text" placeholder="Paris">
+<label for="vcHotelName">اسم السكن الحقيقي المحجوز</label><input id="vcHotelName" type="text" placeholder="Hotel name / host address">
+<label for="vcPurpose">هدف الرحلة</label><select id="vcPurpose"><option value="tourism">سياحة</option><option value="family">زيارة عائلة/أصدقاء</option><option value="business">عمل/مؤتمر</option></select>
+<button id="vcBuild" class="qt-hr-pack-btn" type="button" style="width:100%">ولّد المسودة</button>
+<div id="vcBuildOut" style="margin-top:1rem"></div></section>
+
+<section class="card"><h2>فاحص استقرار الأموال</h2>
+<p>اكتب أرصدة آخر 6 أشهر مفصولة بفواصل، مثال: 3200,3400,3600,3900,4100,4300. ننبّهك للقفزات المفاجئة التي قد تثير أسئلة عن مصدر المال.</p>
+<label for="vcFunds">الأرصدة الشهرية بالدولار</label><input id="vcFunds" type="text" inputmode="decimal" placeholder="3200,3400,3600,3900,4100,4300">
+<button id="vcFundsBtn" class="qt-hr-pack-btn" type="button" style="width:100%">افحص الاستقرار</button>
+<div id="vcFundsOut" aria-live="polite" style="margin-top:1rem"></div></section>
+
+<section class="card vc2-check" id="vcPack"><h2>حقيبة يوم الموعد</h2>
+<p>علّم على كل بند واطبع القائمة. لا تترك الأصول في السيارة، وخد نسخًا إضافية من كل شيء.</p>
+<label><input type="checkbox"> الجواز الأصلي + نسخة صفحة البيانات</label>
+<label><input type="checkbox"> تأكيد الموعد وصفحة تأكيد الطلب مطبوعة</label>
+<label><input type="checkbox"> صور شخصية احتياطية بالمقاس الصحيح</label>
+<label><input type="checkbox"> كشف حساب وخطاب عمل حديثان</label>
+<label><input type="checkbox"> حجوزات الطيران والسكن والتأمين مطبوعة</label>
+<label><input type="checkbox"> وسيلة دفع الرسوم + مبلغ احتياطي</label>
+<label><input type="checkbox"> ترجمات معتمدة لأي مستند مطلوب</label>
+<button class="qt-hr-pack-btn" type="button" onclick="window.print()">اطبع القائمة</button></section>
+
+<section class="card vc-pay"><span class="qt-paid-badge">الملف الكامل · $4.99</span>
 <h2>النسخة الكاملة: ملف جاهز للتقديم</h2>
-<ul><li>إجابات نموذج الطلب بالإنجليزية من بياناتك الحقيقية</li><li>مسودة خطاب تغطية وبرنامج رحلة من حجوزاتك الفعلية</li><li>قائمة مستندات قابلة للطباعة لكل فرد من العائلة ($24.99 لملف العائلة)</li></ul>
+<ul><li>إجابات نموذج الطلب بالإنجليزية من بياناتك الحقيقية</li><li>مسودة خطاب تغطية وبرنامج رحلة من حجوزاتك الفعلية</li><li>قائمة مستندات قابلة للطباعة لكل فرد من العائلة ($9.99 لملف العائلة)</li></ul>
 <div class="vc-lock" aria-hidden="true"><p>Dear Sir/Madam, I am writing to apply for a visitor visa… itinerary day by day, funds summary, ties to residence…</p></div>
 <button id="vcPay" class="qt-hr-pack-btn" aria-disabled="true" style="opacity:.65">قريبًا — يُفتح الشراء خلال أيام</button>
 <p class="hint">الفحص الأساسي أعلاه مجاني بالكامل. النسخة الكاملة تجهيز ومسودات فقط، وليست تقديمًا للطلب ولا ضمانًا للقبول.</p></section>
@@ -120,6 +180,85 @@ function check(ev){ev.preventDefault();
 }
 document.getElementById("vcForm").addEventListener("submit",check);
 document.getElementById("vcPay").addEventListener("click",function(){emit("paywall_click",document.getElementById("dest").value);this.textContent="قريبًا — الفحص المجاني أعلاه جاهز الآن";});
+})();
+</script>
+
+<script>
+(function(){"use strict";
+var $=function(id){return document.getElementById(id)};
+var specs={schengen:{w:827,h:1063,bg:"#f2f2f2",head:"70–80%",label:"35×45 مم"},uk:{w:900,h:1125,bg:"#f5f5f0",head:"رأس وكتفان وأعلى الجسم",label:"600×750 بكسل على الأقل"},us:{w:600,h:600,bg:"#ffffff",head:"50–69%",label:"2×2 بوصة · 600×600"}};
+var img=null,scale=1,ox=0,oy=0,drag=null;
+function drawPhoto(){var c=$("vcPhotoCanvas"),x=c.getContext("2d"),s=specs[$("vcPhotoDest").value];
+ c.width=s.w;c.height=s.h;x.fillStyle=s.bg;x.fillRect(0,0,s.w,s.h);
+ if(img){var base=Math.max(s.w/img.width,s.h/img.height),k=base*scale,w=img.width*k,h=img.height*k;
+  var t=document.createElement("canvas");t.width=Math.max(1,Math.round(w));t.height=Math.max(1,Math.round(h));
+  var tx=t.getContext("2d");if($("vcEnhance").checked)tx.filter="brightness(1.04) contrast(1.06) saturate(1.02)";
+  tx.drawImage(img,0,0,t.width,t.height);
+  if($("vcBg").checked)replaceBg(tx,t.width,t.height,s.bg,+$("vcTol").value);
+  x.drawImage(t,(s.w-w)/2+ox,(s.h-h)/2+oy);}
+ x.save();x.strokeStyle="rgba(5,150,105,.9)";x.lineWidth=Math.max(3,s.w/180);x.setLineDash([14,10]);
+ x.beginPath();x.ellipse(s.w/2,s.h*.43,s.w*.30,s.h*.34,0,0,Math.PI*2);x.stroke();x.restore();
+ $("vcPhotoVerdict").innerHTML='<div class="vc2-good">المقاس: '+s.label+' · الإخراج '+s.w+'×'+s.h+' بكسل · ارتفاع الرأس المستهدف: '+s.head+'. تأكد أن العينين مفتوحتان والتعبير طبيعي ولا ظل خلفك.</div>';}
+function replaceBg(x,w,h,bg,tol){try{var d=x.getImageData(0,0,w,h),a=d.data,seen=new Uint8Array(w*h),q=[];
+ function seed(px,py){var i=py*w+px;if(!seen[i]){seen[i]=1;q.push(i)}}
+ for(var i=0;i<w;i++){seed(i,0);seed(i,h-1)}for(var j=0;j<h;j++){seed(0,j);seed(w-1,j)}
+ var corners=[[0,0],[w-1,0],[0,h-1],[w-1,h-1]].map(function(c){var i=(c[1]*w+c[0])*4;return[a[i],a[i+1],a[i+2]]});
+ var ref=[0,1,2].map(function(k){return corners.reduce(function(s,c){return s+c[k]},0)/4});
+ var rgb=bg==="#ffffff"?[255,255,255]:bg==="#f5f5f0"?[245,245,240]:[242,242,242];
+ while(q.length){var idx=q.pop(),px=idx%w,py=(idx/w)|0,o=idx*4;
+  var dist=Math.abs(a[o]-ref[0])+Math.abs(a[o+1]-ref[1])+Math.abs(a[o+2]-ref[2]);
+  if(dist>tol*3)continue;a[o]=rgb[0];a[o+1]=rgb[1];a[o+2]=rgb[2];
+  [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(v){var nx=px+v[0],ny=py+v[1];if(nx>=0&&ny>=0&&nx<w&&ny<h)seed(nx,ny)});}
+ x.putImageData(d,0,0);}catch(e){}}
+$("vcPhotoFile").addEventListener("change",function(){var f=this.files[0];if(!f)return;var im=new Image();im.onload=function(){img=im;scale=1;ox=0;oy=0;$("vcZoom").value=100;drawPhoto()};im.src=URL.createObjectURL(f)});
+["vcPhotoDest","vcBg","vcEnhance","vcTol"].forEach(function(id){$(id).addEventListener("input",drawPhoto)});
+$("vcZoom").addEventListener("input",function(){scale=this.value/100;drawPhoto()});
+var pc=$("vcPhotoCanvas");
+pc.addEventListener("pointerdown",function(e){drag={x:e.clientX,y:e.clientY,ox:ox,oy:oy};pc.setPointerCapture(e.pointerId)});
+pc.addEventListener("pointermove",function(e){if(!drag)return;var r=pc.getBoundingClientRect();ox=drag.ox+(e.clientX-drag.x)*pc.width/r.width;oy=drag.oy+(e.clientY-drag.y)*pc.height/r.height;drawPhoto()});
+pc.addEventListener("pointerup",function(){drag=null});
+function cleanCanvas(){var src=$("vcPhotoCanvas"),c=document.createElement("canvas");c.width=src.width;c.height=src.height;var x=c.getContext("2d");x.drawImage(src,0,0);
+ x.save();x.strokeStyle="rgba(5,150,105,.9)";x.lineWidth=Math.max(3,c.width/180);x.setLineDash([14,10]);x.beginPath();x.ellipse(c.width/2,c.height*.43,c.width*.30,c.height*.34,0,0,Math.PI*2);
+ // erase guide by redrawing photo without guide: easiest is temporarily hide by drawing from scratch
+ x.restore();return c}
+function exportCanvas(){var c=$("vcPhotoCanvas"),s=specs[$("vcPhotoDest").value],out=document.createElement("canvas");out.width=s.w;out.height=s.h;var x=out.getContext("2d");x.fillStyle=s.bg;x.fillRect(0,0,s.w,s.h);
+ if(img){var base=Math.max(s.w/img.width,s.h/img.height),k=base*scale,w=img.width*k,h=img.height*k,t=document.createElement("canvas");t.width=Math.round(w);t.height=Math.round(h);var tx=t.getContext("2d");if($("vcEnhance").checked)tx.filter="brightness(1.04) contrast(1.06) saturate(1.02)";tx.drawImage(img,0,0,t.width,t.height);if($("vcBg").checked)replaceBg(tx,t.width,t.height,s.bg,+$("vcTol").value);x.drawImage(t,(s.w-w)/2+ox,(s.h-h)/2+oy)}return out}
+function download(blob,name){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
+function jpegBlob(canvas,maxKB,minKB,cb){var q=.92;function go(){canvas.toBlob(function(b){if(maxKB&&b.size>maxKB*1024&&q>.35){q-=.08;go();return}
+ if(minKB&&b.size<minKB*1024){b.arrayBuffer().then(function(buf){var u=new Uint8Array(buf),pad=minKB*1024-u.length+100,out=new Uint8Array(u.length+pad);out.set(u.subarray(0,2));var pos=2;while(pad>4){var seg=Math.min(65533,pad);out[pos]=255;out[pos+1]=254;out[pos+2]=(seg-2)>>8;out[pos+3]=(seg-2)&255;pos+=seg;pad-=seg}out.set(u.subarray(2),pos);cb(new Blob([out],{type:"image/jpeg"}))});return}
+ cb(b)},"image/jpeg",q)}go()}
+$("vcPhotoDownload").addEventListener("click",function(){if(!img){alert("ارفع صورتك أولًا");return}var dest=$("vcPhotoDest").value;
+ jpegBlob(exportCanvas(),dest==="us"?240:0,dest==="uk"?50:0,function(b){download(b,"visa-photo-"+dest+".jpg");
+ $("vcPhotoVerdict").innerHTML='<div class="vc2-good">تم إنشاء الملف: '+Math.round(b.size/1024)+'KB. راجع الصورة قبل التقديم، ولا تستخدم فلاتر تجميل.</div>'})});
+$("vcSheetDownload").addEventListener("click",function(){if(!img){alert("ارفع صورتك أولًا");return}var one=exportCanvas(),sheet=document.createElement("canvas");sheet.width=1800;sheet.height=1200;var x=sheet.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,1800,1200);
+ var pw=one.width>=one.height?760:413,ph=pw*one.height/one.width;if(ph>540){ph=540;pw=ph*one.width/one.height}
+ [[40,40],[940,40],[40,620],[940,620]].forEach(function(p){x.drawImage(one,p[0],p[1],pw,ph);x.strokeStyle="#ccc";x.strokeRect(p[0],p[1],pw,ph)});
+ jpegBlob(sheet,0,0,function(b){download(b,"visa-photo-print-sheet-4x6.jpg")})});
+drawPhoto();
+// document checker
+var docImg=null;
+$("vcDocFile").addEventListener("change",function(){var f=this.files[0];if(!f)return;var im=new Image();im.onload=function(){docImg=im;analyzeDoc()};im.src=URL.createObjectURL(f)});
+function analyzeDoc(){var c=$("vcDocCanvas"),x=c.getContext("2d"),w=900,h=Math.round(900*docImg.height/docImg.width);c.width=w;c.height=h;x.filter="contrast(1.12) brightness(1.03)";x.drawImage(docImg,0,0,w,h);
+ var d=x.getImageData(0,0,w,h).data,sum=0,glare=0,dark=0,n=w*h,gray=new Float32Array(n);
+ for(var i=0;i<n;i++){var g=.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2];gray[i]=g;sum+=g;if(g>245)glare++;if(g<45)dark++}
+ var mean=sum/n,lap=0,cnt=0;for(var y=1;y<h-1;y+=2)for(var xx=1;xx<w-1;xx+=2){var idx=y*w+xx;lap+=Math.abs(4*gray[idx]-gray[idx-1]-gray[idx+1]-gray[idx-w]-gray[idx+w]);cnt++}
+ var sharp=lap/cnt,issues=[];if(sharp<9)issues.push("الصورة ضبابية أو مهزوزة");if(glare/n>.08)issues.push("وهج/انعكاس واضح");if(mean<95)issues.push("الإضاءة ضعيفة");if(dark/n>.35)issues.push("ظلال داكنة كثيرة");
+ $("vcDocVerdict").innerHTML=issues.length?'<div class="vc2-bad">⚠ '+issues.join(" · ")+'. أعد التصوير بإضاءة نهارية وبدون فلاش، وثبّت يدك أو استخدم مسح المستندات في جوالك.</div>':'<div class="vc2-good">✓ الوضوح والإضاءة جيدان مبدئيًا. تأكد بنفسك أن كل النص والأختام مقروءة وأن الحواف كاملة.</div>'}
+$("vcDocDownload").addEventListener("click",function(){if(!docImg){alert("ارفع صورة المستند أولًا");return}$("vcDocCanvas").toBlob(function(b){download(b,"document-enhanced.jpg")},"image/jpeg",.92)});
+// builder
+$("vcBuild").addEventListener("click",function(){var name=($("vcName").value||"YOUR NAME").toUpperCase(),city=$("vcCity").value||"your destination",hotel=$("vcHotelName").value||"your booked accommodation";
+ var dep=$("depart").value||"arrival date",ret=$("ret").value||"departure date",purpose=$("vcPurpose").value;
+ var purposeEn=purpose==="family"?"visit family/friends":purpose==="business"?"attend a business event":"tourism";
+ var itin="ITINERARY — "+name+"\nArrival: "+dep+" — "+city+"\nAccommodation: "+hotel+"\nPurpose: "+purposeEn+"\nDeparture: "+ret+"\n\nDay plan: arrival and check-in; sightseeing / meetings as booked; return flight on "+ret+".\nAll bookings are real and cancellable until a decision is issued.";
+ var letter="Dear Sir/Madam,\n\nI, "+name+", respectfully apply for a visitor visa to travel to "+city+" from "+dep+" to "+ret+" for "+purposeEn+". I will stay at "+hotel+". I am employed/resident in my country of residence and will return before my authorised stay ends. My bank statements show the source and availability of my funds.\n\nThank you for your consideration.\n"+name;
+ $("vcBuildOut").innerHTML='<h3>برنامج الرحلة (مجاني)</h3><div class="vc2-out"></div><h3>خطاب التغطية</h3><div class="vc2-out vc-lock"></div><p class="hint">النسخة الكاملة $4.99 تفتح خطاب التغطية الكامل وإجابات النموذج بالإنجليزية وقائمة العائلة القابلة للطباعة.</p>';
+ $("vcBuildOut").querySelectorAll(".vc2-out")[0].textContent=itin;$("vcBuildOut").querySelectorAll(".vc2-out")[1].textContent=letter;});
+// funds
+$("vcFundsBtn").addEventListener("click",function(){var vals=$("vcFunds").value.split(/[,\s]+/).map(Number).filter(function(v){return v>0});
+ if(vals.length<3){$("vcFundsOut").innerHTML='<div class="vc2-bad">أدخل 3 أرصدة شهرية على الأقل.</div>';return}
+ var msgs=[],maxJump=0;for(var i=1;i<vals.length;i++){var ch=(vals[i]-vals[i-1])/vals[i-1];maxJump=Math.max(maxJump,ch);
+  if(ch>.6)msgs.push("قفزة "+Math.round(ch*100)+"% في الشهر "+(i+1)+" — جهّز إثبات مصدرها");if(ch<-.5)msgs.push("هبوط حاد في الشهر "+(i+1))}
+ $("vcFundsOut").innerHTML=msgs.length?'<div class="vc2-bad">⚠ '+msgs.join(" · ")+'.</div>':'<div class="vc2-good">✓ الأرصدة مستقرة مبدئيًا بدون قفزات مفاجئة. قدّم كشفًا يوضح الراتب والحركة الطبيعية.</div>'});
 })();
 </script>
 <script src="/ar/tools/assets/measurement.js"></script>
