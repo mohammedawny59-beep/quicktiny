@@ -156,7 +156,7 @@ button .qt-state-icon{
 
 /* ---------- 5. Masked reveals on scroll into view ---------- */
 /* Hidden state exists only after JS adds .qt-reveal, so no-JS = visible. */
-.qt-reveal{
+.qt-ux-reveal{
   clip-path:inset(0 0 100% 0 round var(--qt-radius));
   -webkit-mask-image:linear-gradient(to bottom,
     rgba(var(--qt-emerald-rgb),1) 55%,rgba(var(--qt-emerald-rgb),0));
@@ -170,7 +170,7 @@ button .qt-state-icon{
              -webkit-mask-position 560ms var(--qt-ease),mask-position 560ms var(--qt-ease);
   transition-delay:var(--qt-reveal-delay,0ms);
 }
-.qt-reveal.qt-inview{
+.qt-ux-reveal.qt-inview{
   clip-path:inset(0 0 0 0 round var(--qt-radius));
   -webkit-mask-position:0 0;mask-position:0 0;
   opacity:1;transform:none;
@@ -251,7 +251,7 @@ nav a{display:inline-flex;align-items:center;min-block-size:var(--qt-target);
     animation-duration:.01ms!important;animation-iteration-count:1!important;
     transition-duration:.01ms!important;scroll-behavior:auto!important;
   }
-  .qt-reveal{clip-path:none;-webkit-mask-image:none;mask-image:none;
+  .qt-ux-reveal{clip-path:none;-webkit-mask-image:none;mask-image:none;
     opacity:1;transform:none}
   .qt-overscroll-surface{transform:none}
   .qt-skeleton::after{animation:none;transform:none;opacity:.4}
@@ -429,3 +429,18 @@ button:active,.btn:active,[role="button"]:active{transform:translateY(1px) scale
 button:focus-visible,.btn:focus-visible,[role="button"]:focus-visible,a:focus-visible{outline:3px solid #FF5A36;outline-offset:2px}
 button:disabled,.btn:disabled,[aria-disabled="true"]{opacity:.45;pointer-events:none;transform:none;box-shadow:none}
 @media (prefers-reduced-motion:reduce){button,.btn,[role="button"]{transition:none}button:hover,.btn:hover{transform:none}}
+
+/* FIX 2026-12-24: html flag collision + spacing/buttons/transitions */
+html.qt-reveal{opacity:1!important;clip-path:none!important;-webkit-mask-image:none!important;mask-image:none!important;transform:none!important}
+:root{--sp1:8px;--sp2:16px;--sp3:24px}
+.card,.tool-card{padding:var(--sp3)}
+.btn,button{min-height:48px;padding:12px 24px;border-radius:999px;gap:var(--sp1);transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s,background .35s}
+.btn:active,button:active{transform:scale(.97)}
+.btn .arr,.btn svg{transition:transform .35s}.btn:hover .arr{transform:rotate(-45deg)}
+.btn-primary,.btn-cta,.cta,.buy-btn{position:relative}
+.btn-primary::before,.buy-btn::before{content:'';width:8px;height:8px;border-radius:50%;background:#FF5A36;display:inline-block;margin-inline-end:8px}
+.tool-card:hover,.card:hover{transform:translateY(-3px);box-shadow:0 24px 48px -24px rgba(4,120,87,.45)}
+.qt-toast-stack{position:fixed;bottom:24px;inset-inline-end:24px;z-index:200;display:flex;flex-direction:column;gap:8px}
+.qt-toast{background:#065F46;color:#EFFAF3;padding:12px 16px;border-radius:16px;box-shadow:0 16px 40px -16px rgba(0,0,0,.4);animation:qtToastIn .35s cubic-bezier(.22,1,.36,1)}
+@keyframes qtToastIn{from{opacity:0;transform:translateY(12px)}}
+@media(prefers-reduced-motion:reduce){.btn,button,.tool-card,.card{transition:none!important}.qt-toast{animation:none}}
