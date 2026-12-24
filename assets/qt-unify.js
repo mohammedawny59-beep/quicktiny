@@ -85,3 +85,34 @@ document.querySelectorAll("img:not([loading])").forEach(function(i){i.loading="l
 
 /* growth engine loader */
 (function(){var s=document.createElement("script");s.src="/assets/qt-growth.js";s.defer=true;document.head.appendChild(s);})();
+
+/* ===== Glass Sidebar + day/night toggle 2026-12-24 ===== */
+(function(){
+"use strict";if(window.__qtGlass)return;window.__qtGlass=1;
+var path=location.pathname.replace(/\/+$/,"")||"/";
+var ar=document.documentElement.lang==="ar"||path==="/ar"||path.indexOf("/ar/")===0;
+function isDark(){return document.documentElement.getAttribute("data-theme")==="dark"||document.documentElement.getAttribute("data-qt-theme")==="dark"}
+function setTheme(t){document.documentElement.setAttribute("data-theme",t);document.documentElement.setAttribute("data-qt-theme",t);
+ try{localStorage.setItem("qt-theme",t);localStorage.setItem("qt-tools-theme",t)}catch(e){}
+ var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="dark"?"#06231B":"#EFFAF3";
+ document.querySelectorAll(".qt-mode-toggle").forEach(function(b){b.setAttribute("aria-checked",t==="dark"?"true":"false");
+  var k=b.querySelector(".qt-mode-knob");if(k)k.textContent=t==="dark"?"☾":"☀";});}
+function makeToggle(){var b=document.createElement("button");b.type="button";b.className="qt-mode-toggle";b.setAttribute("role","switch");
+ b.setAttribute("aria-label",ar?"الوضع الليلي":"Dark mode");
+ b.innerHTML='<span class="qt-mode-knob" aria-hidden="true">'+(isDark()?"☾":"☀")+'</span>';
+ b.setAttribute("aria-checked",isDark()?"true":"false");
+ b.addEventListener("click",function(){setTheme(isDark()?"light":"dark")});return b;}
+var links=ar?[[ "/ar","⌂","الرئيسية"],["/ar/tools","▦","كل الأدوات"],["/ar/tools/visa-file-checker","✈","فاحص الفيزا"],["/ar/tools/ad-pack-studio","◈","حزمة الإعلان"],["/ar/tools/guides","✎","الأدلة"],["/","EN","English"]]
+            :[["/","⌂","Home"],["/ar/tools","▦","All Tools"],["/ar/tools/visa-file-checker","✈","Visa Checker"],["/ar/tools/ad-pack-studio","◈","Ad Pack"],["/ar/tools/guides","✎","Guides"],["/ar","ع","العربية"]];
+var side=document.createElement("aside");side.className="qt-sidebar";side.setAttribute("aria-label",ar?"التنقل الرئيسي":"Main navigation");
+var brand=document.createElement("a");brand.className="qt-side-brand";brand.href=ar?"/ar":"/";brand.innerHTML="Quick<span>Tiny</span> ⚡";side.appendChild(brand);
+links.forEach(function(l){var a=document.createElement("a");a.className="qt-side-link";a.href=l[0];
+ if(path===l[0]||(l[0]==="/ar/tools"&&path.indexOf("/ar/tools/")===0&&path.indexOf("visa")<0&&path.indexOf("ad-pack")<0&&path.indexOf("guides")<0))a.setAttribute("aria-current","page");
+ a.innerHTML='<span class="qt-side-ico" aria-hidden="true"></span>';a.firstElementChild.textContent=l[1];
+ a.appendChild(document.createTextNode(l[2]));side.appendChild(a);});
+var foot=document.createElement("div");foot.className="qt-side-foot";
+var row=document.createElement("div");row.className="qt-mode-row";
+var lab=document.createElement("span");lab.textContent=ar?"نهاري / ليلي":"Day / Night";row.appendChild(lab);row.appendChild(makeToggle());
+foot.appendChild(row);side.appendChild(foot);document.body.appendChild(side);
+var fl=document.createElement("div");fl.className="qt-mode-float";fl.appendChild(makeToggle());document.body.appendChild(fl);
+})();
