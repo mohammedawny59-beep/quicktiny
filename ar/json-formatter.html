@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>منسّق ومدقّق JSON أونلاين — مجاناً | QuickTiny</title><meta property="og:locale" content="ar_AR">
+  <meta name="description" content="نسّق JSON وأصلح أخطاءه الشائعة مثل الفواصل الزائدة والاقتباس المفرد، مع شرح واضح للخطأ ونسخ بضغطة واحدة، داخل متصفحك.">
+  <link rel="canonical" href="https://quicktinyv2.vercel.app/ar/json-formatter"><link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/json-formatter"><link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/json-formatter"><link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/json-formatter">
+  <meta property="og:title" content="منسّق ومدقّق JSON أونلاين — مجاناً | QuickTiny">
+  <meta property="og:description" content="نسّق JSON وأصلح أخطاءه الشائعة مثل الفواصل الزائدة والاقتباس المفرد، مع شرح واضح للخطأ ونسخ بضغطة واحدة، داخل متصفحك.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quicktinyv2.vercel.app/ar/json-formatter">
+  <meta property="og:site_name" content="QuickTiny">
+  <meta property="og:image" content="https://quicktinyv2.vercel.app/assets/og/json.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://quicktinyv2.vercel.app/assets/og/json.jpg">
+  <meta name="theme-color" content="#05060f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%2305060f'/%3E%3Crect x='2' y='2' width='96' height='96' rx='14' fill='none' stroke='%237b7bff' stroke-opacity='.35' stroke-width='1.5'/%3E%3Ctext x='50' y='69' font-family='Georgia,serif' font-size='54' font-weight='700' fill='%237b7bff' text-anchor='middle'%3EQ%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(function(){try{var t=localStorage.getItem("qt-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+  <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/assets/qt-unify.css?v=glassall20261224"><style>pre,code{direction:ltr;text-align:left}textarea.code{direction:ltr}</style><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied"});gtag("js",new Date());gtag("config","G-GGCXN4V1KQ");</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-GGCXN4V1KQ"></script></head>
+<body>
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+<div class="aurora" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="logo" href="/ar">QuickTiny<span class="dot">.</span></a>
+    <div class="nav-right">
+      <nav class="nav-links" id="navLinks">
+        <a href="/ar#tools">الأدوات</a>
+        <a href="/ar/batch-image-compressor">Pro</a>
+        <a href="/privacy">الخصوصية</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="تبديل القائمة" aria-expanded="false" aria-controls="navLinks">☰</button>
+    </div>
+  </div>
+</header>
+<div class="wrap" id="main" role="main" tabindex="-1">
+  <div class="breadcrumb"><a href="/ar">الرئيسية</a> <span>/</span><a href="/ar/tools">الأدوات</a> <span>/</span><span style="color:var(--text-dim)">منسّق ومدقّق JSON</span></div>
+  <div class="lang-switch"><a href="/json-formatter">EN</a><a href="/ar/json-formatter" class="active">عربي</a></div>
+  <section class="hero compact">
+    <div class="hero-badges">
+      <span class="badge">بيانات</span>
+      <span class="badge local"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>تتم المعالجة في متصفحك</span>
+      <span class="badge">مجاني</span>
+    </div>
+    <h1>منسّق ومدقّق JSON</h1>
+    <p>نسّق JSON وأصلح أخطاءه الشائعة مثل الفواصل الزائدة والاقتباس المفرد، مع شرح واضح للخطأ ونسخ بضغطة واحدة، داخل متصفحك.</p>
+    <a href="#tool" class="jump-to-tool">جرّبه الآن <svg class="jump-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+  </section>
+
+  <div class="tool-panel" id="tool">
+
+      <label class="field-label" for="json">JSON الخاص بك</label>
+      <textarea id="json" placeholder='{"example": true}'></textarea>
+      <div class="btn-row">
+        <button class="btn" onclick="qtFormatJson()">تنسيق وتحقق</button>
+        <button class="btn btn-secondary" onclick="qtCopyJson()">نسخ الناتج</button>
+      </div>
+      <div id="jsonout" class="result"></div>
+      <div id="jsonFixArea"></div>
+  </div>
+  <script>
+      /* ---------- structural helpers (engine-independent, no reliance on exact JS error strings) ---------- */
+
+      function qtStripFence(text){
+        var lines = text.split(/\r\n|\r|\n/);
+        var startIdx = 0, endIdx = lines.length - 1;
+        while (startIdx <= endIdx && lines[startIdx].trim() === "") startIdx++;
+        while (endIdx >= startIdx && lines[endIdx].trim() === "") endIdx--;
+        if (startIdx >= endIdx) return { text: text, stripped: false, lang: null };
+        var openMatch = /^```([A-Za-z0-9_-]*)\s*$/.exec(lines[startIdx].trim());
+        var closeMatch = /^```\s*$/.exec(lines[endIdx].trim());
+        if (openMatch && closeMatch) {
+          var inner = lines.slice(startIdx + 1, endIdx).join("\n");
+          return { text: inner, stripped: true, lang: openMatch[1] || null };
+        }
+        return { text: text, stripped: false, lang: null };
+      }
+
+      // Scans one JSON object/array value starting at the first { or [ at/after startIdx.
+      function qtScanSpan(text, startIdx){
+        var i = startIdx;
+        while (i < text.length && /\s/.test(text[i])) i++;
+        if (i >= text.length || (text[i] !== "{" && text[i] !== "[")) return null;
+        var start = i;
+        var depth = 0, inStr = false;
+        for (; i < text.length; i++) {
+          var c = text[i];
+          if (inStr) {
+            if (c === "\\") { i++; continue; }
+            if (c === '"') inStr = false;
+            continue;
+          }
+          if (c === '"') { inStr = true; continue; }
+          if (c === "{" || c === "[") depth++;
+          else if (c === "}" || c === "]") { depth--; if (depth === 0) return { start: start, end: i + 1, complete: true }; }
+        }
+        return { start: start, end: text.length, complete: false, inStr: inStr, depth: depth };
+      }
+
+      // Structural truncation detector -- independent of any JS engine's exact error wording,
+      // which changes between browser versions and would otherwise silently stop matching.
+      function qtDetectTruncation(text){
+        var depth = 0, inStr = false, escaped = false, sawAny = false;
+        for (var i = 0; i < text.length; i++) {
+          var c = text[i];
+          if (inStr) {
+            if (escaped) { escaped = false; continue; }
+            if (c === "\\") { escaped = true; continue; }
+            if (c === '"') inStr = false;
+            continue;
+          }
+          if (c === '"') { inStr = true; sawAny = true; continue; }
+          if (c === "{" || c === "[") { depth++; sawAny = true; }
+          else if (c === "}" || c === "]") { depth--; sawAny = true; }
+        }
+        if (!sawAny) return false;
+        return inStr || depth > 0;
+      }
+
+      function qtSplitTopLevelJsonValues(text){
+        var i = 0, n = text.length;
+        var values = [];
+        while (i < n) {
+          while (i < n && /\s/.test(text[i])) i++;
+          if (i >= n) break;
+          var span = qtScanSpan(text, i);
+          if (!span || !span.complete) return null;
+          values.push(text.slice(span.start, span.end));
+          i = span.end;
+        }
+        if (values.length < 2) return null;
+        for (var k = 0; k < values.length; k++) {
+          try { JSON.parse(values[k]); } catch (e) { return null; }
+        }
+        return values;
+      }
+
+      // Single-quote / trailing-comma / unquoted-key repair. Only ever called on text that
+      // has already had markdown fences and surrounding prose stripped -- that ordering is
+      // what actually fixes the false-positive on a plain-English apostrophe (e.g. "Here's
+      // the JSON..."), since there's no longer any prose left for a stray ' to latch onto.
+      function qtCharLevelRepair(text){
+        var fixes = [];
+        var normalized = "";
+        var inString = false, quoteChar = null;
+        var convertedQuotes = 0;
+        for (var i = 0; i < text.length; i++) {
+          var c = text[i];
+          if (!inString) {
+            if (c === '"' || c === "'") {
+              inString = true; quoteChar = c;
+              normalized += '"';
+              if (c === "'") convertedQuotes++;
+            } else {
+              normalized += c;
+            }
+          } else {
+            if (c === "\\" && i + 1 < text.length) {
+              var next = text[i + 1];
+              if (next === quoteChar && quoteChar === "'") {
+                normalized += "'";
+              } else {
+                normalized += c + next;
+              }
+              i++;
+            } else if (c === quoteChar) {
+              inString = false; quoteChar = null; normalized += '"';
+            } else if (c === '"' && quoteChar === "'") {
+              normalized += '\\"';
+            } else {
+              normalized += c;
+            }
+          }
+        }
+        if (convertedQuotes > 0) fixes.push("converted " + convertedQuotes + " single-quoted string" + (convertedQuotes === 1 ? "" : "s") + " to double quotes");
+
+        var segments = [];
+        var buf = "", inStr = false;
+        for (var j = 0; j < normalized.length; j++) {
+          var ch = normalized[j];
+          if (!inStr) {
+            if (ch === '"') { segments.push({ type: "code", value: buf }); buf = '"'; inStr = true; }
+            else buf += ch;
+          } else {
+            buf += ch;
+            if (ch === "\\" && j + 1 < normalized.length) { buf += normalized[j + 1]; j++; }
+            else if (ch === '"') { segments.push({ type: "string", value: buf }); buf = ""; inStr = false; }
+          }
+        }
+        segments.push({ type: inStr ? "string" : "code", value: buf });
+
+        var trailingCommaCount = 0, unquotedKeyCount = 0;
+        var rebuilt = segments.map(function(seg){
+          if (seg.type === "string") return seg.value;
+          var v = seg.value;
+          v = v.replace(/,(\s*[}\]])/g, function(_, close){ trailingCommaCount++; return close; });
+          v = v.replace(/([{,]\s*)([A-Za-z_$][A-Za-z0-9_$]*)(\s*:)/g, function(_, pre, key, post){ unquotedKeyCount++; return pre + '"' + key + '"' + post; });
+          return v;
+        }).join("");
+
+        if (trailingCommaCount > 0) fixes.push("removed " + trailingCommaCount + " trailing comma" + (trailingCommaCount === 1 ? "" : "s"));
+        if (unquotedKeyCount > 0) fixes.push("quoted " + unquotedKeyCount + " unquoted key" + (unquotedKeyCount === 1 ? "" : "s"));
+
+        return { text: rebuilt, fixes: fixes };
+      }
+
+      function qtRepairJson(rawText){
+        var fixes = [];
+        var flags = { fence: false, prose: false, multi: false };
+        var text = rawText;
+
+        var fence = qtStripFence(text);
+        if (fence.stripped) {
+          text = fence.text;
+          flags.fence = true;
+          fixes.push(fence.lang ? "removed the ```" + fence.lang + " markdown code fence" : "removed the markdown code fence");
+        }
+
+        var stillInvalid = true;
+        try { JSON.parse(text); stillInvalid = false; } catch (e) { /* fall through */ }
+
+        if (stillInvalid) {
+          // Concatenated top-level values (NDJSON-style) must be checked before prose
+          // extraction -- otherwise a second/third JSON object gets misread as trailing
+          // prose and silently discarded instead of being wrapped in an array.
+          var multi = qtSplitTopLevelJsonValues(text);
+          if (multi) {
+            flags.multi = true;
+            var arr = "[" + multi.map(function(v){ return JSON.stringify(JSON.parse(v)); }).join(",") + "]";
+            fixes.push("detected " + multi.length + " separate top-level JSON objects and wrapped them in an array");
+            return { text: arr, fixes: fixes, flags: flags };
+          }
+
+          var firstBrace = -1;
+          for (var k = 0; k < text.length; k++) {
+            if (text[k] === "{" || text[k] === "[") { firstBrace = k; break; }
+          }
+          if (firstBrace > -1) {
+            var candidate = qtScanSpan(text, firstBrace);
+            if (candidate && candidate.complete) {
+              var before = text.slice(0, candidate.start).trim();
+              var after = text.slice(candidate.end).trim();
+              if (before || after) {
+                text = text.slice(candidate.start, candidate.end);
+                flags.prose = true;
+                fixes.push("found JSON surrounded by explanatory text and removed the surrounding text");
+              }
+            }
+          }
+        }
+
+        var charLevel = qtCharLevelRepair(text);
+        fixes = fixes.concat(charLevel.fixes);
+        return { text: charLevel.text, fixes: fixes, flags: flags };
+      }
+
+      function qtExplainJsonError(text, err){
+        var msg = err.message;
+        if (qtDetectTruncation(text)) {
+          return {
+            raw: msg,
+            plain: "JSON appears incomplete — no data was invented to fill the gap. It's likely missing a closing } or ], often from a response that got cut off mid-way (a common issue with copy-pasted ChatGPT, Claude, or other AI output). You'll need the complete content; there's no safe way to guess what's missing.",
+            truncated: true
+          };
+        }
+        var m = msg.match(/position (\d+)/);
+        var plain = "";
+        if (m) {
+          var pos = parseInt(m[1], 10);
+          var before = text.slice(Math.max(0, pos - 20), pos).replace(/\s+$/, "");
+          var atChar = text[pos];
+          var afterCommaBeforeClose = /,\s*$/.test(before) && (atChar === "}" || atChar === "]");
+          if (afterCommaBeforeClose) {
+            plain = "There's a trailing comma right before a closing " + atChar + " — JSON doesn't allow a comma before the last item in an object or array.";
+          } else if (atChar === "'") {
+            plain = "This looks like a single quote — JSON requires double quotes for both keys and string values.";
+          } else if (/^[A-Za-z_$]/.test(atChar || "")) {
+            plain = "This looks like an unquoted key or word — JSON object keys must be wrapped in double quotes, like \"key\" instead of key.";
+          } else {
+            plain = "Check the highlighted position for a syntax issue — common causes are a missing comma, an extra comma, or a missing quote.";
+          }
+        }
+        return { raw: msg, plain: plain, truncated: false };
+      }
+
+      function qtFormatJson(){
+        var input = document.querySelector("#json");
+        var out = document.querySelector("#jsonout");
+        var fixArea = document.querySelector("#jsonFixArea");
+        fixArea.innerHTML = "";
+        if (!input.value.trim()) { out.textContent = "Paste some JSON first."; out.className = "result"; return; }
+        try {
+          input.value = JSON.stringify(JSON.parse(input.value), null, 2);
+          out.textContent = "Valid JSON ✓";
+          out.className = "result success";
+        } catch (e) {
+          var explanation = qtExplainJsonError(input.value, e);
+          out.innerHTML = "Invalid JSON: " + explanation.raw + (explanation.plain ? "<br><span style=\"font-weight:500;font-size:13.5px\">" + explanation.plain + "</span>" : "");
+          out.className = "result error";
+          qtTrack("json_invalid");
+          if (explanation.truncated) qtTrack("json_truncation_detected");
+
+          if (!explanation.truncated) {
+            var fixBtn = document.createElement("button");
+            fixBtn.className = "btn";
+            fixBtn.style.marginTop = "12px";
+            fixBtn.textContent = "Try to fix common issues";
+            fixBtn.addEventListener("click", function(){ qtTryFixJson(input, out, fixArea); });
+            fixArea.appendChild(fixBtn);
+          }
+        }
+      }
+
+      function qtTryFixJson(input, out, fixArea){
+        qtTrack("json_repair_attempt");
+        var repaired = qtRepairJson(input.value);
+        if (repaired.flags.fence) qtTrack("json_markdown_fence_detected");
+        if (repaired.flags.prose) qtTrack("json_surrounding_text_detected");
+        if (repaired.flags.multi) qtTrack("json_multiple_objects_detected");
+        try {
+          var parsed = JSON.parse(repaired.text);
+          input.value = JSON.stringify(parsed, null, 2);
+          var fixList = repaired.fixes.length ? repaired.fixes.join(", ") : "no automatic changes were needed";
+          out.innerHTML = "Fixed and valid ✓<br><span style=\"font-weight:500;font-size:13.5px\">" + fixList + "</span>";
+          out.className = "result success";
+          fixArea.innerHTML = "";
+          qtTrack("json_repair_success", { fixCount: repaired.fixes.length });
+        } catch (e) {
+          var explanation = qtExplainJsonError(repaired.text, e);
+          out.innerHTML = "Still invalid after fixing common issues: " + explanation.raw + (explanation.plain ? "<br><span style=\"font-weight:500;font-size:13.5px\">" + explanation.plain + "</span>" : "") + (repaired.fixes.length ? "<br><span style=\"font-size:12.5px;color:var(--muted)\">Already tried: " + repaired.fixes.join(", ") + "</span>" : "");
+          out.className = "result error";
+          qtTrack("json_repair_failed");
+          if (explanation.truncated) qtTrack("json_truncation_detected");
+        }
+      }
+
+      async function qtCopyJson(){
+        var input = document.querySelector("#json");
+        var out = document.querySelector("#jsonout");
+        if (!input.value.trim()) { out.textContent = "Nothing to copy yet."; out.className = "result"; return; }
+        await qtCopy(input.value, out, "تم النسخ");
+      }
+
+      document.addEventListener("DOMContentLoaded", function qtConsumeSmartHandoff(){
+        if (typeof qtHandoffConsume !== "function") return;
+        var payload = qtHandoffConsume("/json-formatter");
+        if (!payload) return;
+        document.querySelector("#json").value = payload.value;
+        if (payload.action === "repair") {
+          qtFormatJson();
+          var input = document.querySelector("#json"), out = document.querySelector("#jsonout"), fixArea = document.querySelector("#jsonFixArea");
+          qtTryFixJson(input, out, fixArea);
+        } else {
+          qtFormatJson();
+        }
+      });</script>
+
+  <div class="content">
+    <h2>كيفية استخدام الأداة</h2>
+    <ol>
+      <li>Paste raw or minified JSON into the box.</li>
+      <li>Click &quot;Format &amp; validate&quot;.</li>
+      <li>Valid JSON is reformatted with clean indentation; invalid JSON shows a clear error.</li>
+      <li>Click &quot;Copy output&quot; to copy the result.</li>
+    </ol>
+
+    <h2>Fixing invalid JSON</h2>
+    <p>When your JSON doesn't parse, QuickTiny explains why in plain English alongside the raw parser error — for example, pointing out a trailing comma, a single quote where a double quote belongs, or an unquoted key. If the problem is one of a handful of common, unambiguous issues (trailing commas, single-quoted strings, unquoted keys, a ```json markdown code fence still wrapped around the output, explanatory text before or after the JSON, or several JSON objects pasted back to back — the kind that show up constantly in output copied from ChatGPT, Claude, or hand-edited config files), click "Try to fix common issues" and QuickTiny will correct it automatically and tell you exactly what it changed. If the JSON is incomplete — missing a closing bracket or ending mid-string because a response got cut off mid-generation — QuickTiny will say so instead of guessing at what's missing, since there's no safe way to reconstruct content that was never there. Severely truncated JSON isn't something any automatic fixer can safely repair.</p>
+
+    <h2>Example: fixing JSON copied from ChatGPT or Claude</h2>
+    <p>AI chat responses commonly introduce the same handful of issues: a trailing comma left in after editing a list, a stray single-quoted string, or an unquoted key typed out of habit. Here's a realistic example with all three, pasted as-is:</p>
+    <div class="row-2">
+      <div>
+        <div class="field-label">Pasted in (invalid)</div>
+        <pre><code>{
+  "name": "Alex",
+  "role": 'admin',
+  city: "Austin",
+  "tags": ["a", "b",]
+}</code></pre>
+      </div>
+      <div>
+        <div class="field-label">After "Try to fix common issues"</div>
+        <pre><code>{
+  "name": "Alex",
+  "role": "admin",
+  "city": "Austin",
+  "tags": [
+    "a",
+    "b"
+  ]
+}</code></pre>
+      </div>
+    </div>
+    <p>QuickTiny reports exactly what changed: converted 1 single-quoted string to double quotes, removed 1 trailing comma, quoted 1 unquoted key — the same three fixes, whether the JSON came from ChatGPT, Claude, or was typed by hand.</p>
+
+    <h2>Common JSON error messages, explained</h2>
+    <p>Landed here searching for one of these exact messages? Here's what each one means and how to fix it — paste your JSON into the tool above and click "Try to fix common issues" instead of fixing it by hand.</p>
+
+    <h3>"Expected property name or '}' in JSON at position 1"</h3>
+    <div class="error-quote"><strong>JavaScript / Node.js — JSON.parse()</strong>Expected property name or '}' in JSON at position 1 (line 1 column 2)</div>
+    <p>This fires when the very first thing inside your opening <code>{</code> isn't a valid double-quoted key — almost always an unquoted key or a single-quoted key. Position 1 (column 2) is the character right after <code>{</code>, exactly where a key should start.</p>
+    <div class="row-2">
+      <div>
+        <div class="field-label">Broken (unquoted key)</div>
+        <pre><code>{name: "Alex"}</code></pre>
+      </div>
+      <div>
+        <div class="field-label">Fixed</div>
+        <pre><code>{"name": "Alex"}</code></pre>
+      </div>
+    </div>
+    <p>A single-quoted key in that same spot — <code>{'name': "Alex"}</code> — throws the identical error. Both are exactly what "Try to fix common issues" corrects automatically.</p>
+
+    <h3>"Unexpected token ' in JSON"</h3>
+    <div class="error-quote"><strong>JavaScript / Node.js — JSON.parse()</strong>Unexpected token ''', "{"a":'x'}" is not valid JSON</div>
+    <p>The sibling error to the one above, but for a single-quoted <em>value</em> instead of a key — JSON requires double quotes for strings everywhere, not just in keys. V8 (Chrome, Node.js) echoes back the start of your actual input in the message, so the quoted part will match whatever you pasted rather than the example above.</p>
+    <div class="row-2">
+      <div>
+        <div class="field-label">Broken (single-quoted value)</div>
+        <pre><code>{"role": 'admin'}</code></pre>
+      </div>
+      <div>
+        <div class="field-label">Fixed</div>
+        <pre><code>{"role": "admin"}</code></pre>
+      </div>
+    </div>
+
+    <h3>Python: "Expecting property name enclosed in double quotes"</h3>
+    <div class="error-quote"><strong>Python — json.loads()</strong>json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)</div>
+    <p>Python's <code>json</code> module uses this one message for all three causes above — an unquoted key, a single-quoted key, or a trailing comma — where JavaScript reports them as separate errors. The fix is the same regardless of which language eventually parses it: valid double-quoted keys and no trailing commas.</p>
+    <div class="row-2">
+      <div>
+        <div class="field-label">Broken (fails in Python)</div>
+        <pre><code>{name: 'Alex'}</code></pre>
+      </div>
+      <div>
+        <div class="field-label">Fixed</div>
+        <pre><code>{"name": "Alex"}</code></pre>
+      </div>
+    </div>
+    <p>QuickTiny's formatter runs in your browser, not Python — but the corrected JSON it produces is valid everywhere. Paste your broken JSON above, fix it once, then copy the result into your Python code. Nothing you paste is uploaded or logged.</p>
+
+    <h3>"Unexpected token '&lt;'" (getting HTML instead of JSON)</h3>
+    <div class="error-quote"><strong>JavaScript — JSON.parse() / fetch(...).json()</strong>Unexpected token '&lt;', "&lt;!DOCTYPE "... is not valid JSON</div>
+    <p>This means whatever you're parsing isn't JSON at all — it's HTML, almost always because an API call returned an error page (a 404 or 500 page, or a login redirect) instead of the JSON response you expected. The <code>&lt;</code> at the very start is the opening angle bracket of <code>&lt;!DOCTYPE html&gt;</code> or <code>&lt;html&gt;</code>. Pasting the response into this tool won't fix it — the real fix is checking the actual HTTP response (your browser's Network tab, or logging the raw response body before calling <code>.json()</code>) to see what your server or API actually sent back.</p>
+
+    <h3>"Unexpected end of JSON input"</h3>
+    <div class="error-quote"><strong>JavaScript — JSON.parse()</strong>Unexpected end of JSON input</div>
+    <p>The JSON stopped in the middle of something — usually a response that got cut off (a network request that didn't finish, or AI chat output that hit a length limit mid-generation), or simply an empty string being parsed. Unlike a trailing comma or single quote, there's no safe way to guess what content was supposed to come next, so QuickTiny will tell you the JSON is incomplete rather than attempt a fix — you'll need the complete response, not a patch on this one.</p>
+
+    <h3>Python: "Expecting value", "Expecting ',' delimiter", and "Extra data"</h3>
+    <div class="error-quote"><strong>Python — json.loads()</strong>json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)</div>
+    <p>These three Python messages cover different broken-JSON situations than the single-quote/unquoted-key error above:</p>
+    <ul class="benefits">
+      <li><strong>Expecting value</strong> — the input is empty, a key's value is missing entirely (e.g. <code>{"a": }</code>), or the input isn't JSON at all.</li>
+      <li><strong>Expecting ',' delimiter</strong> — two key-value pairs sit next to each other with no comma between them, like <code>{"a": 1 "b": 2}</code>.</li>
+      <li><strong>Extra data</strong> — there's valid JSON followed by more content after it — commonly two JSON objects concatenated together, like <code>{"a": 1}{"b": 2}</code>.</li>
+    </ul>
+    <div class="row-2">
+      <div>
+        <div class="field-label">Broken (missing comma)</div>
+        <pre><code>{"a": 1 "b": 2}</code></pre>
+      </div>
+      <div>
+        <div class="field-label">Fixed</div>
+        <pre><code>{"a": 1, "b": 2}</code></pre>
+      </div>
+    </div>
+    <p>Paste any of these into the tool above and you'll see JavaScript's version of the same complaint, worded differently but pointing at the identical problem. A missing comma between two values still needs a manual edit. Concatenated JSON objects are different — "Try to fix common issues" now detects two or more complete JSON objects pasted back to back and offers to wrap them in an array instead of requiring you to split them by hand.</p>
+
+    <h2>المزايا الرئيسية</h2>
+    <ul class="benefits">
+      <li>Plain-English explanations alongside the raw parser error.</li>
+      <li>One-click automatic fix for trailing commas, single quotes, unquoted keys, markdown code fences, surrounding explanatory text, and concatenated JSON objects.</li>
+      <li>Two-space indentation for readable, diff-friendly JSON.</li>
+      <li>Runs locally — your JSON is never sent to a server, logged, or stored anywhere.</li>
+      <li>One-click copy of the formatted result.</li>
+    </ul>
+
+    <h2>الخصوصية</h2>
+    <p>JSON Formatter runs entirely in your browser using local JavaScript. Your JSON is processed on your own device and is never uploaded, logged, or stored by QuickTiny — including when using the automatic fix. There is no history feature and no record of what you've pasted.</p>
+
+    <h2>الأسئلة الشائعة</h2>
+    <details class="faq-item"><summary>Is my JSON data uploaded anywhere?</summary><p>No. Parsing, formatting, and automatic fixing all happen entirely in your browser. Nothing is uploaded, logged, or stored — QuickTiny doesn't keep a history of what you've pasted.</p></details>
+    <details class="faq-item"><summary>Can this fix invalid JSON?</summary><p>Yes, for common and unambiguous problems: trailing commas, single quotes instead of double quotes, unquoted object keys, a leftover markdown code fence, explanatory text before or after the JSON, and multiple JSON objects pasted back to back. Click "Try to fix common issues" after a failed validation and QuickTiny will correct it and tell you exactly what it changed.</p></details>
+    <details class="faq-item"><summary>Can this fix JSON copied from ChatGPT or Claude?</summary><p>Often, yes — the most common issues in AI-generated JSON (a ```json code fence still wrapped around the answer, a line of explanation before or after it, trailing commas, occasional single quotes) are exactly what the automatic fix targets. If the response got cut off mid-way, though, the JSON is genuinely incomplete, and QuickTiny will tell you that rather than guess at content that was never generated.</p></details>
+    <details class="faq-item"><summary>What does the error message tell me?</summary><p>You'll see the browser's native JSON parse error plus, where QuickTiny can identify the likely cause, a plain-English explanation of what's probably wrong and why.</p></details>
+    <details class="faq-item"><summary>What can't the automatic fix handle?</summary><p>Anything that requires guessing at missing content — like a truncated response missing its closing brackets, or a value that's ambiguous without more context. QuickTiny only applies fixes it can make with certainty; it will never quietly change what your data means.</p></details>
+    <details class="faq-item"><summary>Can I minify JSON with this tool?</summary><p>This tool focuses on formatting, validating, and fixing. For minifying, remove the indentation manually or use JSON.stringify without a spacing argument in your own code.</p></details>
+    <details class="faq-item"><summary>Why does JSON.parse() say "Expected property name or '}'" or "Unexpected token '"?</summary><p>Both mean JSON requires double quotes, not single quotes, everywhere a key or string appears. "Expected property name..." means the very first key in an object is unquoted or single-quoted; "Unexpected token '" means a string value is single-quoted. Paste your JSON above and click "Try to fix common issues" to convert single quotes and quote bare keys automatically.</p></details>
+    <details class="faq-item"><summary>Why does Python's json.loads() say "Expecting property name enclosed in double quotes"?</summary><p>Python's json module reports this one message for unquoted keys, single-quoted keys, and trailing commas alike, where JavaScript reports each differently. The underlying fix is identical regardless of language: valid double-quoted keys and no trailing commas. Fix it once in the tool above, then use the corrected output in your Python code.</p></details>
+    <details class="faq-item"><summary>Why do I get "Unexpected token '&lt;'" when parsing an API response?</summary><p>Your code received an HTML page instead of JSON — almost always an error page (404/500) or login redirect from the API. Check the actual HTTP response in your browser's Network tab rather than trying to fix the "JSON" itself, since it isn't JSON at all.</p></details>
+    <details class="faq-item"><summary>What does "Unexpected end of JSON input" mean?</summary><p>The JSON was cut off partway through — often a network response that didn't finish, or AI output that hit a length limit. There's no safe way to guess the missing content, so get the complete response rather than trying to patch this one.</p></details>
+    <details class="faq-item"><summary>Why does Python say "Expecting value", "Expecting ',' delimiter", or "Extra data"?</summary><p>These cover different problems than the single-quote/unquoted-key error: a missing value, a missing comma between two key-value pairs, or extra content (often two JSON objects concatenated) after otherwise-valid JSON. Paste the JSON above to see exactly where it breaks.</p></details>
+  </div>
+
+  <div class="section related-section">
+    <h2 class="related-title">أدوات ذات صلة</h2>
+    <div class="related-grid">
+      <a href="/ar/base64-encode-decode">ترميز/فك Base64<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="/ar/url-encode-decode">ترميز/فك URL<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="/ar/clean-text">تنظيف النص<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="/ar/batch-image-compressor" class="related-pro" onclick="qtTrack('pro_cta_click',{source:'json-formatter'})"><span>ضاغط الصور بالجملة<span class="pro-tag">PRO &middot; $4.99</span></span><svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h2 class="fc-title">أدوات مجانية</h2>
+        <a href="/compress-image">ضاغط الصور</a>
+        <a href="/word-counter">عدّاد الكلمات</a>
+        <a href="/ar/clean-text">تنظيف النص</a>
+        <a href="/ar/json-formatter">منسّق JSON</a>
+        <a href="/ar/seo-slug-generator">مولّد رابط SEO</a>
+        <a href="/ar/case-converter">محول حالة الأحرف</a>
+      </div>
+      <div class="footer-col">
+        <h2 class="fc-title">أدوات أخرى</h2>
+        <a href="/ar/remove-duplicate-lines">إزالة الأسطر المكررة</a>
+        <a href="/ar/sort-lines">ترتيب الأسطر</a>
+        <a href="/ar/base64-encode-decode">ترميز/فك Base64</a>
+        <a href="/ar/url-encode-decode">ترميز/فك URL</a>
+        <a href="/ar/timestamp-converter">محول الطابع الزمني</a>
+        <a href="/ar/password-generator">مولّد كلمات المرور</a>
+        <a href="/ar/batch-image-compressor">ضاغط الصور بالجملة (Pro)</a>
+        <a href="/ar/controller-tester">اختبار يد التحكم</a>
+        <a href="/ar/mouse-test">اختبار الفأرة</a>
+        <a href="/ar/sensitivity-converter">محول الحساسية</a>
+        <a href="/ar/fancy-name-generator">مولّد الأسماء المزخرفة</a>
+        <a href="/qr-code-generator">مولّد رمز QR</a>
+        <a href="/ar/utm-builder">منشئ UTM</a>
+        <a href="/social-image-resizer">تغيير حجم صور السوشيال</a>
+        <a href="/ar/meta-tag-preview">معاينة البحث والسوشيال</a>
+        <a href="/ar/color-palette-extractor">لوحة ألوان العلامة</a>
+        <a href="/ar/regex-tester">مختبر Regex</a>
+        <a href="/ar/diff-checker">مقارن الفروق</a>
+        <a href="/ar/jwt-decoder">فك تشفير JWT</a>
+        <a href="/ar/cron-explainer">شارح Cron</a>
+        <a href="/ai-clip-maker">صانع مقاطع بالذكاء الاصطناعي</a>
+        <a href="/video-templates">قوالب فيديو</a>
+        <a href="/horizontal-to-vertical-video">فيديو أفقي إلى عمودي</a>
+        <a href="/remove-silence-from-video">إزالة الصمت</a>
+        <a href="/youtube-thumbnail-maker">صانع صور يوتيوب المصغرة</a>
+        <a href="/add-subtitles-to-video">ترجمة تلقائية</a>
+        <a href="/creator-studio">استوديو صانع المحتوى</a>
+        <a href="/animated-captions">تعليقات متحركة</a>
+        <a href="/glass-slides">شرائح زجاجية</a>
+        <a href="/motion-titles">عناوين متحركة</a>
+        <a href="/paper-animation">استوديو الحركة الورقية</a>
+        <a href="/image-to-text">الصورة إلى نص</a>
+        <a href="/cv-builder">منشئ السيرة الذاتية</a>
+        <a href="/ar/saudi-salary-calculator">حاسبة الراتب السعودي</a>
+        <a href="/unit-converter">محول الوحدات</a>
+        <a href="/ramadan-countdown">عدّاد رمضان</a>
+        <a href="/zakat-al-fitr-calculator">حاسبة زكاة الفطر</a>
+        <a href="/gpa-calculator">حاسبة المعدل التراكمي</a>
+        <a href="/ar/weighted-grade-calculator">حاسبة الدرجة الموزونة</a>
+        <a href="/prayer-times">مواقيت الصلاة</a>
+        <a href="/days-between-dates">الأيام بين تاريخين</a>
+        <a href="/loan-calculator">حاسبة القروض</a>
+        <a href="/bmi-calculator">حاسبة مؤشر كتلة الجسم</a>
+        <a href="/ar/pregnancy-due-date-calculator">حاسبة موعد الولادة</a>
+        <a href="/compress-image-to-kb">ضغط الصورة إلى كيلوبايت</a>
+        <a href="/percentage-calculator">حاسبة النسبة المئوية</a>
+        <a href="/image-converter">محول الصور</a>
+      </div>
+      <div class="footer-col">
+        <h2 class="fc-title">الشركة</h2>
+        <a href="/ar">الرئيسية</a>
+        <a href="/privacy">الخصوصية</a>
+        <a href="/ar/terms">الشروط</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year></span> QuickTiny</span>
+      <span>بدون تسجيل · يعمل في المتصفح · يحترم الخصوصية</span>
+      <a href="https://tools.launchllama.co?utm_source=badge&utm_medium=referral" target="_blank" rel="noopener noreferrer">
+        <img src="https://tools.launchllama.co/featured-badge-white.jpg?v=5" loading="lazy" decoding="async"
+          alt="As seen on Launch Llama Newsletter"
+          width="200" height="52" />
+      </a>
+    </div>
+  </div>
+</footer>
+<script src="/site.js"></script>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); }; window.va("beforeSend", function (e) { try { if (localStorage.getItem("va-disable")) return null; } catch (x) {} return e; });</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"QuickTiny JSON Formatter","url":"https://quicktinyv2.vercel.app/ar/json-formatter","description":"نسّق JSON وأصلح أخطاءه الشائعة مثل الفواصل الزائدة والاقتباس المفرد، مع شرح واضح للخطأ ونسخ بضغطة واحدة، داخل متصفحك.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://quicktinyv2.vercel.app/"},{"@type":"ListItem","position":2,"name":"JSON Formatter","item":"https://quicktinyv2.vercel.app/ar/json-formatter"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is my JSON data uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Parsing, formatting, and automatic fixing all happen entirely in your browser. Nothing is uploaded, logged, or stored — QuickTiny doesn't keep a history of what you've pasted."}},{"@type":"Question","name":"Can this fix invalid JSON?","acceptedAnswer":{"@type":"Answer","text":"Yes, for common and unambiguous problems: trailing commas, single quotes instead of double quotes, unquoted object keys, a leftover markdown code fence, explanatory text before or after the JSON, and multiple JSON objects pasted back to back. Click \"Try to fix common issues\" after a failed validation and QuickTiny will correct it and tell you exactly what it changed."}},{"@type":"Question","name":"Can this fix JSON copied from ChatGPT or Claude?","acceptedAnswer":{"@type":"Answer","text":"Often, yes — the most common issues in AI-generated JSON (a ```json code fence still wrapped around the answer, a line of explanation before or after it, trailing commas, occasional single quotes) are exactly what the automatic fix targets. If the response got cut off mid-way, the JSON is genuinely incomplete, and QuickTiny will tell you that rather than guess at content that was never generated."}},{"@type":"Question","name":"What does the error message tell me?","acceptedAnswer":{"@type":"Answer","text":"You'll see the browser's native JSON parse error plus, where QuickTiny can identify the likely cause, a plain-English explanation of what's probably wrong and why."}},{"@type":"Question","name":"What can't the automatic fix handle?","acceptedAnswer":{"@type":"Answer","text":"Anything that requires guessing at missing content, like a truncated response missing its closing brackets. QuickTiny only applies fixes it can make with certainty."}},{"@type":"Question","name":"Can I minify JSON with this tool?","acceptedAnswer":{"@type":"Answer","text":"This tool focuses on formatting, validating, and fixing. For minifying, remove the indentation manually or use JSON.stringify without a spacing argument in your own code."}},{"@type":"Question","name":"Why does JSON.parse() say \"Expected property name or '}'\" or \"Unexpected token '\"?","acceptedAnswer":{"@type":"Answer","text":"Both mean JSON requires double quotes, not single quotes, everywhere a key or string appears. \"Expected property name...\" means the very first key in an object is unquoted or single-quoted; \"Unexpected token '\" means a string value is single-quoted. Paste your JSON above and click \"Try to fix common issues\" to convert single quotes and quote bare keys automatically."}},{"@type":"Question","name":"Why does Python's json.loads() say \"Expecting property name enclosed in double quotes\"?","acceptedAnswer":{"@type":"Answer","text":"Python's json module reports this one message for unquoted keys, single-quoted keys, and trailing commas alike, where JavaScript reports each differently. The underlying fix is identical regardless of language: valid double-quoted keys and no trailing commas. Fix it once in the tool above, then use the corrected output in your Python code."}},{"@type":"Question","name":"Why do I get \"Unexpected token '<'\" when parsing an API response?","acceptedAnswer":{"@type":"Answer","text":"Your code received an HTML page instead of JSON — almost always an error page (404/500) or login redirect from the API. Check the actual HTTP response in your browser's Network tab rather than trying to fix the \"JSON\" itself, since it isn't JSON at all."}},{"@type":"Question","name":"What does \"Unexpected end of JSON input\" mean?","acceptedAnswer":{"@type":"Answer","text":"The JSON was cut off partway through — often a network response that didn't finish, or AI output that hit a length limit. There's no safe way to guess the missing content, so get the complete response rather than trying to patch this one."}},{"@type":"Question","name":"Why does Python say \"Expecting value\", \"Expecting ',' delimiter\", or \"Extra data\"?","acceptedAnswer":{"@type":"Answer","text":"These cover different problems than the single-quote/unquoted-key error: a missing value, a missing comma between two key-value pairs, or extra content (often two JSON objects concatenated) after otherwise-valid JSON. Paste the JSON above to see exactly where it breaks."}}]}</script>
+</body>
+</html>

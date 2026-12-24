@@ -43,9 +43,9 @@ if(!footer){footer=el('<footer><div class="wrap">QuickTiny · '+(ar?"أدوات 
  var main=document.querySelector("main");(main||document.body).insertAdjacentElement(main?"afterend":"beforeend",footer);}
 if(footer&&!document.querySelector(".qt-cross")){
  var cards=[];
- if(path!=="/ar/tools/visa-file-checker")cards.push(["/ar/tools/visa-file-checker","✈ فاحص ملف الفيزا","ملفك جاهز قبل ما تدفع للمكتب؟ شنغن وبريطانيا وأمريكا"]);
- if(path!=="/ar/tools/ad-pack-studio")cards.push(["/ar/tools/ad-pack-studio","◈ حزمة الإعلان AI","صورة منتجك تصير حملة إعلانية جاهزة للنشر"]);
- if(path.indexOf("/ar/tools")!==0)cards.push(["/ar/tools","▦ الأدوات العربية","حاسبات الراتب ونهاية الخدمة والتمويل والزكاة"]);
+ if(path!=="/ar/tools/visa-file-checker")cards.push(ar?["/ar/tools/visa-file-checker","✈ فاحص ملف الفيزا","ملفك جاهز قبل ما تدفع للمكتب؟ شنغن وبريطانيا وأمريكا"]:["/tools/visa-file-checker","✈ Visa File Checker","Ready before you pay an office? Schengen, UK & US"]);
+ if(path!=="/ar/tools/ad-pack-studio")cards.push(ar?["/ar/tools/ad-pack-studio","◈ حزمة الإعلان AI","صورة منتجك تصير حملة إعلانية جاهزة للنشر"]:["/tools/ad-pack-studio","◈ AI Ad Pack Studio","One product photo becomes a ready ad campaign"]);
+ if(path.indexOf("/ar/tools")!==0)cards.push(["/tools","▦ All Calculators","Salary, end-of-service, finance & zakat calculators"]);
  else if(path!=="/ar/tools")cards.push(["/ar/tools","▦ كل الأدوات العربية","ابحث وفلتر وفضّل أدواتك من مكان واحد"]);
  var sec=el('<section class="qt-cross" aria-label="'+(ar?"روابط مفيدة":"Useful links")+'"><div class="qt-cross-in"></div></section>');
  var box=sec.firstElementChild;
@@ -102,8 +102,8 @@ function makeToggle(){var b=document.createElement("button");b.type="button";b.c
  b.innerHTML='<span class="qt-mode-knob" aria-hidden="true">'+(isDark()?"☾":"☀")+'</span>';
  b.setAttribute("aria-checked",isDark()?"true":"false");
  b.addEventListener("click",function(){setTheme(isDark()?"light":"dark")});return b;}
-var links=ar?[[ "/ar","⌂","الرئيسية"],["/ar/tools","▦","كل الأدوات"],["/ar/tools/visa-file-checker","✈","فاحص الفيزا"],["/ar/tools/ad-pack-studio","◈","حزمة الإعلان"],["/ar/tools/guides","✎","الأدلة"],["/","EN","English"]]
-            :[["/","⌂","Home"],["/ar/tools","▦","All Tools"],["/ar/tools/visa-file-checker","✈","Visa Checker"],["/ar/tools/ad-pack-studio","◈","Ad Pack"],["/ar/tools/guides","✎","Guides"],["/ar","ع","العربية"]];
+var links=ar?[[ "/ar","⌂","الرئيسية"],["/ar/tools","▦","كل الأدوات"],["/ar/categories/work-salary","☰","التصنيفات"],["/ar/tools/visa-file-checker","✈","فاحص الفيزا"],["/ar/tools/ad-pack-studio","◈","حزمة الإعلان"],["/ar/tools/guides","✎","الأدلة"],["/","EN","English"]]
+            :[["/","⌂","Home"],["/tools","▦","All Tools"],["/categories/work-salary","☰","Categories"],["/tools/visa-file-checker","✈","Visa Checker"],["/tools/ad-pack-studio","◈","Ad Pack"],["/tools/guides","✎","Guides"],["/ar","ع","العربية"]];
 var side=document.createElement("aside");side.className="qt-sidebar";side.setAttribute("aria-label",ar?"التنقل الرئيسي":"Main navigation");
 var brand=document.createElement("a");brand.className="qt-side-brand";brand.href=ar?"/ar":"/";brand.innerHTML="Quick<span>Tiny</span> ⚡";side.appendChild(brand);
 links.forEach(function(l){var a=document.createElement("a");a.className="qt-side-link";a.href=l[0];
@@ -116,3 +116,10 @@ var lab=document.createElement("span");lab.textContent=ar?"نهاري / ليلي
 foot.appendChild(row);side.appendChild(foot);document.body.appendChild(side);
 var fl=document.createElement("div");fl.className="qt-mode-float";fl.appendChild(makeToggle());document.body.appendChild(fl);
 })();
+
+/* UX principles layer 2026-12-24 */
+(function(){try{if(window.__qtUxLoad)return;window.__qtUxLoad=1;
+var l=document.createElement("link");l.rel="stylesheet";l.href="/assets/qt-ux.css?v=ux20261224b";document.head.appendChild(l);
+var s=document.createElement("script");s.src="/assets/qt-ux.js?v=ux20261224b";s.defer=true;
+document.body?document.body.appendChild(s):document.addEventListener("DOMContentLoaded",function(){document.body.appendChild(s)});
+}catch(e){}})();

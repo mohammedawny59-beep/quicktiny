@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>كيف تتعرّف الإجراءات الذكية في QuickTiny على المحتوى الملصق</title><meta property="og:locale" content="ar_AR">
+  <meta name="description" content="شرح كيفية تعرّف إجراءات QuickTiny الذكية على نوع المحتوى الذي تلصقه واقتراح الأداة المناسبة.">
+  <link rel="canonical" href="https://quicktinyv2.vercel.app/ar/how-smart-actions-detects-pasted-content"><link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/how-smart-actions-detects-pasted-content"><link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/how-smart-actions-detects-pasted-content"><link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/how-smart-actions-detects-pasted-content">
+  <meta property="og:title" content="كيف تتعرّف الإجراءات الذكية في QuickTiny على المحتوى الملصق">
+  <meta property="og:description" content="شرح كيفية تعرّف إجراءات QuickTiny الذكية على نوع المحتوى الذي تلصقه واقتراح الأداة المناسبة.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://quicktinyv2.vercel.app/ar/how-smart-actions-detects-pasted-content">
+  <meta property="og:site_name" content="QuickTiny">
+  <meta property="og:image" content="https://quicktinyv2.vercel.app/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#05060f">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(function(){try{var t=localStorage.getItem("qt-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How Smart Actions detects what you paste","description":"شرح كيفية تعرّف إجراءات QuickTiny الذكية على نوع المحتوى الذي تلصقه واقتراح الأداة المناسبة.","datePublished":"2026-09-22","dateModified":"2026-09-22","author":{"@type":"Person","name":"Mohammed Awny","url":"https://quicktinyv2.vercel.app/about-quicktiny"},"publisher":{"@type":"Organization","name":"QuickTiny","url":"https://quicktinyv2.vercel.app/","logo":{"@type":"ImageObject","url":"https://quicktinyv2.vercel.app/quicktiny-logo-240.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://quicktinyv2.vercel.app/ar/how-smart-actions-detects-pasted-content"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does Smart Actions use an AI model?","acceptedAnswer":{"@type":"Answer","text":"No. It uses deterministic JavaScript heuristics in the browser."}},{"@type":"Question","name":"Is pasted content sent to QuickTiny?","acceptedAnswer":{"@type":"Answer","text":"No. The content classification runs locally, and measurement records only the category, not the value."}},{"@type":"Question","name":"Why can Base64 detection be difficult?","acceptedAnswer":{"@type":"Answer","text":"Many ordinary alphanumeric strings match the Base64 character set. Reliable detection needs additional checks such as length, padding, successful decoding and printable output."}},{"@type":"Question","name":"Can Smart Actions make a wrong suggestion?","acceptedAnswer":{"@type":"Answer","text":"Yes. Some formats are inherently ambiguous. QuickTiny presents suggested actions and leaves the final choice with the user."}}]}</script>
+<link rel="stylesheet" href="/assets/qt-unify.css?v=glassall20261224"><style>pre,code{direction:ltr;text-align:left}textarea.code{direction:ltr}</style><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied"});gtag("js",new Date());gtag("config","G-GGCXN4V1KQ");</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-GGCXN4V1KQ"></script></head>
+<body>
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+<div class="aurora" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="site-header"><div class="wrap nav"><a class="logo" href="/ar">QuickTiny<span class="dot">.</span></a><div class="nav-right"><nav class="nav-links" id="navLinks"><a href="/ar#tools">الأدوات</a><a href="/ar/batch-image-compressor">Pro</a><a href="/ar/about-quicktiny">عن الموقع</a><a href="/privacy">الخصوصية</a></nav><button class="menu-toggle" id="menuToggle" aria-label="تبديل القائمة" aria-expanded="false" aria-controls="navLinks">☰</button></div></div></header>
+<main class="wrap">
+  <div class="breadcrumb"><a href="/ar">الرئيسية</a> <span>/</span><a href="/ar/tools">الأدوات</a> <span>/</span><span style="color:var(--text-dim)">كيف تتعرّف الإجراءات الذكية على ما تلصقه</span></div>
+  <section class="hero compact"><span class="eyebrow">Technical note · Updated September 22, 2026</span><h1>كيف تتعرّف الإجراءات الذكية على ما تلصقه</h1><p>شرح كيفية تعرّف إجراءات QuickTiny الذكية على نوع المحتوى الذي تلصقه واقتراح الأداة المناسبة.</p></section>
+  <article class="content">
+    <h2>Detection order</h2>
+    <p>Order matters. A numeric timestamp can also satisfy a loose Base64 pattern, and ordinary words can accidentally resemble encoded data. QuickTiny tests stronger signals before weaker ones:</p>
+    <ol><li>Valid JSON objects or arrays.</li><li>Fenced, wrapped or conservatively repairable JSON.</li><li>Plausible Unix timestamps in seconds or milliseconds.</li><li>URL-encoded text containing valid percent escapes.</li><li>Base64 with valid alphabet, padding and plausibly printable decoded bytes.</li><li>Multiline or list-like text.</li><li>Plain text as the fallback.</li></ol>
+    <h2>JSON and messy JSON</h2>
+    <p>QuickTiny first attempts strict JSON parsing. If that fails, it can remove a Markdown code fence, extract a complete object or array from surrounding prose, remove trailing commas and quote simple unquoted keys. The repair path stays conservative: it suggests the JSON tool and lets the user inspect the result rather than silently treating every brace as valid data.</p>
+    <h2>Unix timestamps</h2>
+    <p>A string must be numeric and fall within a plausible date range. QuickTiny distinguishes seconds from milliseconds by magnitude, preventing arbitrary account numbers or short integers from being labeled as dates.</p>
+    <h2>Base64</h2>
+    <p>Character-set matching alone produces false positives. QuickTiny also checks minimum length, padding shape, impossible remainder lengths, decoded output and the proportion of printable bytes. Pure numbers are excluded before this test.</p>
+    <h2>URL-encoded text</h2>
+    <p>The detector looks for percent-encoded byte sequences and verifies that decoding succeeds. A normal sentence containing a percent sign is therefore less likely to be mislabeled.</p>
+    <h2>Lists and plain text</h2>
+    <p>Multiline values are routed toward cleaning, sorting and duplicate removal. Everything else falls back to text actions such as word counting, cleaning and case conversion.</p>
+    <h2>Privacy and limitations</h2>
+    <p>Detection runs locally. QuickTiny records only categorical measurements such as the detected format, never the pasted value. Heuristics cannot determine intent perfectly, so Smart Actions shows suggestions rather than automatically modifying the input. If a non-sensitive example is classified incorrectly, send it to <a href="mailto:quicktiny.support@gmail.com">quicktiny.support@gmail.com</a>.</p>
+    <h2>الأسئلة الشائعة</h2>
+    <details class="faq-item"><summary>Does Smart Actions use an AI model?</summary><p>No. It uses deterministic JavaScript heuristics in the browser.</p></details>
+    <details class="faq-item"><summary>Is pasted content sent to QuickTiny?</summary><p>No. The content classification runs locally, and measurement records only the category, not the value.</p></details>
+    <details class="faq-item"><summary>Why can Base64 detection be difficult?</summary><p>Many ordinary alphanumeric strings match the Base64 character set. Reliable detection needs additional checks such as length, padding, successful decoding and printable output.</p></details>
+    <details class="faq-item"><summary>Can Smart Actions make a wrong suggestion?</summary><p>Yes. Some formats are inherently ambiguous. QuickTiny presents suggested actions and leaves the final choice with the user.</p></details>
+    <h2>Try QuickTiny</h2>
+    <p>استخدم <a href="/ar">الإجراءات الذكية</a> to paste a non-sensitive example and let QuickTiny suggest the right browser tool, or open a tool directly from the links above.</p>
+  </article>
+</main>
+<footer><div class="wrap" id="main" role="main" tabindex="-1"><div class="footer-bottom"><span>&copy; <span data-year></span> QuickTiny</span><span><a href="/ar/about-quicktiny">عن الموقع</a> · <a href="/privacy">الخصوصية</a> · <a href="/llms.txt">Product facts</a></span></div></div></footer>
+<script src="/site.js"></script><script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); }; window.va("beforeSend", function (e) { try { if (localStorage.getItem("va-disable")) return null; } catch (x) {} return e; });</script><script defer src="/_vercel/insights/script.js"></script>
+</body></html>

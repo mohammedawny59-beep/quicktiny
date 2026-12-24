@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>تدوير صفحات PDF — إصلاح الصفحات الجانبية أو المقلوبة | QuickTiny</title><meta property="og:locale" content="ar_AR">
+  <meta name="description" content="دوّر صفحات ملف PDF الجانبية أو المقلوبة واحفظ الملف، كل ذلك داخل متصفحك.">
+  <link rel="canonical" href="https://quicktinyv2.vercel.app/ar/rotate-pdf"><link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/rotate-pdf"><link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/rotate-pdf"><link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/rotate-pdf">
+  <meta property="og:title" content="تدوير صفحات PDF — إصلاح الصفحات الجانبية أو المقلوبة | QuickTiny">
+  <meta property="og:description" content="دوّر صفحات ملف PDF الجانبية أو المقلوبة واحفظ الملف، كل ذلك داخل متصفحك.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quicktinyv2.vercel.app/ar/rotate-pdf">
+  <meta property="og:site_name" content="QuickTiny">
+  <meta property="og:image" content="https://quicktinyv2.vercel.app/assets/og/pdf-tools.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://quicktinyv2.vercel.app/assets/og/pdf-tools.jpg">
+  <meta name="theme-color" content="#05060f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%2305060f'/%3E%3Crect x='2' y='2' width='96' height='96' rx='14' fill='none' stroke='%237b7bff' stroke-opacity='.35' stroke-width='1.5'/%3E%3Ctext x='50' y='69' font-family='Georgia,serif' font-size='54' font-weight='700' fill='%237b7bff' text-anchor='middle'%3EQ%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(function(){try{var t=localStorage.getItem("qt-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    #pdfTabs{margin-bottom:18px}
+    .pdf-panel .field-label{margin-top:14px}
+    .pdf-list{list-style:none;padding:0;margin:14px 0 0}
+    .pdf-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line-strong);border-radius:10px;margin-bottom:8px}
+    .pdf-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+    .pdf-mini{padding:4px 10px !important;font-size:13px !important;min-width:0}
+    .pdf-out{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  </style>
+  <script>window.QT_PRESET = {"tab": "rotate"};</script>
+<link rel="stylesheet" href="/assets/qt-unify.css?v=glassall20261224"><style>pre,code{direction:ltr;text-align:left}textarea.code{direction:ltr}</style><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied"});gtag("js",new Date());gtag("config","G-GGCXN4V1KQ");</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-GGCXN4V1KQ"></script></head>
+<body>
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+<div class="aurora" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="logo" href="/ar">QuickTiny<span class="dot">.</span></a>
+    <div class="nav-right">
+      <nav class="nav-links" id="navLinks">
+        <a href="/ar#tools">الأدوات</a>
+        <a href="/ar/batch-image-compressor">Pro</a>
+        <a href="/privacy">الخصوصية</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="تبديل القائمة" aria-expanded="false" aria-controls="navLinks">☰</button>
+    </div>
+  </div>
+</header>
+<div class="wrap" id="main" role="main" tabindex="-1">
+  <div class="breadcrumb"><a href="/ar">الرئيسية</a> <span>/</span><a href="/ar/tools">الأدوات</a> <span>/</span><span style="color:var(--text-dim)">تدوير صفحات PDF وحفظها</span></div>
+  <section class="hero compact">
+    <div class="hero-badges">
+      <span class="badge">PDF</span>
+      <span class="badge local"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>تتم المعالجة في متصفحك</span>
+      <span class="badge">مجاني</span>
+      <span class="badge">جديد</span>
+    </div>
+    <h1>تدوير صفحات PDF وحفظها</h1>
+    <p>دوّر صفحات ملف PDF الجانبية أو المقلوبة واحفظ الملف، كل ذلك داخل متصفحك.</p>
+    <a href="#tool" class="jump-to-tool">جرّبه الآن <svg class="jump-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+  </section>
+
+  <div class="tool-panel" id="tool">
+    <div class="chip-row" id="pdfTabs" role="tablist">
+      <button class="chip active" data-tab="merge" role="tab" aria-selected="true">دمج ملفات PDF</button>
+      <button class="chip" data-tab="pages" role="tab" aria-selected="false">Extract / delete / split pages</button>
+      <button class="chip" data-tab="rotate" role="tab" aria-selected="false">Rotate</button>
+      <button class="chip" data-tab="images" role="tab" aria-selected="false">Images → PDF</button>
+    </div>
+
+    <section class="pdf-panel" id="panel-merge">
+      <div class="dropzone" id="mergeDz" tabindex="0" role="button">
+        <strong>Drop PDF files here</strong> أو انقر للاختيار<br><span style="font-size:13px">Add two or more &mdash; you can reorder them below</span>
+      </div>
+      <input tabindex="-1" aria-label="Choose file" id="mergeFiles" type="file" accept="application/pdf,.pdf" multiple class="sr-only">
+      <ul class="pdf-list" id="mergeList"></ul>
+      <div class="btn-row"><button class="btn" id="mergeBtn" type="button" disabled>دمج ملفات PDF</button></div>
+      <div id="mergeStatus" class="result" aria-live="polite"></div>
+      <div id="mergeOut" class="pdf-out"></div>
+    </section>
+
+    <section class="pdf-panel" id="panel-pages" hidden>
+      <div class="dropzone" id="pagesDz" tabindex="0" role="button">
+        <strong>Drop a PDF here</strong> أو انقر للاختيار
+      </div>
+      <input tabindex="-1" aria-label="Choose file" id="pagesFile" type="file" accept="application/pdf,.pdf" class="sr-only">
+      <div id="pagesStatus" class="result" aria-live="polite"></div>
+      <div id="pagesControls" hidden>
+        <label class="field-label" for="pagesMode">What do you want to do?</label>
+        <select id="pagesMode">
+          <option value="extract">Keep only these pages (extract)</option>
+          <option value="remove">Delete these pages</option>
+          <option value="split">Split into one PDF per page</option>
+        </select>
+        <div id="pagesRangeWrap">
+          <label class="field-label" for="pagesRange">Pages</label>
+          <input type="text" id="pagesRange" placeholder="e.g. 1-3, 5, 8-" autocomplete="off">
+        </div>
+        <div class="btn-row"><button class="btn" id="pagesBtn" type="button">إنشاء PDF</button></div>
+      </div>
+      <div id="pagesOut" class="pdf-out"></div>
+    </section>
+
+    <section class="pdf-panel" id="panel-rotate" hidden>
+      <div class="dropzone" id="rotateDz" tabindex="0" role="button">
+        <strong>Drop a PDF here</strong> أو انقر للاختيار
+      </div>
+      <input tabindex="-1" aria-label="Choose file" id="rotateFile" type="file" accept="application/pdf,.pdf" class="sr-only">
+      <div id="rotateStatus" class="result" aria-live="polite"></div>
+      <div id="rotateControls" hidden>
+        <label class="field-label" for="rotateAngle">Rotate</label>
+        <select id="rotateAngle">
+          <option value="90">90° clockwise</option>
+          <option value="180">180°</option>
+          <option value="270">90° counter-clockwise</option>
+        </select>
+        <label class="field-label" for="rotateRange">Pages (leave empty for all)</label>
+        <input type="text" id="rotateRange" placeholder="e.g. 2, 4-6" autocomplete="off">
+        <div class="btn-row"><button class="btn" id="rotateBtn" type="button">Rotate pages</button></div>
+      </div>
+      <div id="rotateOut" class="pdf-out"></div>
+    </section>
+
+    <section class="pdf-panel" id="panel-images" hidden>
+      <div class="dropzone" id="imgDz" tabindex="0" role="button">
+        <strong>أسقط الصور هنا</strong> أو انقر للاختيار<br><span style="font-size:13px">JPG, PNG or WebP &mdash; one page per image</span>
+      </div>
+      <input tabindex="-1" aria-label="Choose file" id="imgFiles" type="file" accept="image/*" multiple class="sr-only">
+      <ul class="pdf-list" id="imgList"></ul>
+      <div class="row-2">
+        <div>
+          <label class="field-label" for="imgPageSize">Page size</label>
+          <select id="imgPageSize">
+            <option value="a4">A4</option>
+            <option value="letter">US Letter</option>
+            <option value="fit">Same as image</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="imgMargin">Margin</label>
+          <select id="imgMargin">
+            <option value="0">None</option>
+            <option value="10" selected>Small (10 mm)</option>
+            <option value="20">Large (20 mm)</option>
+          </select>
+        </div>
+      </div>
+      <div class="btn-row"><button class="btn" id="imgBtn" type="button" disabled>إنشاء PDF</button></div>
+      <div id="imgStatus" class="result" aria-live="polite"></div>
+      <div id="imgOut" class="pdf-out"></div>
+    </section>
+  </div>
+  <script src="/shopify-image-tools.js"></script>
+  <script src="/pdf-tools.js"></script>
+
+  <div class="content">
+    <h2>Rotate only some pages</h2><p>Type the pages in the box — for example <code>2, 4-6</code> — and only those turn. Leave it empty to rotate the whole document.</p><h2>إجابات سريعة</h2><details class="faq-item"><summary>Is the rotation permanent?</summary><p>Yes, the downloaded PDF keeps the new orientation in any viewer.</p></details><details class="faq-item"><summary>Will it change file size?</summary><p>Barely — rotation is stored as a page setting, nothing is re-compressed.</p></details>
+    <h2>كيفية استخدام الأداة</h2>
+    <ol>
+      <li>Pick a tab: Merge, Extract / delete / split pages, Rotate, or Images → PDF.</li>
+      <li>Drop your files in. Nothing is uploaded &mdash; the PDF engine runs in your browser.</li>
+      <li>Choose the pages or options, then download the new PDF.</li>
+    </ol>
+
+    <h2>Why use a private PDF tool?</h2>
+    <ul class="benefits">
+      <li>Most online PDF tools upload your file to their server. Contracts, bank statements, invoices and ID scans shouldn't have to leave your device.</li>
+      <li>No sign-up, no file-size paywall, no watermark.</li>
+      <li>Fast: nothing to upload or download except the finished file.</li>
+    </ul>
+
+    <h2>الخصوصية</h2>
+    <p>PDF Tools processes your files entirely in your browser using pdf-lib, an open-source PDF library (MIT license) loaded from jsDelivr. Only the library code is downloaded; your PDFs and images are never sent anywhere.</p>
+
+    <h2>الأسئلة الشائعة</h2>
+    <details class="faq-item"><summary>Are my PDFs uploaded?</summary><p>No. Merging, splitting, rotating and converting all happen inside your browser. QuickTiny never receives your files.</p></details>
+    <details class="faq-item"><summary>How do I write page ranges?</summary><p>Use commas between items and a dash for ranges: <code>1-3, 5, 8-</code> means pages 1, 2, 3, 5 and everything from 8 to the end.</p></details>
+    <details class="faq-item"><summary>Can it open password-protected PDFs?</summary><p>Not yet. Remove the password in your PDF reader first, then use the tools here.</p></details>
+    <details class="faq-item"><summary>Does merging reduce quality?</summary><p>No. Pages are copied as-is, so text stays selectable and images keep their original quality.</p></details>
+    <details class="faq-item"><summary>Is there a size limit?</summary><p>There's no fixed limit; very large PDFs (hundreds of MB) depend on your device's memory.</p></details>
+  </div>
+
+  <div class="section related-section">
+    <h2 class="related-title">أدوات ذات صلة</h2>
+    <div class="related-grid">
+      <a href="/compress-image">ضاغط الصور<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="/ar/product-photo-studio">استوديو صور المنتجات<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="/ar/private-browser-tools">Private Browser Tools<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h2 class="fc-title">أدوات مجانية</h2>
+        <a href="/compress-image">ضاغط الصور</a>
+        <a href="/pdf-tools">أدوات PDF</a>
+        <a href="/ar/product-photo-studio">استوديو صور المنتجات</a>
+        <a href="/word-counter">عدّاد الكلمات</a>
+        <a href="/ar/clean-text">تنظيف النص</a>
+        <a href="/ar/json-formatter">منسّق JSON</a>
+        <a href="/ar/json-converter">محول JSON</a>
+        <a href="/ar/seo-slug-generator">مولّد رابط SEO</a>
+        <a href="/ar/case-converter">محول حالة الأحرف</a>
+      </div>
+      <div class="footer-col">
+        <h2 class="fc-title">أدوات أخرى</h2>
+        <a href="/ar/remove-duplicate-lines">إزالة الأسطر المكررة</a>
+        <a href="/ar/sort-lines">ترتيب الأسطر</a>
+        <a href="/ar/base64-encode-decode">ترميز/فك Base64</a>
+        <a href="/ar/url-encode-decode">ترميز/فك URL</a>
+        <a href="/ar/timestamp-converter">محول الطابع الزمني</a>
+        <a href="/ar/password-generator">مولّد كلمات المرور</a>
+        <a href="/ar/batch-image-compressor">ضاغط الصور بالجملة (Pro)</a>
+        <a href="/ar/controller-tester">اختبار يد التحكم</a>
+        <a href="/ar/mouse-test">اختبار الفأرة</a>
+        <a href="/ar/sensitivity-converter">محول الحساسية</a>
+        <a href="/ar/fancy-name-generator">مولّد الأسماء المزخرفة</a>
+        <a href="/qr-code-generator">مولّد رمز QR</a>
+        <a href="/ar/utm-builder">منشئ UTM</a>
+        <a href="/social-image-resizer">تغيير حجم صور السوشيال</a>
+        <a href="/ar/meta-tag-preview">معاينة البحث والسوشيال</a>
+        <a href="/ar/color-palette-extractor">لوحة ألوان العلامة</a>
+        <a href="/ar/regex-tester">مختبر Regex</a>
+        <a href="/ar/diff-checker">مقارن الفروق</a>
+        <a href="/ar/jwt-decoder">فك تشفير JWT</a>
+        <a href="/ar/cron-explainer">شارح Cron</a>
+        <a href="/ai-clip-maker">صانع مقاطع بالذكاء الاصطناعي</a>
+        <a href="/video-templates">قوالب فيديو</a>
+        <a href="/horizontal-to-vertical-video">فيديو أفقي إلى عمودي</a>
+        <a href="/remove-silence-from-video">إزالة الصمت</a>
+        <a href="/youtube-thumbnail-maker">صانع صور يوتيوب المصغرة</a>
+        <a href="/add-subtitles-to-video">ترجمة تلقائية</a>
+        <a href="/creator-studio">استوديو صانع المحتوى</a>
+        <a href="/animated-captions">تعليقات متحركة</a>
+        <a href="/glass-slides">شرائح زجاجية</a>
+        <a href="/motion-titles">عناوين متحركة</a>
+        <a href="/paper-animation">استوديو الحركة الورقية</a>
+        <a href="/image-to-text">الصورة إلى نص</a>
+        <a href="/cv-builder">منشئ السيرة الذاتية</a>
+        <a href="/ar/saudi-salary-calculator">حاسبة الراتب السعودي</a>
+        <a href="/unit-converter">محول الوحدات</a>
+        <a href="/ramadan-countdown">عدّاد رمضان</a>
+        <a href="/zakat-al-fitr-calculator">حاسبة زكاة الفطر</a>
+        <a href="/gpa-calculator">حاسبة المعدل التراكمي</a>
+        <a href="/ar/weighted-grade-calculator">حاسبة الدرجة الموزونة</a>
+        <a href="/prayer-times">مواقيت الصلاة</a>
+        <a href="/days-between-dates">الأيام بين تاريخين</a>
+        <a href="/loan-calculator">حاسبة القروض</a>
+        <a href="/bmi-calculator">حاسبة مؤشر كتلة الجسم</a>
+        <a href="/ar/pregnancy-due-date-calculator">حاسبة موعد الولادة</a>
+        <a href="/compress-image-to-kb">ضغط الصورة إلى كيلوبايت</a>
+        <a href="/percentage-calculator">حاسبة النسبة المئوية</a>
+        <a href="/image-converter">محول الصور</a>
+      </div>
+      <div class="footer-col">
+        <h2 class="fc-title">الشركة</h2>
+        <a href="/ar">الرئيسية</a>
+        <a href="/privacy">الخصوصية</a>
+        <a href="/ar/terms">الشروط</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year></span> QuickTiny</span>
+      <span>بدون تسجيل · يعمل في المتصفح · يحترم الخصوصية</span>
+      <a href="https://tools.launchllama.co?utm_source=badge&utm_medium=referral" target="_blank" rel="noopener noreferrer">
+        <img src="https://tools.launchllama.co/featured-badge-white.jpg?v=5" loading="lazy" decoding="async"
+          alt="As seen on Launch Llama Newsletter"
+          width="200" height="52" />
+      </a>
+    </div>
+  </div>
+</footer>
+<script src="/site.js"></script>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); }; window.va("beforeSend", function (e) { try { if (localStorage.getItem("va-disable")) return null; } catch (x) {} return e; });</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"QuickTiny PDF Tools","url":"https://quicktinyv2.vercel.app/ar/rotate-pdf","description":"Merge PDFs, extract or delete pages, split, rotate and convert images to PDF in your browser. Free, no signup, and your files are never uploaded.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://quicktinyv2.vercel.app/"},{"@type":"ListItem","position":2,"name":"PDF Tools","item":"https://quicktinyv2.vercel.app/ar/rotate-pdf"}]}</script>
+</body>
+</html>

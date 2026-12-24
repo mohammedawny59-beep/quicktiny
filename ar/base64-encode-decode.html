@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ترميز وفك ترميز Base64 أونلاين — أداة مجانية | QuickTiny</title><meta property="og:locale" content="ar_AR">
+  <meta name="description" content="رمّز النصوص والملفات إلى Base64 وافك ترميزها فوراً داخل متصفحك بدون رفع أي شيء.">
+  <link rel="canonical" href="https://quicktinyv2.vercel.app/ar/base64-encode-decode"><link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/base64-encode-decode"><link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/base64-encode-decode"><link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/base64-encode-decode">
+  <meta property="og:title" content="ترميز وفك ترميز Base64 أونلاين — أداة مجانية | QuickTiny">
+  <meta property="og:description" content="رمّز النصوص والملفات إلى Base64 وافك ترميزها فوراً داخل متصفحك بدون رفع أي شيء.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quicktinyv2.vercel.app/ar/base64-encode-decode">
+  <meta property="og:site_name" content="QuickTiny">
+  <meta property="og:image" content="https://quicktinyv2.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://quicktinyv2.vercel.app/og-image.png">
+  <meta name="theme-color" content="#05060f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%2305060f'/%3E%3Crect x='2' y='2' width='96' height='96' rx='14' fill='none' stroke='%237b7bff' stroke-opacity='.35' stroke-width='1.5'/%3E%3Ctext x='50' y='69' font-family='Georgia,serif' font-size='54' font-weight='700' fill='%237b7bff' text-anchor='middle'%3EQ%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(function(){try{var t=localStorage.getItem("qt-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+  <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/assets/qt-unify.css?v=glassall20261224"><style>pre,code{direction:ltr;text-align:left}textarea.code{direction:ltr}</style><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied"});gtag("js",new Date());gtag("config","G-GGCXN4V1KQ");</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-GGCXN4V1KQ"></script></head>
+<body>
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+<div class="aurora" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="logo" href="/ar">QuickTiny<span class="dot">.</span></a>
+    <div class="nav-right">
+      <nav class="nav-links" id="navLinks">
+        <a href="/ar#tools">الأدوات</a>
+        <a href="/ar/batch-image-compressor">Pro</a>
+        <a href="/privacy">الخصوصية</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="تبديل القائمة" aria-expanded="false" aria-controls="navLinks">☰</button>
+    </div>
+  </div>
+</header>
+<div class="wrap" id="main" role="main" tabindex="-1">
+  <div class="breadcrumb"><a href="/ar">الرئيسية</a> <span>/</span><a href="/ar/tools">الأدوات</a> <span>/</span><span style="color:var(--text-dim)">ترميز / فك ترميز Base64</span></div>
+  <div class="lang-switch"><a href="/base64-encode-decode">EN</a><a href="/ar/base64-encode-decode" class="active">عربي</a></div>
+  <section class="hero compact">
+    <div class="hero-badges">
+      <span class="badge">بيانات</span>
+      <span class="badge local"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>تتم المعالجة في متصفحك</span>
+      <span class="badge">مجاني</span>
+    </div>
+    <h1>ترميز / فك ترميز Base64</h1>
+    <p>رمّز النصوص والملفات إلى Base64 وافك ترميزها فوراً داخل متصفحك بدون رفع أي شيء.</p>
+    <a href="#tool" class="jump-to-tool">جرّبه الآن <svg class="jump-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+  </section>
+
+  <div class="tool-panel" id="tool">
+
+      <label class="field-label" for="b64">Text or Base64</label>
+      <textarea id="b64" placeholder="Type text to encode, or Base64 to decode..."></textarea>
+      <label class="checkline"><input type="checkbox" id="b64UrlSafe"> ترميز آمن للروابط (Base64URL)</label>
+      <div class="btn-row">
+        <button class="btn" onclick="qtB64('encode')">ترميز</button>
+        <button class="btn btn-secondary" onclick="qtB64('decode')">فك الترميز</button>
+        <button class="btn btn-secondary" onclick="qtCopyB64()">نسخ</button>
+      </div>
+      <div id="b64out" class="result"></div>
+  </div>
+  <script>
+      function qtB64DetectVariant(str){
+        var hasStandard = /[+/]/.test(str);
+        var hasUrlSafe = /[-_]/.test(str);
+        if (hasStandard && hasUrlSafe) return "mixed";
+        if (hasUrlSafe) return "urlsafe";
+        if (hasStandard) return "standard";
+        return "ambiguous";
+      }
+      function qtB64(mode){
+        var el = document.querySelector("#b64");
+        var out = document.querySelector("#b64out");
+        var urlSafe = document.querySelector("#b64UrlSafe").checked;
+        try {
+          if (mode === "encode") {
+            var bytes = new TextEncoder().encode(el.value);
+            var bin = "";
+            bytes.forEach(function(b){ bin += String.fromCharCode(b); });
+            var encoded = btoa(bin);
+            if (urlSafe) encoded = encoded.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+            el.value = encoded;
+            out.textContent = "Encoded" + (urlSafe ? " as URL-safe Base64 (Base64URL)" : " as standard Base64") + " ✓";
+            out.className = "result success";
+          } else {
+            var raw = el.value.trim();
+            var variant = qtB64DetectVariant(raw);
+            if (variant === "mixed") {
+              out.innerHTML = "This doesn't look like valid Base64 in either form — it mixes standard characters (<code>+</code> <code>/</code>) with URL-safe characters (<code>-</code> <code>_</code>). Check for corruption or concatenated fragments.";
+              out.className = "result error";
+              return;
+            }
+            var normalized = raw;
+            if (variant === "urlsafe") normalized = normalized.replace(/-/g, "+").replace(/_/g, "/");
+            while (normalized.length % 4 !== 0) normalized += "=";
+            var bin2 = atob(normalized);
+            var arr = new Uint8Array(bin2.length);
+            for (var i = 0; i < bin2.length; i++) arr[i] = bin2.charCodeAt(i);
+            el.value = new TextDecoder().decode(arr);
+            var detectedLabel = variant === "urlsafe" ? "URL-safe Base64 (Base64URL)"
+              : variant === "standard" ? "standard Base64"
+              : "Base64 (no +/- or /_ characters present, so this is valid as either standard or URL-safe)";
+            out.textContent = "Decoded ✓ — detected: " + detectedLabel;
+            out.className = "result success";
+          }
+        } catch (e) {
+          out.textContent = "Could not decode — check that the input is valid Base64.";
+          out.className = "result error";
+        }
+      }
+      async function qtCopyB64(){
+        var el = document.querySelector("#b64");
+        var out = document.querySelector("#b64out");
+        if (!el.value) { out.textContent = "Nothing to copy yet."; out.className = "result"; return; }
+        await qtCopy(el.value, out, "تم النسخ");
+      }
+
+      document.addEventListener("DOMContentLoaded", function qtConsumeSmartHandoff(){
+        if (typeof qtHandoffConsume !== "function") return;
+        var payload = qtHandoffConsume("/base64-encode-decode");
+        if (!payload) return;
+        document.querySelector("#b64").value = payload.value;
+        qtB64(payload.action === "encode" ? "encode" : "decode");
+      });</script>
+
+  <div class="content">
+    <h2>كيفية استخدام الأداة</h2>
+    <ol>
+      <li>Type or paste text into the box.</li>
+      <li>Click &quot;Encode&quot; to convert it to Base64, or paste Base64 and click &quot;Decode&quot;.</li>
+      <li>Copy the result.</li>
+    </ol>
+
+    <h2>Standard Base64 vs. URL-safe Base64 (Base64URL)</h2>
+    <p>Standard Base64 uses <code>+</code> and <code>/</code> as its last two alphabet characters and pads the output with <code>=</code>. Those characters have special meaning in URLs and filenames, so a URL-safe variant — Base64URL, defined in <a href="https://www.rfc-editor.org/rfc/rfc4648#section-5" target="_blank" rel="noopener">RFC 4648 §5</a> — replaces them with <code>-</code> and <code>_</code> and typically omits padding. You'll see Base64URL specifically in JWTs (JSON Web Tokens), OAuth tokens, and anywhere a Base64 value needs to sit safely inside a URL or query string. The two are otherwise the same encoding — check the box above to encode as URL-safe, and decoding auto-detects which variant you've pasted.</p>
+
+    <h2>Python binascii.Error: Incorrect padding</h2>
+    <div class="error-quote"><strong>Python — base64.b64decode() / base64.urlsafe_b64decode()</strong>binascii.Error: Incorrect padding</div>
+    <p>Base64 encodes input in groups of 4 characters representing 3 original bytes. When the encoded text doesn't end on a full group of 4, the standard pads it out with one or two trailing <code>=</code> characters. Python's <code>base64</code> module is strict about this — if padding is missing or wrong, it raises <code>binascii.Error: Incorrect padding</code> instead of guessing what you meant.</p>
+    <p>This comes up constantly with JWTs and OAuth tokens, because the JWT spec explicitly says to strip padding from each Base64URL segment. A token segment that's perfectly valid by JWT rules will still fail Python's decoder until you add the padding back.</p>
+    <div class="row-2">
+      <div>
+        <div class="field-label">Broken (padding stripped, JWT-style)</div>
+        <pre><code>eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkFsZXgifQ</code></pre>
+      </div>
+      <div>
+        <div class="field-label">Fixed (padded to a multiple of 4)</div>
+        <pre><code>eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkFsZXgifQ==</code></pre>
+      </div>
+    </div>
+    <p>In Python, pad the string out to a multiple of 4 before decoding:</p>
+    <pre><code>import base64
+
+s = "eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkFsZXgifQ"
+padded = s + "=" * (-len(s) % 4)
+base64.urlsafe_b64decode(padded)
+# b'{"sub":"1234567890","name":"Alex"}'</code></pre>
+    <p>Or skip the math: paste the unpadded string into the tool above and click Decode. QuickTiny detects the variant and adds the missing padding automatically before decoding — entirely in your browser, nothing uploaded — so a string that fails in Python's strict decoder still decodes fine here.</p>
+
+    <h2>JavaScript atob() / btoa() errors: InvalidCharacterError</h2>
+    <div class="error-quote"><strong>JavaScript — atob()</strong>InvalidCharacterError: Failed to execute 'atob' on 'Window': The string to be decoded is not correctly encoded.</div>
+    <p>The browser's native <code>atob()</code> is stricter than it looks — it throws this error on invalid Base64 characters, and it doesn't understand URL-safe Base64 at all: a string using <code>-</code> and <code>_</code> instead of <code>+</code> and <code>/</code> (like <code>aGVsbG8_d29ybGQ</code>, the URL-safe form of a short encoded string) will fail in <code>atob()</code> even though it's perfectly valid Base64URL. Paste the same string into the tool above instead — it auto-detects standard vs. URL-safe and pads it correctly before decoding, so it works without manually swapping characters first.</p>
+    <div class="error-quote"><strong>JavaScript — btoa()</strong>InvalidCharacterError: Failed to execute 'btoa' on 'Window': The string to be encoded contains characters outside of the Latin1 range.</div>
+    <p>Native <code>btoa()</code> can only encode Latin1 (single-byte) characters — it throws this error the moment your text contains an emoji or a character outside that range (most Western European accented letters, like é or ü, actually fall inside Latin1 and encode fine; it's emoji and less-common scripts that trigger this), since Base64 only knows how to encode bytes, not arbitrary Unicode text directly. QuickTiny's encoder UTF-8 encodes your text first, so any Unicode text encodes correctly instead of throwing this error.</p>
+
+    <h2>Python binascii.Error: Invalid base64-encoded string (wrong length)</h2>
+    <div class="error-quote"><strong>Python — base64.b64decode()</strong>binascii.Error: Invalid base64-encoded string: number of data characters (5) cannot be 1 more than a multiple of 4</div>
+    <p>This is a different problem from the padding error above — it means the string's length itself can't be valid Base64 no matter how much padding you add. Valid Base64 data always comes in groups of 4 characters before padding; a length that's exactly 1 more than a multiple of 4 is mathematically impossible, which usually means a character was accidentally added or dropped — a copy-paste that grabbed one extra character, or two fragments joined together incorrectly.</p>
+    <p>Unlike a padding problem, this can't be fixed by adding <code>=</code> characters — check the string against its original source for a dropped or duplicated character instead.</p>
+
+    <h2>Key benefits</h2>
+    <ul class="benefits">
+      <li>Supports both standard and URL-safe (Base64URL) encoding.</li>
+      <li>Automatically detects which variant you're decoding and tells you.</li>
+      <li>Supports Unicode text, not just ASCII.</li>
+      <li>Clear error message for invalid or mixed-variant Base64 input.</li>
+      <li>Runs locally — no data leaves your browser.</li>
+      <li>Useful for debugging APIs, JWTs, OAuth tokens, and data URIs.</li>
+    </ul>
+
+    <h2>Privacy</h2>
+    <p>Base64 Encode/Decode runs entirely in your browser using local JavaScript. Your text is processed on your own device and is never uploaded, logged, or sent anywhere by QuickTiny.</p>
+
+    <h2>الأسئلة الشائعة</h2>
+    <details class="faq-item"><summary>Does this support emoji and non-English text?</summary><p>Yes. Text is UTF-8 encoded before Base64 conversion, so emoji and non-Latin scripts round-trip correctly, in both standard and URL-safe mode.</p></details>
+    <details class="faq-item"><summary>What's the difference between Base64 and Base64URL?</summary><p>Only the alphabet for two characters, and padding. Standard Base64 uses <code>+</code> and <code>/</code> with <code>=</code> padding; URL-safe Base64 (Base64URL) uses <code>-</code> and <code>_</code> instead and usually skips padding, so the result is safe to place directly in a URL. The underlying encoding is identical otherwise.</p></details>
+    <details class="faq-item"><summary>How does the decoder know which variant I pasted?</summary><p>It looks for the distinguishing characters: <code>+</code> or <code>/</code> means standard Base64, <code>-</code> or <code>_</code> means URL-safe. If your string contains neither (just letters, numbers, and padding), it's valid in both forms and decodes identically either way.</p></details>
+    <details class="faq-item"><summary>What happens if I decode invalid Base64?</summary><p>You'll see a clear error message instead of garbled output or a silent failure — including when a string mixes standard and URL-safe characters, which isn't valid in either form.</p></details>
+    <details class="faq-item"><summary>Is Base64 encryption?</summary><p>No — Base64 is an encoding, not encryption. It's reversible by anyone and shouldn't be used to protect sensitive data.</p></details>
+    <details class="faq-item"><summary>Why does Python say "Incorrect padding" when this tool decodes the same string fine?</summary><p>Python's base64 module requires exact padding and raises binascii.Error: Incorrect padding when it's missing — common with JWT segments, which strip padding by design. QuickTiny pads automatically before decoding, so a string that fails in Python decodes here with no extra steps. To fix it in Python, append "=" characters until the string's length is a multiple of 4.</p></details>
+    <details class="faq-item"><summary>Why does JavaScript's atob() throw "InvalidCharacterError"?</summary><p>Native atob() rejects invalid Base64 characters and doesn't understand URL-safe Base64 (the - and _ characters) at all. Paste the same string into the tool above instead — it auto-detects the variant and pads it correctly before decoding.</p></details>
+    <details class="faq-item"><summary>Why does btoa() throw "characters outside of the Latin1 range"?</summary><p>Native btoa() can only encode single-byte Latin1 characters, so it throws on emoji and less-common scripts — most Western European accented letters (é, ü, ñ) actually fall inside Latin1 and encode fine. QuickTiny UTF-8 encodes your text first, so any Unicode text encodes correctly regardless.</p></details>
+    <details class="faq-item"><summary>Why does Python say "number of data characters cannot be 1 more than a multiple of 4"?</summary><p>This means the string's length itself is invalid — a character was likely added or dropped by accident (e.g. during copy-paste), not just missing padding. Unlike the padding error, this can't be fixed by appending "=" — check the string against its original source for a dropped or extra character.</p></details>
+  </div>
+
+  <div class="section related-section">
+    <h2 class="related-title">Related tools</h2>
+    <div class="related-grid">
+      <a href="/ar/url-encode-decode">URL Encode/Decode<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="/ar/json-formatter">JSON Formatter<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="/ar/password-generator">Password Generator<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="/ar/batch-image-compressor" class="related-pro" onclick="qtTrack('pro_cta_click',{source:'base64-encode-decode'})"><span>Batch Image Compressor<span class="pro-tag">PRO &middot; $4.99</span></span><svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h2 class="fc-title">Free Tools</h2>
+        <a href="/compress-image">Image Compressor</a>
+        <a href="/word-counter">Word Counter</a>
+        <a href="/ar/clean-text">Clean Text</a>
+        <a href="/ar/json-formatter">JSON Formatter</a>
+        <a href="/ar/seo-slug-generator">SEO Slug Generator</a>
+        <a href="/ar/case-converter">Case Converter</a>
+      </div>
+      <div class="footer-col">
+        <h2 class="fc-title">More Tools</h2>
+        <a href="/ar/remove-duplicate-lines">Remove Duplicate Lines</a>
+        <a href="/ar/sort-lines">Sort Lines</a>
+        <a href="/ar/base64-encode-decode">Base64 Encode/Decode</a>
+        <a href="/ar/url-encode-decode">URL Encode/Decode</a>
+        <a href="/ar/timestamp-converter">Timestamp Converter</a>
+        <a href="/ar/password-generator">Password Generator</a>
+        <a href="/ar/batch-image-compressor">Batch Image Compressor (Pro)</a>
+        <a href="/ar/controller-tester">Controller Tester</a>
+        <a href="/ar/mouse-test">Mouse Test</a>
+        <a href="/ar/sensitivity-converter">Sensitivity Converter</a>
+        <a href="/ar/fancy-name-generator">Fancy Name Generator</a>
+        <a href="/qr-code-generator">QR Code Generator</a>
+        <a href="/ar/utm-builder">UTM Builder</a>
+        <a href="/social-image-resizer">Social Image Resizer</a>
+        <a href="/ar/meta-tag-preview">SERP &amp; Social Preview</a>
+        <a href="/ar/color-palette-extractor">Brand Color Palette</a>
+        <a href="/ar/regex-tester">Regex Tester</a>
+        <a href="/ar/diff-checker">Diff Checker</a>
+        <a href="/ar/jwt-decoder">JWT Decoder</a>
+        <a href="/ar/cron-explainer">Cron Explainer</a>
+        <a href="/ai-clip-maker">AI Clip Maker</a>
+        <a href="/video-templates">Video Templates</a>
+        <a href="/horizontal-to-vertical-video">Horizontal to Vertical Video</a>
+        <a href="/remove-silence-from-video">Silence Remover</a>
+        <a href="/youtube-thumbnail-maker">YouTube Thumbnail Maker</a>
+        <a href="/add-subtitles-to-video">Auto Subtitles</a>
+        <a href="/creator-studio">Creator Studio</a>
+        <a href="/animated-captions">Animated Captions</a>
+        <a href="/glass-slides">Glass Slides</a>
+        <a href="/motion-titles">Motion Titles</a>
+        <a href="/paper-animation">Paper Motion Studio</a>
+        <a href="/image-to-text">Image to Text</a>
+        <a href="/cv-builder">CV Builder</a>
+        <a href="/ar/saudi-salary-calculator">Saudi Salary Calculator</a>
+        <a href="/unit-converter">Unit Converter</a>
+        <a href="/ramadan-countdown">Ramadan Countdown</a>
+        <a href="/zakat-al-fitr-calculator">Zakat al-Fitr Calculator</a>
+        <a href="/gpa-calculator">GPA Calculator</a>
+        <a href="/ar/weighted-grade-calculator">Weighted Grade Calculator</a>
+        <a href="/prayer-times">Prayer Times</a>
+        <a href="/days-between-dates">Days Between Dates</a>
+        <a href="/loan-calculator">Loan Calculator</a>
+        <a href="/bmi-calculator">BMI Calculator</a>
+        <a href="/ar/pregnancy-due-date-calculator">Due Date Calculator</a>
+        <a href="/compress-image-to-kb">Compress Image to KB</a>
+        <a href="/percentage-calculator">Percentage Calculator</a>
+        <a href="/image-converter">Image Converter</a>
+      </div>
+      <div class="footer-col">
+        <h2 class="fc-title">Company</h2>
+        <a href="/ar">Home</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/ar/terms">Terms</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year></span> QuickTiny</span>
+      <span>No signup &middot; Browser-first &middot; Privacy-friendly</span>
+      <a href="https://tools.launchllama.co?utm_source=badge&utm_medium=referral" target="_blank" rel="noopener noreferrer">
+        <img src="https://tools.launchllama.co/featured-badge-white.jpg?v=5" loading="lazy" decoding="async"
+          alt="As seen on Launch Llama Newsletter"
+          width="200" height="52" />
+      </a>
+    </div>
+  </div>
+</footer>
+<script src="/site.js"></script>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); }; window.va("beforeSend", function (e) { try { if (localStorage.getItem("va-disable")) return null; } catch (x) {} return e; });</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"QuickTiny Base64 Encode/Decode","url":"https://quicktinyv2.vercel.app/ar/base64-encode-decode","description":"رمّز النصوص والملفات إلى Base64 وافك ترميزها فوراً داخل متصفحك بدون رفع أي شيء.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://quicktinyv2.vercel.app/"},{"@type":"ListItem","position":2,"name":"Base64 Encode/Decode","item":"https://quicktinyv2.vercel.app/ar/base64-encode-decode"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this support emoji and non-English text?","acceptedAnswer":{"@type":"Answer","text":"Yes. Text is UTF-8 encoded before Base64 conversion, so emoji and non-Latin scripts round-trip correctly, in both standard and URL-safe mode."}},{"@type":"Question","name":"What's the difference between Base64 and Base64URL?","acceptedAnswer":{"@type":"Answer","text":"Only the alphabet for two characters, and padding. Standard Base64 uses + and / with = padding; URL-safe Base64 (Base64URL) uses - and _ instead and usually skips padding, so the result is safe to place directly in a URL. The underlying encoding is identical otherwise."}},{"@type":"Question","name":"How does the decoder know which variant I pasted?","acceptedAnswer":{"@type":"Answer","text":"It looks for the distinguishing characters: + or / means standard Base64, - or _ means URL-safe. If your string contains neither, it's valid in both forms and decodes identically either way."}},{"@type":"Question","name":"What happens if I decode invalid Base64?","acceptedAnswer":{"@type":"Answer","text":"You'll see a clear error message instead of garbled output or a silent failure — including when a string mixes standard and URL-safe characters, which isn't valid in either form."}},{"@type":"Question","name":"Is Base64 encryption?","acceptedAnswer":{"@type":"Answer","text":"No — Base64 is an encoding, not encryption. It's reversible by anyone and shouldn't be used to protect sensitive data."}},{"@type":"Question","name":"Why does Python say \"Incorrect padding\" when this tool decodes the same string fine?","acceptedAnswer":{"@type":"Answer","text":"Python's base64 module requires exact padding and raises binascii.Error: Incorrect padding when it's missing — common with JWT segments, which strip padding by design. QuickTiny pads automatically before decoding, so a string that fails in Python decodes here with no extra steps. To fix it in Python, append \"=\" characters until the string's length is a multiple of 4."}},{"@type":"Question","name":"Why does JavaScript's atob() throw \"InvalidCharacterError\"?","acceptedAnswer":{"@type":"Answer","text":"Native atob() rejects invalid Base64 characters and doesn't understand URL-safe Base64 (the - and _ characters) at all. Paste the same string into the tool above instead — it auto-detects the variant and pads it correctly before decoding."}},{"@type":"Question","name":"Why does btoa() throw \"characters outside of the Latin1 range\"?","acceptedAnswer":{"@type":"Answer","text":"Native btoa() can only encode single-byte Latin1 characters, so it throws on emoji and less-common scripts — most Western European accented letters (é, ü, ñ) actually fall inside Latin1 and encode fine. QuickTiny UTF-8 encodes your text first, so any Unicode text encodes correctly regardless."}},{"@type":"Question","name":"Why does Python say \"number of data characters cannot be 1 more than a multiple of 4\"?","acceptedAnswer":{"@type":"Answer","text":"This means the string's length itself is invalid — a character was likely added or dropped by accident (e.g. during copy-paste), not just missing padding. Unlike the padding error, this can't be fixed by appending \"=\" — check the string against its original source for a dropped or extra character."}}]}</script>
+</body>
+</html>

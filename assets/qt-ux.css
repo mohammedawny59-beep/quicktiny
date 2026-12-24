@@ -1,0 +1,420 @@
+/* QuickTiny shared UX layer — qt-ux.css  ?v=ux20261224
+   Glass 60-30-10: mint #EFFAF3 (60) / emerald #047857 (30) / coral #FF5A36 (10).
+   Only those three hues (plus their rgba tints, currentColor, transparent).
+   Progressive enhancement only: no-JS pages stay fully visible/usable.
+   RTL/LTR via logical properties. prefers-reduced-motion fully respected. */
+:root{
+  --qt-mint:#EFFAF3; --qt-emerald:#047857; --qt-coral:#FF5A36;
+  --qt-mint-rgb:239,250,243; --qt-emerald-rgb:4,120,87; --qt-coral-rgb:255,90,54;
+  --qt-glass:rgba(var(--qt-mint-rgb),.72);
+  --qt-glass-strong:rgba(var(--qt-mint-rgb),.92);
+  --qt-ring:rgba(var(--qt-coral-rgb),.55);
+  --qt-ring-ok:rgba(var(--qt-emerald-rgb),.55);
+  --qt-shadow:0 12px 32px rgba(var(--qt-emerald-rgb),.18);
+  --qt-radius:18px; --qt-target:48px;
+  --qt-fast:80ms; --qt-med:220ms; --qt-slow:420ms;
+  --qt-ease:cubic-bezier(.22,1,.36,1);
+  --qt-overscroll:0px; /* set by qt-ux.js (principle 4) */
+}
+
+/* ---------- 4. Rubber-band overscroll feedback (base) ---------- */
+html{overscroll-behavior-y:auto}
+body{overscroll-behavior-y:contain}
+/* Transform exists only while actually rubber-banding, so fixed/sticky
+   descendants are never re-anchored during normal use. */
+.qt-overscroll-surface.qt-rubbering{
+  transform:translateY(var(--qt-overscroll));
+  will-change:transform;
+}
+.qt-overscroll-surface.qt-rubber-release{
+  transition:transform 380ms var(--qt-ease);
+}
+
+/* ---------- 7. Frequency: frequent = instant, hero = first-visit only ---------- */
+/* Nav / calculate / copy are used constantly: near-instant, never theatrical. */
+nav a,nav button,.qt-frequent,
+button[data-action="copy"],button[data-action="calculate"],
+.qt-copy-btn,.qt-calc-btn{
+  transition:transform var(--qt-fast) linear,opacity var(--qt-fast) linear,
+             background-color var(--qt-fast) linear,box-shadow var(--qt-fast) linear;
+}
+/* First visit: one gentle hero entrance. Repeat visit (JS sets data attr): calm. */
+html[data-qt-visit="first"] .hero,html[data-qt-visit="first"] [data-qt-hero]{
+  animation:qt-hero-in 640ms var(--qt-ease) both;
+}
+html[data-qt-visit="repeat"] .hero,html[data-qt-visit="repeat"] [data-qt-hero]{
+  animation:none;
+}
+@keyframes qt-hero-in{
+  from{opacity:0;transform:translateY(14px);filter:blur(6px)}
+  to{opacity:1;transform:none;filter:blur(0)}
+}
+
+/* ---------- 10. Doherty <400ms: instant pressed states + skeleton ---------- */
+button,[role="button"],input[type="submit"],input[type="button"],.btn,a.btn{
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation; /* no 300ms tap delay */
+}
+button:active,[role="button"]:active,.btn:active,
+button.qt-pressed,[role="button"].qt-pressed,.btn.qt-pressed{
+  transform:scale(.975);
+  transition-duration:0ms; /* feedback in the same frame as the press */
+}
+.qt-skeleton{
+  position:relative;overflow:hidden;min-height:56px;border-radius:var(--qt-radius);
+  background:rgba(var(--qt-emerald-rgb),.10);color:transparent!important;
+  pointer-events:none;
+}
+.qt-skeleton::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(100deg,transparent 20%,
+    rgba(var(--qt-mint-rgb),.85) 50%,transparent 80%);
+  transform:translateX(-100%);animation:qt-shimmer 900ms linear infinite;
+}
+[dir="rtl"] .qt-skeleton::after{animation-name:qt-shimmer-rtl}
+@keyframes qt-shimmer{to{transform:translateX(100%)}}
+@keyframes qt-shimmer-rtl{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.qt-result-pending{opacity:.75;transition:opacity var(--qt-fast) linear}
+
+/* ---------- 1. Pulse-to-confirm success ---------- */
+.qt-pulse{position:relative;isolation:isolate}
+.qt-pulse::before{
+  content:"";position:absolute;inset:-2px;border-radius:inherit;z-index:-1;
+  box-shadow:0 0 0 0 var(--qt-ring);
+  animation:qt-pulse-ring 620ms var(--qt-ease) forwards;pointer-events:none;
+}
+.qt-pulse.qt-pulse-ok::before{box-shadow:0 0 0 0 var(--qt-ring-ok);
+  animation-name:qt-pulse-ring-ok}
+@keyframes qt-pulse-ring{
+  0%{box-shadow:0 0 0 0 var(--qt-ring)}
+  100%{box-shadow:0 0 0 16px rgba(var(--qt-coral-rgb),0)}
+}
+@keyframes qt-pulse-ring-ok{
+  0%{box-shadow:0 0 0 0 var(--qt-ring-ok)}
+  100%{box-shadow:0 0 0 16px rgba(var(--qt-emerald-rgb),0)}
+}
+/* Check morph: badge scales/rotates in; original label is never replaced. */
+.qt-check-badge{
+  position:absolute;inset-block-start:-10px;inset-inline-end:-10px;z-index:3;
+  inline-size:24px;block-size:24px;border-radius:50%;
+  display:grid;place-items:center;pointer-events:none;
+  background:var(--qt-emerald);color:var(--qt-mint);
+  font-size:14px;line-height:1;font-weight:700;
+  box-shadow:0 4px 12px rgba(var(--qt-emerald-rgb),.35);
+  animation:qt-check-morph 360ms var(--qt-ease) both;
+}
+@keyframes qt-check-morph{
+  0%{opacity:0;transform:scale(.3) rotate(-70deg);filter:blur(4px)}
+  60%{opacity:1;transform:scale(1.18) rotate(8deg);filter:blur(0)}
+  100%{opacity:1;transform:scale(1) rotate(0)}
+}
+.qt-sr-only{position:absolute!important;inline-size:1px;block-size:1px;
+  overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- 2. Expand same-element continuity ---------- */
+/* Click point becomes the transform origin (JS sets --qt-ox/--qt-oy). */
+.card,.tool-card,.tool-link,[data-qt-expand]{
+  transform-origin:var(--qt-ox,50%) var(--qt-oy,50%);
+  transition:transform var(--qt-med) var(--qt-ease),
+             box-shadow var(--qt-med) var(--qt-ease);
+}
+@media(hover:hover){
+  .card:hover,.tool-card:hover,.tool-link:hover,[data-qt-expand]:hover{
+    transform:scale(1.018);box-shadow:var(--qt-shadow);
+  }
+}
+.card.qt-expanding,.tool-card.qt-expanding,.tool-link.qt-expanding,
+[data-qt-expand].qt-expanding{transform:scale(1.045);box-shadow:var(--qt-shadow)}
+/* Cross-document view transitions where supported; harmless elsewhere. */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:qt-vt-out 180ms var(--qt-ease) both}
+::view-transition-new(root){animation:qt-vt-in 260ms var(--qt-ease) both}
+::view-transition-old(qt-hero-card),::view-transition-new(qt-hero-card){
+  animation-duration:320ms;animation-timing-function:var(--qt-ease);
+}
+@keyframes qt-vt-out{to{opacity:0;transform:scale(.985);filter:blur(3px)}}
+@keyframes qt-vt-in{from{opacity:0;transform:scale(1.015);filter:blur(3px)}}
+
+/* ---------- 3. Crossfade icons with blur ---------- */
+.qt-icon-swap{position:relative;display:inline-grid;place-items:center}
+.qt-icon-swap>*{grid-area:1/1;transition:opacity var(--qt-med) var(--qt-ease),
+  filter var(--qt-med) var(--qt-ease),transform var(--qt-med) var(--qt-ease)}
+.qt-icon-swap>.qt-icon-off{opacity:0;filter:blur(6px);transform:scale(.7) rotate(-25deg)}
+.qt-icon-swap>.qt-icon-on{opacity:1;filter:blur(0);transform:none}
+/* Day/night toggle + any button whose icon JS swaps get the same treatment. */
+.theme-toggle svg,.theme-toggle img,[data-qt-theme-toggle] svg,
+button .qt-state-icon{
+  transition:opacity var(--qt-med) var(--qt-ease),filter var(--qt-med) var(--qt-ease),
+             transform var(--qt-med) var(--qt-ease);
+}
+.qt-icon-blur-out{opacity:0!important;filter:blur(7px)!important;transform:scale(.75) rotate(20deg)}
+.qt-icon-blur-in{animation:qt-icon-in var(--qt-med) var(--qt-ease) both}
+@keyframes qt-icon-in{
+  from{opacity:0;filter:blur(7px);transform:scale(.75) rotate(-20deg)}
+  to{opacity:1;filter:blur(0);transform:none}
+}
+
+/* ---------- 5. Masked reveals on scroll into view ---------- */
+/* Hidden state exists only after JS adds .qt-reveal, so no-JS = visible. */
+.qt-reveal{
+  clip-path:inset(0 0 100% 0 round var(--qt-radius));
+  -webkit-mask-image:linear-gradient(to bottom,
+    rgba(var(--qt-emerald-rgb),1) 55%,rgba(var(--qt-emerald-rgb),0));
+          mask-image:linear-gradient(to bottom,
+    rgba(var(--qt-emerald-rgb),1) 55%,rgba(var(--qt-emerald-rgb),0));
+  -webkit-mask-size:100% 220%;mask-size:100% 220%;
+  -webkit-mask-position:0 100%;mask-position:0 100%;
+  opacity:.001;transform:translateY(16px);
+  transition:clip-path 560ms var(--qt-ease),opacity 420ms var(--qt-ease),
+             transform 560ms var(--qt-ease),
+             -webkit-mask-position 560ms var(--qt-ease),mask-position 560ms var(--qt-ease);
+  transition-delay:var(--qt-reveal-delay,0ms);
+}
+.qt-reveal.qt-inview{
+  clip-path:inset(0 0 0 0 round var(--qt-radius));
+  -webkit-mask-position:0 0;mask-position:0 0;
+  opacity:1;transform:none;
+}
+
+/* ---------- 6. Stage focus: dim + blur the background ---------- */
+.qt-stage-backdrop{
+  position:fixed;inset:0;z-index:60;opacity:0;pointer-events:none;
+  background:rgba(var(--qt-emerald-rgb),.28);
+  -webkit-backdrop-filter:blur(6px) saturate(1.05);
+          backdrop-filter:blur(6px) saturate(1.05);
+  transition:opacity var(--qt-med) var(--qt-ease);
+}
+html.qt-staged .qt-stage-backdrop{opacity:1;pointer-events:auto}
+/* The staged element itself floats above the dimmed stage, glass-style. */
+.qt-staged-el{
+  /* JS adds position:relative inline ONLY if the element was static,
+     so fixed/absolute modals keep their own positioning. */
+  z-index:61;
+  background:var(--qt-glass-strong);border-radius:var(--qt-radius);
+  box-shadow:var(--qt-shadow);
+  outline:2px solid rgba(var(--qt-emerald-rgb),.35);outline-offset:2px;
+}
+[role="dialog"],.modal,.command-palette,[data-qt-palette]{
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+
+/* ---------- 8. Fitts: big targets, thumb-zone primary CTA ---------- */
+button,[role="button"],input[type="submit"],input[type="button"],
+.btn,a.btn,.chip,select,input[type="text"],input[type="search"],
+input[type="number"],input[type="email"],input[type="tel"]{
+  min-block-size:var(--qt-target);
+}
+button,[role="button"],.btn,a.btn{min-inline-size:var(--qt-target)}
+nav a{display:inline-flex;align-items:center;min-block-size:var(--qt-target);
+  padding-inline:14px}
+.chip,.category-chip{display:inline-flex;align-items:center;
+  min-block-size:var(--qt-target);padding-inline:18px}
+.close-btn,.modal-close,[aria-label="Close"],[aria-label="إغلاق"],
+[data-qt-close]{
+  inline-size:var(--qt-target);block-size:var(--qt-target);
+  min-inline-size:var(--qt-target);min-block-size:var(--qt-target);
+  display:inline-grid;place-items:center;border-radius:50%;font-size:20px;
+}
+@media(max-width:720px){
+  /* Primary action sticks in the thumb zone, full-width and tall. */
+  .qt-primary-cta,main .btn-primary,form .btn-primary{
+    position:sticky;inset-block-end:calc(12px + env(safe-area-inset-bottom,0px));
+    z-index:40;display:flex;align-items:center;justify-content:center;
+    inline-size:100%;min-block-size:56px;font-size:1.05rem;
+    background:var(--qt-coral);color:var(--qt-mint);
+    border-radius:999px;box-shadow:0 10px 26px rgba(var(--qt-coral-rgb),.38);
+  }
+}
+
+/* ---------- 9. Hick: fewer visible choices ---------- */
+.qt-hick-hidden{display:none!important}
+.qt-hick-more{
+  min-block-size:var(--qt-target);padding-inline:20px;border-radius:999px;
+  background:var(--qt-glass);color:var(--qt-emerald);
+  border:1.5px dashed rgba(var(--qt-emerald-rgb),.5);cursor:pointer;
+  font:inherit;font-weight:600;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.qt-hick-more:hover{background:var(--qt-mint)}
+/* Dense tool grids breathe: capped column count, generous gaps. */
+.tool-grid,.tools-grid,[data-qt-grid]{
+  display:grid;gap:16px;
+  grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));
+}
+
+/* Focus visibility (supports 6+8 without new hues) */
+:focus-visible{outline:3px solid rgba(var(--qt-coral-rgb),.75);outline-offset:2px}
+
+/* ---------- Reduced motion: everything calm, nothing hidden ---------- */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important;
+  }
+  .qt-reveal{clip-path:none;-webkit-mask-image:none;mask-image:none;
+    opacity:1;transform:none}
+  .qt-overscroll-surface{transform:none}
+  .qt-skeleton::after{animation:none;transform:none;opacity:.4}
+  .qt-pulse::before{animation:none;box-shadow:0 0 0 3px var(--qt-ring-ok)}
+  .qt-check-badge{animation:none}
+  ::view-transition-old(root),::view-transition-new(root),
+  ::view-transition-old(qt-hero-card),::view-transition-new(qt-hero-card){
+    animation:none!important}
+}
+
+/* =====================================================================
+   Second 10 UX tips (11-20). Same glass 60-30-10 palette, logical
+   properties, reduced-motion block at the end of this section.
+   ===================================================================== */
+
+/* ---------- 12. One primary button per screen ---------- */
+/* JS keeps one winner primary; extras are demoted visually only
+   (same element, same handler, same semantics). */
+.qt-demoted{
+  background:var(--qt-glass)!important;color:var(--qt-emerald)!important;
+  border:1.5px solid rgba(var(--qt-emerald-rgb),.45)!important;
+  box-shadow:none!important;font-weight:600;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.qt-demoted:hover{background:var(--qt-mint)!important}
+
+/* ---------- 11. Sticky action bar (mobile, above any bottom nav) --- */
+.qt-sticky-bar{
+  position:fixed;inset-inline:12px;z-index:55;
+  inset-block-end:calc(12px + var(--qt-nav-h,0px) +
+    env(safe-area-inset-bottom,0px));
+  display:none;align-items:center;gap:10px;padding:10px;
+  background:var(--qt-glass-strong);border-radius:999px;
+  border:1px solid rgba(var(--qt-emerald-rgb),.25);
+  box-shadow:var(--qt-shadow);
+  -webkit-backdrop-filter:blur(14px) saturate(1.1);
+          backdrop-filter:blur(14px) saturate(1.1);
+  opacity:0;transform:translateY(16px);pointer-events:none;
+  transition:opacity var(--qt-med) var(--qt-ease),
+             transform var(--qt-med) var(--qt-ease);
+}
+@media(max-width:720px){
+  .qt-sticky-bar{display:flex}
+  .qt-sticky-bar.qt-show{opacity:1;transform:none;pointer-events:auto}
+  /* Reserve room so the bar never covers footer/last content. */
+  body.qt-has-sticky-bar{padding-block-end:calc(92px + var(--qt-nav-h,0px) +
+    env(safe-area-inset-bottom,0px))}
+}
+.qt-sticky-bar-btn{
+  flex:1;min-block-size:52px;border:0;border-radius:999px;cursor:pointer;
+  background:var(--qt-coral);color:var(--qt-mint);
+  font:inherit;font-weight:700;font-size:1rem;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  box-shadow:0 8px 22px rgba(var(--qt-coral-rgb),.35);
+}
+.qt-sticky-bar .qt-price-pill{flex:none}
+
+/* ---------- 13. Total price upfront ---------- */
+.qt-price-pill{
+  display:inline-flex;align-items:center;gap:4px;vertical-align:middle;
+  margin-inline-start:8px;padding:4px 10px;border-radius:999px;
+  background:rgba(var(--qt-emerald-rgb),.12);color:var(--qt-emerald);
+  border:1px solid rgba(var(--qt-emerald-rgb),.4);
+  font-size:.8rem;font-weight:700;line-height:1.35;white-space:nowrap;
+}
+.qt-sticky-bar .qt-price-pill{margin-inline-start:0;
+  background:var(--qt-mint)}
+
+/* ---------- 14. Live preview pulse ---------- */
+@keyframes qt-preview-pulse{
+  0%{box-shadow:0 0 0 0 rgba(var(--qt-emerald-rgb),.35)}
+  100%{box-shadow:0 0 0 10px rgba(var(--qt-emerald-rgb),0)}
+}
+.qt-preview-pulse{animation:qt-preview-pulse 450ms var(--qt-ease) 1}
+.qt-live-dot{
+  display:inline-block;inline-size:8px;block-size:8px;border-radius:50%;
+  background:var(--qt-emerald);margin-inline-end:6px;vertical-align:middle;
+}
+
+/* ---------- 15. Forgiving search ---------- */
+.qt-search-hint{
+  margin-block-start:6px;font-size:.85rem;color:var(--qt-emerald);
+  opacity:.85;
+}
+.qt-search-hint:empty{display:none}
+
+/* ---------- 16. Icons need labels ---------- */
+.qt-icon-labelled{
+  display:inline-flex!important;flex-direction:column;align-items:center;
+  justify-content:center;gap:2px;
+}
+.qt-icon-label{
+  font-size:.65rem;line-height:1.1;font-weight:600;letter-spacing:.01em;
+  color:inherit;pointer-events:none;white-space:nowrap;
+}
+
+/* ---------- 17. Inline validation ---------- */
+.qt-field-error{
+  display:block;margin-block-start:6px;font-size:.85rem;font-weight:600;
+  color:var(--qt-coral);
+}
+.qt-field-error:empty{display:none}
+input.qt-invalid,select.qt-invalid,textarea.qt-invalid{
+  outline:2px solid rgba(var(--qt-coral-rgb),.75);outline-offset:1px;
+  border-color:rgba(var(--qt-coral-rgb),.75)!important;
+}
+input.qt-valid,select.qt-valid,textarea.qt-valid{
+  outline:2px solid rgba(var(--qt-emerald-rgb),.4);outline-offset:1px;
+}
+
+/* ---------- 18. Autocomplete inputs ---------- */
+input[list]{background-image:linear-gradient(45deg,transparent 49%,
+  rgba(var(--qt-emerald-rgb),.55) 50%,transparent 51%);
+  background-size:10px 10px;background-repeat:no-repeat;
+  background-position:right 14px center;padding-inline-end:34px}
+[dir="rtl"] input[list]{background-position:left 14px center}
+
+/* ---------- 19. Smart defaults / restored inputs ---------- */
+.qt-restored-note{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  margin-block:10px;padding:8px 14px;border-radius:999px;
+  background:var(--qt-glass);color:var(--qt-emerald);
+  border:1px solid rgba(var(--qt-emerald-rgb),.3);font-size:.85rem;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.qt-restored-note button{
+  min-block-size:36px;padding-inline:14px;border-radius:999px;cursor:pointer;
+  background:transparent;color:var(--qt-coral);font:inherit;font-weight:700;
+  border:1.5px solid rgba(var(--qt-coral-rgb),.55);
+}
+.qt-restored{outline:2px solid rgba(var(--qt-emerald-rgb),.35);
+  outline-offset:1px}
+
+/* ---------- 20. Recently viewed strip ---------- */
+.qt-recent-strip,.qt-recent.qt-recent-glass{
+  margin-block:16px;padding:14px 16px;border-radius:var(--qt-radius);
+  background:var(--qt-glass);
+  border:1px solid rgba(var(--qt-emerald-rgb),.22);
+  box-shadow:0 8px 24px rgba(var(--qt-emerald-rgb),.12);
+  -webkit-backdrop-filter:blur(12px) saturate(1.08);
+          backdrop-filter:blur(12px) saturate(1.08);
+}
+.qt-recent-strip h2,.qt-recent-strip h3{
+  margin:0 0 10px;font-size:1rem;color:var(--qt-emerald)}
+.qt-recent-row{
+  display:flex;gap:8px;overflow-x:auto;padding-block-end:4px;
+  scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.qt-recent-chip{
+  flex:none;display:inline-flex;align-items:center;
+  min-block-size:var(--qt-target);padding-inline:16px;border-radius:999px;
+  background:var(--qt-mint);color:var(--qt-emerald);font-weight:600;
+  border:1px solid rgba(var(--qt-emerald-rgb),.35);text-decoration:none;
+  transition:transform var(--qt-fast) linear,box-shadow var(--qt-fast) linear;
+}
+.qt-recent-chip:hover{box-shadow:var(--qt-shadow)}
+
+/* ---------- Reduced motion for tips 11-20 ---------- */
+@media(prefers-reduced-motion:reduce){
+  .qt-sticky-bar{transition:none;transform:none}
+  .qt-preview-pulse{animation:none;
+    box-shadow:0 0 0 2px rgba(var(--qt-emerald-rgb),.4)}
+  .qt-recent-chip{transition:none}
+}
+.qt-demoted-static{position:static!important}
+.qt-sticky-bar-btn{min-inline-size:0;text-align:center}
+input[list][type="search"]{background-image:none;padding-inline-end:inherit}

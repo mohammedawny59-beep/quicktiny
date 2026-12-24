@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>حاسبة الدرجة الموزونة — درجة المادة وما تحتاجه في النهائي | QuickTiny</title><meta property="og:locale" content="ar_AR">
+  <meta name="description" content="احسب درجتك الموزونة في المادة واعرف ما تحتاجه في الاختبار النهائي.">
+  <link rel="canonical" href="https://quicktinyv2.vercel.app/ar/weighted-grade-calculator"><link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/weighted-grade-calculator"><link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/weighted-grade-calculator"><link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/weighted-grade-calculator">
+  <meta property="og:title" content="حاسبة الدرجة الموزونة — درجة المادة وما تحتاجه في النهائي | QuickTiny">
+  <meta property="og:description" content="احسب درجتك الموزونة في المادة واعرف ما تحتاجه في الاختبار النهائي.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quicktinyv2.vercel.app/ar/weighted-grade-calculator">
+  <meta property="og:site_name" content="QuickTiny">
+  <meta property="og:image" content="https://quicktinyv2.vercel.app/assets/og/gpa.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://quicktinyv2.vercel.app/assets/og/gpa.jpg">
+  <meta name="theme-color" content="#05060f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%2305060f'/%3E%3Crect x='2' y='2' width='96' height='96' rx='14' fill='none' stroke='%237b7bff' stroke-opacity='.35' stroke-width='1.5'/%3E%3Ctext x='50' y='69' font-family='Georgia,serif' font-size='54' font-weight='700' fill='%237b7bff' text-anchor='middle'%3EQ%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(function(){try{var t=localStorage.getItem("qt-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .st-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:16px;align-items:start}
+    @media(max-width:860px){.st-grid{grid-template-columns:1fr}}
+    .st-card{border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:rgba(255,255,255,.025)}
+    .st-card h2{margin:0 0 12px;font-size:15px;color:var(--text-dim)}
+    .st-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+    .st-head label{font-weight:700;color:var(--text-dim);font-size:14px}
+    .st-head select{width:auto}
+    .gp-row,.wt-row{display:grid;gap:8px;align-items:center;margin-bottom:8px;transition:opacity .18s,transform .18s}
+    .gp-row{grid-template-columns:minmax(0,1fr) 74px 128px 34px}
+    .wt-row{grid-template-columns:minmax(0,1fr) 74px 74px 74px 34px}
+    .gp-cols,.wt-cols{display:grid;gap:8px;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:6px;padding-inline:2px}
+    .gp-cols{grid-template-columns:minmax(0,1fr) 74px 128px 34px}
+    .wt-cols{grid-template-columns:minmax(0,1fr) 74px 74px 74px 34px}
+    .gp-row input,.gp-row select,.wt-row input{min-width:0;padding:9px 10px}
+    .gp-cr,.wt-s,.wt-m,.wt-w{text-align:center;direction:ltr;font-weight:600}
+    .gp-gr{direction:ltr}
+    .gp-rm{all:unset;cursor:pointer;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;color:var(--muted);font-size:20px;line-height:1}
+    .gp-rm:hover{background:rgba(255,107,107,.12);color:#ffb3b3}
+    .gp-in{animation:stIn .3s cubic-bezier(.16,1,.3,1)}
+    .gp-out{opacity:0;transform:translateX(12px)}
+    @keyframes stIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+    .st-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+    .st-actions .btn{padding:8px 14px;font-size:13.5px}
+    .st-res{position:sticky;top:84px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+    .st-ring{--p:0;width:170px;height:170px;border-radius:50%;display:grid;place-items:center;margin:4px auto 6px;
+      background:conic-gradient(from -90deg,var(--cyan),var(--accent) calc(var(--p)*360deg),rgba(255,255,255,.07) 0);transition:--p .6s;
+      -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 14px),#000 calc(100% - 13px));mask:radial-gradient(farthest-side,transparent calc(100% - 14px),#000 calc(100% - 13px))}
+    .st-ring-wrap{position:relative;width:170px;height:170px;margin:0 auto}
+    .st-ring-wrap .st-ring{position:absolute;inset:0;margin:0}
+    .st-ring-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+    .st-big{font-size:36px;font-weight:800;direction:ltr;font-variant-numeric:tabular-nums;line-height:1.05;background:linear-gradient(135deg,#fff,#9fe9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .st-sub{font-size:13px;color:var(--muted);direction:ltr}
+    .st-pop{animation:stPop .4s cubic-bezier(.16,1,.3,1)}
+    @keyframes stPop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+    .st-kv{display:flex;justify-content:space-between;width:100%;padding:8px 0;border-top:1px solid var(--line);font-size:14px;color:var(--text-dim)}
+    .st-kv b{color:var(--text);direction:ltr;font-variant-numeric:tabular-nums}
+    .st-rate{display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(127,240,176,.12);color:#7ff0b0;font-weight:800;font-size:14px}
+    .st-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px;margin-top:8px}
+    .st-line input{width:96px;text-align:center;direction:ltr;font-weight:600}
+    .st-note{margin-top:10px;font-weight:700;font-size:14px;min-height:1px}
+    .st-note:empty{display:none}
+    .st-note.ok{color:#7ff0b0}.st-note.mid{color:#ffd166}.st-note.bad{color:#ffb3b3}
+    .st-f{font:12.5px var(--mono);color:var(--muted);direction:ltr;margin-top:4px;word-break:break-word}
+    .sw-off{opacity:.45}
+    #swPresets{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+    .sw-row{display:grid;grid-template-columns:minmax(0,1fr) 96px 74px;gap:8px;align-items:center;margin-bottom:8px;transition:opacity .2s}
+    .sw-row input{text-align:center;direction:ltr;font-weight:600;min-width:0}
+    .sw-row span{font-weight:600}
+    .st-saved{font-size:12px;color:var(--muted);margin-top:8px}
+    @media(max-width:560px){.gp-cols{grid-template-columns:64px minmax(0,1fr) 30px}.wt-cols{grid-template-columns:repeat(3,minmax(0,1fr)) 30px}.gp-cols span:first-child,.wt-cols span:first-child{display:none}.st-big{font-size:30px}.gp-row{grid-template-columns:64px minmax(0,1fr) 30px;padding-bottom:10px;border-bottom:1px solid var(--line)}.gp-name,.wt-name{grid-column:1/-1}.wt-row{grid-template-columns:repeat(3,minmax(0,1fr)) 30px;padding-bottom:10px;border-bottom:1px solid var(--line)}.sw-row{grid-template-columns:minmax(0,1fr) 72px 60px}.st-ring-wrap{width:150px;height:150px}.st-line input{width:80px}}
+    @media (prefers-reduced-motion:reduce){.gp-in,.st-pop{animation:none}}
+  </style>
+<link rel="stylesheet" href="/assets/qt-unify.css?v=glassall20261224"><style>pre,code{direction:ltr;text-align:left}textarea.code{direction:ltr}</style><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied"});gtag("js",new Date());gtag("config","G-GGCXN4V1KQ");</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-GGCXN4V1KQ"></script></head>
+<body>
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+<div class="aurora" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="logo" href="/ar">QuickTiny<span class="dot">.</span></a>
+    <div class="nav-right">
+      <nav class="nav-links" id="navLinks">
+        <a href="/ar#tools">الأدوات</a>
+        <a href="/ar/batch-image-compressor">Pro</a>
+        <a href="/privacy">الخصوصية</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="تبديل القائمة" aria-expanded="false" aria-controls="navLinks">☰</button>
+    </div>
+  </div>
+</header>
+<div class="wrap" id="main" role="main" tabindex="-1">
+  <div class="breadcrumb"><a href="/ar">الرئيسية</a> <span>/</span><a href="/ar/tools">الأدوات</a> <span>/</span><span style="color:var(--text-dim)">حاسبة الدرجة الموزونة — وما تحتاجه في الاختبار النهائي</span></div>
+  <div class="lang-switch"><a href="/weighted-grade-calculator">EN</a><a href="/ar/weighted-grade-calculator" class="active">عربي</a></div>
+  <section class="hero compact">
+    <div class="hero-badges"><span class="badge">Students</span><span class="badge local"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>يعمل في متصفحك</span><span class="badge">مجاني</span></div>
+    <h1>حاسبة الدرجة الموزونة — وما تحتاجه في الاختبار النهائي</h1>
+    <p>احسب درجتك الموزونة في المادة واعرف ما تحتاجه في الاختبار النهائي.</p>
+  </section>
+
+  <div class="tool-panel" id="tool">
+    <div class="st-grid">
+      <div class="st-card">
+        <h2>Your grades</h2>
+        <div class="wt-cols"><span>Item</span><span style="text-align:center">Score</span><span style="text-align:center">Out of</span><span style="text-align:center">Weight %</span><span></span></div>
+        <div id="wtRows"></div>
+        <div class="st-actions"><button type="button" class="btn btn-secondary" id="wtAdd">+ Add item</button><button type="button" class="btn btn-secondary" id="wtReset">Start over</button></div>
+        <div class="st-note" id="wtSum"></div>
+        <h2 style="margin-top:18px">What do I need on the final?</h2>
+        <div class="st-line"><span>My grade so far</span><input type="text" inputmode="decimal" id="fnCur" aria-label="My grade so far" value="78"><span>·</span><span>the final is worth</span><input type="text" inputmode="decimal" id="fnW" aria-label="Final exam weight %" value="40"><span>·</span><span>I want</span><input type="text" inputmode="decimal" id="fnTarget" aria-label="Target grade %" value="80"></div>
+        <div class="st-note" id="fnOut" aria-live="polite"></div>
+      </div>
+      <div class="st-card st-res" aria-live="polite">
+        <h2>Weighted grade</h2>
+      <div class="st-ring-wrap"><div class="st-ring" id="wtRing"></div><div class="st-ring-in"><span class="st-big" id="wtPct">—</span></div></div>
+        <span class="st-rate" id="wtLetter"></span>
+        <p class="st-saved">Saved on this device only.</p>
+      </div>
+    </div>
+  </div>
+  <script src="/student.js"></script>
+
+  <div class="content">
+    <h2>How a weighted grade is calculated</h2>
+    <ul class="benefits">
+      <li><span>Turn each score into a percentage: <strong>score ÷ out of × 100</strong>.</span></li>
+      <li><span>Multiply each percentage by its weight and add them up: <strong>Σ (percentage × weight)</strong>.</span></li>
+      <li><span>Divide by the total weight. If the weights add up to 100%, that's your final grade; if they add up to less, it's your grade so far.</span></li>
+      <li><span><strong>Final exam needed</strong> = (target − grade so far × (1 − final weight)) ÷ final weight.</span></li>
+    </ul>
+    <h2>الأسئلة الشائعة</h2>
+    <details class="faq-item"><summary>What if my weights don't add up to 100%?</summary><p>The calculator divides by the total weight you entered, so with only some items graded you get your current average. It shows the weight total so you can spot a typo.</p></details>
+    <details class="faq-item"><summary>How do I calculate my grade so far?</summary><p>Fill in the items you already have and leave the rest blank. The result is the weighted average of the graded items.</p></details>
+    <details class="faq-item"><summary>How much do I need on the final to pass?</summary><p>In the final-exam box, enter your current grade, how much the final is worth and the grade you need (e.g. 60). The answer is the minimum final score.</p></details>
+    <details class="faq-item"><summary>Is anything uploaded?</summary><p>No. It all runs in your browser and your rows are saved only on this device.</p></details>
+  </div>
+
+  <div class="section related-section">
+    <h2 class="related-title">More tools for students</h2>
+    <div class="related-grid">
+      <a href="/gpa-calculator">حاسبة المعدل التراكمي<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="/percentage-calculator">حاسبة النسبة المئوية<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="/word-counter">عدّاد الكلمات<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="/pdf-tools">أدوات PDF<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h2 class="fc-title">أدوات مجانية</h2>
+        <a href="/compress-image">ضاغط الصور</a>
+        <a href="/word-counter">عدّاد الكلمات</a>
+        <a href="/ar/clean-text">تنظيف النص</a>
+        <a href="/ar/json-formatter">منسّق JSON</a>
+        <a href="/ar/seo-slug-generator">مولّد رابط SEO</a>
+        <a href="/ar/case-converter">محول حالة الأحرف</a>
+      </div>
+      <div class="footer-col">
+        <h2 class="fc-title">أدوات أخرى</h2>
+        <a href="/ar/remove-duplicate-lines">إزالة الأسطر المكررة</a>
+        <a href="/ar/sort-lines">ترتيب الأسطر</a>
+        <a href="/ar/base64-encode-decode">ترميز/فك Base64</a>
+        <a href="/ar/url-encode-decode">ترميز/فك URL</a>
+        <a href="/ar/timestamp-converter">محول الطابع الزمني</a>
+        <a href="/ar/password-generator">مولّد كلمات المرور</a>
+        <a href="/ar/batch-image-compressor">ضاغط الصور بالجملة (Pro)</a>
+        <a href="/ar/controller-tester">اختبار يد التحكم</a>
+        <a href="/ar/mouse-test">اختبار الفأرة</a>
+        <a href="/ar/sensitivity-converter">محول الحساسية</a>
+        <a href="/ar/fancy-name-generator">مولّد الأسماء المزخرفة</a>
+        <a href="/qr-code-generator">مولّد رمز QR</a>
+        <a href="/ar/utm-builder">منشئ UTM</a>
+        <a href="/social-image-resizer">تغيير حجم صور السوشيال</a>
+        <a href="/ar/meta-tag-preview">معاينة البحث والسوشيال</a>
+        <a href="/ar/color-palette-extractor">لوحة ألوان العلامة</a>
+        <a href="/ar/regex-tester">مختبر Regex</a>
+        <a href="/ar/diff-checker">مقارن الفروق</a>
+        <a href="/ar/jwt-decoder">فك تشفير JWT</a>
+        <a href="/ar/cron-explainer">شارح Cron</a>
+        <a href="/ai-clip-maker">صانع مقاطع بالذكاء الاصطناعي</a>
+        <a href="/video-templates">قوالب فيديو</a>
+        <a href="/horizontal-to-vertical-video">فيديو أفقي إلى عمودي</a>
+        <a href="/remove-silence-from-video">إزالة الصمت</a>
+        <a href="/youtube-thumbnail-maker">صانع صور يوتيوب المصغرة</a>
+        <a href="/add-subtitles-to-video">ترجمة تلقائية</a>
+        <a href="/creator-studio">استوديو صانع المحتوى</a>
+        <a href="/animated-captions">تعليقات متحركة</a>
+        <a href="/glass-slides">شرائح زجاجية</a>
+        <a href="/motion-titles">عناوين متحركة</a>
+        <a href="/paper-animation">استوديو الحركة الورقية</a>
+        <a href="/image-to-text">الصورة إلى نص</a>
+        <a href="/cv-builder">منشئ السيرة الذاتية</a>
+        <a href="/ar/saudi-salary-calculator">حاسبة الراتب السعودي</a>
+        <a href="/unit-converter">محول الوحدات</a>
+        <a href="/ramadan-countdown">عدّاد رمضان</a>
+        <a href="/zakat-al-fitr-calculator">حاسبة زكاة الفطر</a>
+        <a href="/gpa-calculator">حاسبة المعدل التراكمي</a>
+        <a href="/ar/weighted-grade-calculator">حاسبة الدرجة الموزونة</a>
+        <a href="/prayer-times">مواقيت الصلاة</a>
+        <a href="/days-between-dates">الأيام بين تاريخين</a>
+        <a href="/loan-calculator">حاسبة القروض</a>
+        <a href="/bmi-calculator">حاسبة مؤشر كتلة الجسم</a>
+        <a href="/ar/pregnancy-due-date-calculator">حاسبة موعد الولادة</a>
+        <a href="/compress-image-to-kb">ضغط الصورة إلى كيلوبايت</a>
+        <a href="/percentage-calculator">حاسبة النسبة المئوية</a>
+        <a href="/image-converter">محول الصور</a>
+      </div>
+      <div class="footer-col">
+        <h2 class="fc-title">الشركة</h2>
+        <a href="/ar">الرئيسية</a>
+        <a href="/privacy">الخصوصية</a>
+        <a href="/ar/terms">الشروط</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year></span> QuickTiny</span>
+      <span>بدون تسجيل · يعمل في المتصفح · يحترم الخصوصية</span>
+      <a href="https://tools.launchllama.co?utm_source=badge&utm_medium=referral" target="_blank" rel="noopener noreferrer">
+        <img src="https://tools.launchllama.co/featured-badge-white.jpg?v=5" loading="lazy" decoding="async"
+          alt="As seen on Launch Llama Newsletter"
+          width="200" height="52" />
+      </a>
+    </div>
+  </div>
+</footer>
+<script src="/site.js"></script>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); }; window.va("beforeSend", function (e) { try { if (localStorage.getItem("va-disable")) return null; } catch (x) {} return e; });</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"QuickTiny Weighted Grade Calculator","url":"https://quicktinyv2.vercel.app/ar/weighted-grade-calculator","description":"احسب درجتك الموزونة في المادة واعرف ما تحتاجه في الاختبار النهائي.","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://quicktinyv2.vercel.app/"},{"@type":"ListItem","position":2,"name":"Weighted Grade Calculator","item":"https://quicktinyv2.vercel.app/ar/weighted-grade-calculator"}]}</script>
+</body>
+</html>

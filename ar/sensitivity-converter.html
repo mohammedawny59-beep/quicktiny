@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>محول حساسية الفأرة — Valorant وCS2 وApex وOverwatch 2 وCoD | QuickTiny</title><meta property="og:locale" content="ar_AR">
+  <meta name="description" content="حوّل حساسية فأرتك بين Valorant وCS2 وApex Legends وOverwatch 2 وCall of Duty مع الحفاظ على نفس التصويب.">
+  <link rel="canonical" href="https://quicktinyv2.vercel.app/ar/sensitivity-converter"><link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/sensitivity-converter"><link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/sensitivity-converter"><link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/sensitivity-converter">
+  <meta property="og:title" content="محول حساسية الفأرة — Valorant وCS2 وApex وOverwatch 2 وCoD | QuickTiny">
+  <meta property="og:description" content="حوّل حساسية فأرتك بين Valorant وCS2 وApex Legends وOverwatch 2 وCall of Duty مع الحفاظ على نفس التصويب.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quicktinyv2.vercel.app/ar/sensitivity-converter">
+  <meta property="og:site_name" content="QuickTiny">
+  <meta property="og:image" content="https://quicktinyv2.vercel.app/assets/og/sens.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://quicktinyv2.vercel.app/assets/og/sens.jpg">
+  <meta name="theme-color" content="#05060f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%2305060f'/%3E%3Crect x='2' y='2' width='96' height='96' rx='14' fill='none' stroke='%237b7bff' stroke-opacity='.35' stroke-width='1.5'/%3E%3Ctext x='50' y='69' font-family='Georgia,serif' font-size='54' font-weight='700' fill='%237b7bff' text-anchor='middle'%3EQ%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(function(){try{var t=localStorage.getItem("qt-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    #mtTabs{margin-bottom:18px}
+    .mt-area{position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:pointer;min-height:260px;border-radius:20px;border:1px solid rgba(123,123,255,.3);background:radial-gradient(600px 260px at 50% 0,rgba(107,107,255,.18),transparent 70%),rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:background .15s,border-color .15s}
+    .mt-area strong{font:800 clamp(24px,4vw,38px)/1.1 var(--font);letter-spacing:-.03em}
+    .mt-area span{color:var(--text-dim);margin-top:8px;font-size:14.5px}
+    .mt-area.live{border-color:rgba(59,226,255,.6)}
+    .mt-ripple{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:rgba(59,226,255,.8);pointer-events:none;animation:mtRip .5s ease-out forwards}
+    @keyframes mtRip{to{transform:scale(9);opacity:0}}
+    .mt-rx.wait{background:rgba(255,92,112,.22);border-color:rgba(255,122,138,.6)}
+    .mt-rx.go{background:rgba(45,224,166,.3);border-color:#2de0a6}
+    .mt-rx.early{background:rgba(255,200,90,.16);border-color:rgba(255,200,90,.6)}
+    .mt-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+    @media (max-width:600px){.mt-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .mt-stats .stat{min-width:0}
+    #rxResults{list-style:none;padding:0;margin:14px 0 0;display:flex;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--text-dim)}
+    #rxResults li{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+    #rxResults li.muted{color:var(--muted)}
+    .mt-area.flash{animation:mtFlash .5s}
+    @keyframes mtFlash{0%{background:rgba(255,122,138,.35)}100%{}}
+    .mt-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+    .mt-table th,.mt-table td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left}
+    .mt-table th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+    .mt-table .good{color:#7ff5c4;font-weight:700}.mt-table .bad{color:#ff9aa6;font-weight:700}
+    [dir=rtl] .mt-table th,[dir=rtl] .mt-table td{text-align:right}
+    .sc-grid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:center}
+    @media (max-width:760px){.sc-grid{grid-template-columns:1fr}.sc-swap{justify-self:center}}
+    .sc-swap .btn{border-radius:50%;width:46px;height:46px;padding:0;font-size:20px}
+    .sc-big{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,rgba(107,107,255,.18),rgba(59,226,255,.08));border:1px solid rgba(123,123,255,.35)}
+    .sc-big span{color:var(--text-dim);font-size:14px;flex-basis:100%;margin-bottom:-8px}
+    .sc-big b{font:800 46px/1 var(--font);letter-spacing:-.03em;background:var(--grad-text);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+    .mt-table tr.hl td{color:#fff;background:rgba(107,107,255,.12)}
+  </style>
+<link rel="stylesheet" href="/assets/qt-unify.css?v=glassall20261224"><style>pre,code{direction:ltr;text-align:left}textarea.code{direction:ltr}</style><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied"});gtag("js",new Date());gtag("config","G-GGCXN4V1KQ");</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-GGCXN4V1KQ"></script></head>
+<body>
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+<div class="aurora" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="logo" href="/ar">QuickTiny<span class="dot">.</span></a>
+    <div class="nav-right">
+      <nav class="nav-links" id="navLinks">
+        <a href="/ar#tools">الأدوات</a>
+        <a href="/ar/batch-image-compressor">Pro</a>
+        <a href="/privacy">الخصوصية</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="تبديل القائمة" aria-expanded="false" aria-controls="navLinks">☰</button>
+    </div>
+  </div>
+</header>
+<div class="wrap" id="main" role="main" tabindex="-1">
+  <div class="breadcrumb"><a href="/ar">الرئيسية</a> <span>/</span><a href="/ar/tools">الأدوات</a> <span>/</span><span style="color:var(--text-dim)">محول الحساسية — Valorant وCS2 وApex وOverwatch والمزيد</span></div>
+  <section class="hero compact">
+    <div class="hero-badges">
+      <span class="badge">ألعاب</span>
+      <span class="badge local"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>يعمل في متصفحك</span>
+      <span class="badge">مجاني</span>
+      <span class="badge">جديد</span>
+    </div>
+    <h1>محول الحساسية — Valorant وCS2 وApex وOverwatch والمزيد</h1>
+    <p>حوّل حساسية فأرتك بين Valorant وCS2 وApex Legends وOverwatch 2 وCall of Duty مع الحفاظ على نفس التصويب.</p>
+    <a href="#tool" class="jump-to-tool">حوّل حساسيتي <svg class="jump-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+  </section>
+
+  <div class="tool-panel" id="tool">
+    <div class="sc-grid">
+      <div>
+        <label class="field-label" for="scFrom">من لعبة</label>
+        <select id="scFrom"></select>
+        <div class="row-2">
+          <div><label class="field-label" for="scSens">حساسيتك</label><input type="text" id="scSens" value="0.35" inputmode="decimal" autocomplete="off"></div>
+          <div><label class="field-label" for="scDpi">DPI الفأرة</label><input type="number" id="scDpi" value="800" min="50" step="50"></div>
+        </div>
+      </div>
+      <div class="sc-swap"><button class="btn btn-secondary" type="button" id="scSwap" aria-label="Swap games">⇄</button></div>
+      <div>
+        <label class="field-label" for="scTo">إلى لعبة</label>
+        <select id="scTo"></select>
+        <label class="field-label" for="scDpiTo">DPI جديد (إذا كنت ستغيّره)</label>
+        <input type="number" id="scDpiTo" value="800" min="50" step="50">
+      </div>
+    </div>
+    <div id="scOut" aria-live="polite"></div>
+    <div id="scCopyStatus" class="result"></div>
+    <label class="field-label" style="margin-top:18px">نفس التصويب في كل لعبة</label>
+    <table class="mt-table"><tbody id="scTable"></tbody></table>
+  </div>
+  <script src="/sensitivity-converter.js"></script>
+
+  <div class="content">
+    <h2>كيف يعمل التحويل</h2>
+    <p>Every game turns the camera a fixed number of degrees per mouse count at sensitivity 1 (its "yaw"). Matching your aim means matching the physical distance you move the mouse for a full 360° turn — your <strong>cm/360</strong>. The converter computes your cm/360 in the first game and finds the sensitivity that gives the same distance in the second.</p>
+    <ul class="benefits">
+      <li><strong>cm/360</strong> = 360 ÷ (DPI × sensitivity × yaw) × 2.54</li>
+      <li><strong>eDPI</strong> = DPI × sensitivity — handy for comparing players in the same game.</li>
+      <li>تغيّر DPI؟ أدخل القيمة الجديدة لتحتفظ بنفس الإحساس.</li>
+    </ul>
+
+    <h2>ملاحظات لكل لعبة</h2>
+    <ul class="benefits">
+      <li>Converts hip-fire (look) sensitivity. Scoped/ADS multipliers differ by game and are not included.</li>
+      <li>Rainbow Six Siege assumes the default MouseSensitivityMultiplierUnit (0.02) in GameSettings.ini.</li>
+      <li>تستخدم Fortnite نسبة حساسية المحور X الظاهرة في إعداداتها.</li>
+      <li>أوقف «تحسين دقة المؤشر» (تسارع الفأرة) في ويندوز لتصويب ثابت.</li>
+    </ul>
+
+    <h2>الأسئلة الشائعة</h2>
+    <details class="faq-item"><summary>كيف أحوّل حساسية Valorant إلى CS2؟</summary><p>Multiply your Valorant sensitivity by about 3.18 (0.07 ÷ 0.022). For example, Valorant 0.35 at 800 DPI is CS2 1.114 — the converter does this for you.</p></details>
+    <details class="faq-item"><summary>ما هو cm/360 الجيد؟</summary><p>Most tactical-shooter pros (CS2, Valorant) sit around 35–55 cm/360. Faster games like Apex or Overwatch tend toward 20–35 cm. Lower cm/360 means faster turning.</p></details>
+    <details class="faq-item"><summary>لماذا يبدو الإحساس مختلفاً قليلاً بعد التحويل؟</summary><p>The 360° distance matches exactly, but field of view differs between games, so small aim adjustments can feel different. Give it a few sessions.</p></details>
+  </div>
+
+  <div class="section related-section">
+    <h2 class="related-title">أدوات ألعاب أخرى</h2>
+    <div class="related-grid">
+      <a href="/ar/mouse-test">اختبار الفأرة: CPS والاستجابة ومعدل الاستطلاع<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="/ar/controller-tester">اختبار يد التحكم<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="/ar/fancy-name-generator">مولّد أسماء ألعاب مزخرفة<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h2 class="fc-title">أدوات مجانية</h2>
+        <a href="/compress-image">ضاغط الصور</a>
+        <a href="/word-counter">عدّاد الكلمات</a>
+        <a href="/ar/clean-text">تنظيف النص</a>
+        <a href="/ar/json-formatter">منسّق JSON</a>
+        <a href="/ar/seo-slug-generator">مولّد رابط SEO</a>
+        <a href="/ar/case-converter">محول حالة الأحرف</a>
+      </div>
+      <div class="footer-col">
+        <h2 class="fc-title">أدوات أخرى</h2>
+        <a href="/ar/remove-duplicate-lines">إزالة الأسطر المكررة</a>
+        <a href="/ar/sort-lines">ترتيب الأسطر</a>
+        <a href="/ar/base64-encode-decode">ترميز/فك Base64</a>
+        <a href="/ar/url-encode-decode">ترميز/فك URL</a>
+        <a href="/ar/timestamp-converter">محول الطابع الزمني</a>
+        <a href="/ar/password-generator">مولّد كلمات المرور</a>
+        <a href="/ar/batch-image-compressor">ضاغط الصور بالجملة (Pro)</a>
+        <a href="/ar/controller-tester">اختبار يد التحكم</a>
+        <a href="/ar/mouse-test">اختبار الفأرة</a>
+        <a href="/ar/sensitivity-converter">محول الحساسية</a>
+        <a href="/ar/fancy-name-generator">مولّد الأسماء المزخرفة</a>
+        <a href="/qr-code-generator">مولّد رمز QR</a>
+        <a href="/ar/utm-builder">منشئ UTM</a>
+        <a href="/social-image-resizer">تغيير حجم صور السوشيال</a>
+        <a href="/ar/meta-tag-preview">معاينة البحث والسوشيال</a>
+        <a href="/ar/color-palette-extractor">لوحة ألوان العلامة</a>
+        <a href="/ar/regex-tester">مختبر Regex</a>
+        <a href="/ar/diff-checker">مقارن الفروق</a>
+        <a href="/ar/jwt-decoder">فك تشفير JWT</a>
+        <a href="/ar/cron-explainer">شارح Cron</a>
+        <a href="/ai-clip-maker">صانع مقاطع بالذكاء الاصطناعي</a>
+        <a href="/video-templates">قوالب فيديو</a>
+        <a href="/horizontal-to-vertical-video">فيديو أفقي إلى عمودي</a>
+        <a href="/remove-silence-from-video">إزالة الصمت</a>
+        <a href="/youtube-thumbnail-maker">صانع صور يوتيوب المصغرة</a>
+        <a href="/add-subtitles-to-video">ترجمة تلقائية</a>
+        <a href="/creator-studio">استوديو صانع المحتوى</a>
+        <a href="/animated-captions">تعليقات متحركة</a>
+        <a href="/glass-slides">شرائح زجاجية</a>
+        <a href="/motion-titles">عناوين متحركة</a>
+        <a href="/paper-animation">استوديو الحركة الورقية</a>
+        <a href="/image-to-text">الصورة إلى نص</a>
+        <a href="/cv-builder">منشئ السيرة الذاتية</a>
+        <a href="/ar/saudi-salary-calculator">حاسبة الراتب السعودي</a>
+        <a href="/unit-converter">محول الوحدات</a>
+        <a href="/ramadan-countdown">عدّاد رمضان</a>
+        <a href="/zakat-al-fitr-calculator">حاسبة زكاة الفطر</a>
+        <a href="/gpa-calculator">حاسبة المعدل التراكمي</a>
+        <a href="/ar/weighted-grade-calculator">حاسبة الدرجة الموزونة</a>
+        <a href="/prayer-times">مواقيت الصلاة</a>
+        <a href="/days-between-dates">الأيام بين تاريخين</a>
+        <a href="/loan-calculator">حاسبة القروض</a>
+        <a href="/bmi-calculator">حاسبة مؤشر كتلة الجسم</a>
+        <a href="/ar/pregnancy-due-date-calculator">حاسبة موعد الولادة</a>
+        <a href="/compress-image-to-kb">ضغط الصورة إلى كيلوبايت</a>
+        <a href="/percentage-calculator">حاسبة النسبة المئوية</a>
+        <a href="/image-converter">محول الصور</a>
+      </div>
+      <div class="footer-col">
+        <h2 class="fc-title">الشركة</h2>
+        <a href="/ar">الرئيسية</a>
+        <a href="/privacy">الخصوصية</a>
+        <a href="/ar/terms">الشروط</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year></span> QuickTiny</span>
+      <span>بدون تسجيل · يعمل في المتصفح · يحترم الخصوصية</span>
+      <a href="https://tools.launchllama.co?utm_source=badge&utm_medium=referral" target="_blank" rel="noopener noreferrer">
+        <img src="https://tools.launchllama.co/featured-badge-white.jpg?v=5" loading="lazy" decoding="async"
+          alt="As seen on Launch Llama Newsletter"
+          width="200" height="52" />
+      </a>
+    </div>
+  </div>
+</footer>
+<script src="/site.js"></script>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); }; window.va("beforeSend", function (e) { try { if (localStorage.getItem("va-disable")) return null; } catch (x) {} return e; });</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"QuickTiny Sensitivity Converter","url":"https://quicktinyv2.vercel.app/ar/sensitivity-converter","description":"حوّل حساسية فأرتك بين Valorant وCS2 وApex Legends وOverwatch 2 وCall of Duty مع الحفاظ على نفس التصويب.","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://quicktinyv2.vercel.app/"},{"@type":"ListItem","position":2,"name":"Sensitivity Converter","item":"https://quicktinyv2.vercel.app/ar/sensitivity-converter"}]}</script>
+</body>
+</html>
