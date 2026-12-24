@@ -1274,3 +1274,66 @@
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button,.btn');if(!b)return;var t=(b.textContent||'').toLowerCase();if(/copy|نسخ/.test(t)){var st=document.querySelector('.qt-toast-stack')||Object.assign(document.createElement('div'),{className:'qt-toast-stack'});document.body.appendChild(st);var d=document.createElement('div');d.className='qt-toast';d.textContent=document.documentElement.lang==='ar'?'✓ تم النسخ':'✓ Copied';st.appendChild(d);setTimeout(function(){d.remove()},2600);}});
 if(!reduced&&matchMedia('(pointer:fine)').matches){document.addEventListener('pointermove',function(e){var b=e.target.closest&&e.target.closest('.btn-primary,.buy-btn,.btn-cta');if(!b)return;var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.06)+'px,'+((e.clientY-r.top-r.height/2)*.12)+'px)';b.addEventListener('pointerleave',function(){b.style.transform=''},{once:true});});}
 }catch(e){}})();
+
+/* ===== Premium details 2026-12-24 (reel DhGSxM9FcfV) — guarded, additive ===== */
+(function(){try{
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var ar=(document.documentElement.lang||'').indexOf('ar')===0;
+/* 1. Shimmer skeletons: brief placeholder in empty result/stat slots only */
+try{document.querySelectorAll('[data-qt-skeleton]').forEach(function(el){
+ if(el.textContent.trim())return;el.classList.add('qt-skel');
+ setTimeout(function(){el.classList.remove('qt-skel')},1400);});}catch(e){}
+/* 2. Form fields tick as valid while typing (never blocks input) */
+try{document.querySelectorAll('input[type=number],input[type=email],input[type=tel],input[type=text],select').forEach(function(inp){
+ if(inp.closest('nav,header,[role=search]')||inp.type==='search')return;
+ var wrap=document.createElement('span');wrap.className='qt-field-wrap';
+ inp.parentNode.insertBefore(wrap,inp);wrap.appendChild(inp);
+ var tick=document.createElement('span');tick.className='qt-field-tick';tick.textContent='✓';tick.setAttribute('aria-hidden','true');wrap.appendChild(tick);
+ function check(){var v=(inp.value||'').trim();var ok=false;
+  if(inp.type==='number')ok=v!==''&&isFinite(Number(v));
+  else if(inp.type==='email')ok=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
+  else ok=v.length>=2;
+  wrap.classList.toggle('qt-valid',ok);}
+ inp.addEventListener('input',check);inp.addEventListener('change',check);check();
+});}catch(e){}
+/* 3. Sliding tabs indicator */
+try{document.querySelectorAll('[role=tablist],.tabs,.qt-chip-row').forEach(function(list){
+ var ind=document.createElement('span');ind.className='qt-tab-ind';list.classList.add('qt-tabs');list.appendChild(ind);
+ function move(){var act=list.querySelector('[aria-selected=true],.active,.qt-chip[aria-pressed=true]');
+  if(!act){ind.style.width='0';return;}
+  ind.style.left=(act.offsetLeft)+'px';ind.style.width=act.offsetWidth+'px';}
+ list.addEventListener('click',function(){setTimeout(move,30)});
+ window.addEventListener('resize',move);setTimeout(move,60);
+});}catch(e){}
+/* 4. Count-up only for marked stats, never calculator results */
+try{if(!reduced&&'IntersectionObserver' in window){
+ var io=new IntersectionObserver(function(es){es.forEach(function(en){
+  if(!en.isIntersecting)return;io.unobserve(en.target);
+  var el=en.target,end=parseFloat(el.getAttribute('data-qt-countup'));if(!isFinite(end))return;
+  var t0=performance.now(),dur=900;
+  (function step(t){var p=Math.min(1,(t-t0)/dur);var v=end*(1-Math.pow(1-p,3));
+   el.textContent=Math.round(v).toLocaleString(ar?'ar-EG':'en-US');
+   if(p<1)requestAnimationFrame(step);})(t0);
+ });},{threshold:.4});
+ document.querySelectorAll('[data-qt-countup]').forEach(function(el){io.observe(el)});
+}}catch(e){}
+/* 5. Copy/send buttons turn to tick, then restore */
+try{document.addEventListener('click',function(e){
+ var b=e.target.closest&&e.target.closest('button,.btn,a.btn');if(!b||b.dataset.qtTicking)return;
+ var t=(b.textContent||'').trim();
+ if(!/copy|send|share|نسخ|إرسال|ارسل|مشاركة|شارك/i.test(t))return;
+ b.dataset.qtTicking='1';var old=b.innerHTML;
+ setTimeout(function(){b.classList.add('qt-ticked');b.innerHTML='✓ '+(ar?'تم':'Done');
+  setTimeout(function(){b.innerHTML=old;b.classList.remove('qt-ticked');delete b.dataset.qtTicking;},1600);},60);
+});}catch(e){}
+/* 6. Sections rise on scroll (skip tool panels/results to avoid layout risk) */
+try{if(!reduced&&'IntersectionObserver' in window){
+ var io2=new IntersectionObserver(function(es){es.forEach(function(en){
+  if(en.isIntersecting){en.target.classList.add('qt-risen');io2.unobserve(en.target);}
+ });},{threshold:.08});
+ document.querySelectorAll('main section,main .qt-cross,.faq-item').forEach(function(el){
+  if(el.closest('.tool-panel,.card.result,form'))return;
+  var r=el.getBoundingClientRect();if(r.top<innerHeight)return;
+  el.classList.add('qt-rise');io2.observe(el);});
+}}catch(e){}
+}catch(e){}})();
