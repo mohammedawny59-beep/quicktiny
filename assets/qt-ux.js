@@ -1337,3 +1337,54 @@ try{if(!reduced&&'IntersectionObserver' in window){
   el.classList.add('qt-rise');io2.observe(el);});
 }}catch(e){}
 }catch(e){}})();
+
+/* UX laws audit (DesB64aB4kM): Von Restorff, goal gradient, Postel,
+   progressive disclosure, peak-end. Jakob/Miller/recognition already in
+   base layer (familiar nav, chunked categories, recent+favorites). */
+(function(){try{
+var ar=(document.documentElement.lang||'').indexOf('ar')===0;
+/* Von Restorff: one coral standout per screen, demote extras */
+try{var corals=[].slice.call(document.querySelectorAll('.btn-cta,.buy-btn,.paywall-btn'));
+ corals.slice(1).forEach(function(b){b.classList.add('qt-coral-demote')});}catch(e){}
+/* Goal gradient: completion progress in visa/adpack/tool forms */
+try{if(/visa|ad-pack|tools\//.test(location.pathname)){
+ var form=document.querySelector('form,.tool-panel,main');
+ var inputs=form?[].slice.call(form.querySelectorAll('input,select,textarea')).filter(function(i){return i.type!=='hidden'&&i.type!=='submit'}):[];
+ if(inputs.length>=3&&form){var bar=document.createElement('div');bar.className='qt-progress';bar.setAttribute('aria-hidden','true');
+  bar.innerHTML='<i></i>';form.insertBefore(bar,form.firstChild);
+  var fill=bar.firstChild;
+  function upd(){var done=inputs.filter(function(i){return (i.value||'').trim()!==''}).length;
+   fill.style.width=Math.round(done/inputs.length*100)+'%';}
+  inputs.forEach(function(i){i.addEventListener('input',upd);i.addEventListener('change',upd)});upd();}
+}}catch(e){}
+/* Postel: forgiving inputs — Arabic-Indic digits, commas, spaces */
+try{document.addEventListener('change',function(e){var i=e.target;
+ if(!i||!i.value||(i.type!=='number'&&i.type!=='text'&&i.type!=='tel'))return;
+ var v=i.value.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)})
+   .replace(/[٬,](?=\d{3}\b)/g,'').trim();
+ if(i.type==='number')v=v.replace(',','.');
+ if(v!==i.value){i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}));}
+});}catch(e){}
+/* Progressive disclosure: collapse advanced sections */
+try{document.querySelectorAll('h2,h3,summary,legend').forEach(function(h){
+ if(!/advanced|more options|خيارات متقدمة|متقدم/i.test(h.textContent||''))return;
+ var sec=h.closest('section,fieldset,div');if(!sec||sec.dataset.qtAdv)return;sec.dataset.qtAdv='1';
+ var kids=[].slice.call(sec.children).filter(function(c){return c!==h});
+ if(!kids.length)return;
+ var btn=document.createElement('button');btn.type='button';btn.className='qt-adv-toggle';
+ btn.textContent=(ar?'إظهار الخيارات المتقدمة ▾':'Show advanced options ▾');
+ kids.forEach(function(k){k.style.display='none'});
+ h.insertAdjacentElement('afterend',btn);
+ btn.addEventListener('click',function(){var open=btn.dataset.open==='1';
+  kids.forEach(function(k){k.style.display=open?'none':''});
+  btn.dataset.open=open?'':'1';
+  btn.textContent=open?(ar?'إظهار الخيارات المتقدمة ▾':'Show advanced options ▾'):(ar?'إخفاء ▴':'Hide ▴');});
+});}catch(e){}
+/* Peak-end: success moment pulse on result after calculate */
+try{document.addEventListener('click',function(e){
+ var b=e.target.closest&&e.target.closest('button,.btn');if(!b)return;
+ if(!/calculate|calc|احسب|حساب/i.test(b.textContent||''))return;
+ setTimeout(function(){var r=document.querySelector('.card.result,.result,[class*=result]');
+  if(r){r.classList.remove('qt-peak');void r.offsetWidth;r.classList.add('qt-peak');}},120);
+});}catch(e){}
+}catch(e){}})();
