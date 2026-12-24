@@ -138,4 +138,16 @@
       window.dataLayer.push({ event: "share_click", tool: detail.tool, channel: detail.channel });
     }
   });
+
+  /* ---- visa checker events (event name + destination only) ---- */
+  document.addEventListener("qt:visa-event", function (event) {
+    var detail = event && event.detail;
+    if (!detail || typeof detail.name !== "string") return;
+    var allowed = ["visa_checker_start", "visa_checker_complete", "paywall_click"];
+    if (allowed.indexOf(detail.name) === -1) return;
+    var dest = typeof detail.destination === "string" ? detail.destination : "";
+    try { window.va("event", { name: detail.name, data: { destination: dest } }); } catch (x) {}
+    if (typeof window.gtag === "function") window.gtag("event", detail.name, { destination: dest });
+    else if (window.dataLayer) window.dataLayer.push({ event: detail.name, destination: dest });
+  });
 })();
