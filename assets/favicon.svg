@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="t">
+<title id="t">QuickTiny</title>
+<rect width="64" height="64" rx="14" fill="#17141F"/>
+<g transform="translate(3 2) scale(0.62)"><circle cx="44" cy="44" r="32" fill="none" stroke="#F7F7F2" stroke-width="16"/><polygon points="58,56 80,56 66,70 88,70 54,92 62,76 50,76" fill="#D8FF3E"/></g>
+</svg>

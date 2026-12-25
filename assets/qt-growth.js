@@ -6,7 +6,7 @@
 function track(tool,channel){document.dispatchEvent(new CustomEvent("qt:share-click",{detail:{tool:tool,channel:channel}}));
  if(window.gtag)gtag("event","share_click",{tool:tool,channel:channel});}
 function btn(label){var b=document.createElement("button");b.type="button";b.className="qt-share-btn";b.textContent=label;
- b.style.cssText="min-height:48px;padding:10px 18px;border-radius:999px;border:2px solid #047857;background:#fff;color:#064e3b;font-weight:800;cursor:pointer;margin:6px 4px";return b;}
+ b.style.cssText="min-height:48px;padding:10px 18px;border-radius:999px;border:2px solid #17141F;background:#fff;color:#064e3b;font-weight:800;cursor:pointer;margin:6px 4px";return b;}
 /* --- Visa checker: shareable readiness card --- */
 var vcOut=document.getElementById("vcOut");
 if(vcOut){
@@ -18,17 +18,17 @@ if(vcOut){
  new MutationObserver(function(){if(/%/.test(vcOut.textContent))row.style.display="block";}).observe(vcOut,{childList:true,subtree:true});
  dl.onclick=function(){track("visa-file-checker","png-card");
   var cv=document.createElement("canvas");cv.width=1080;cv.height=1350;var x=cv.getContext("2d");
-  x.fillStyle="#EFFAF3";x.fillRect(0,0,1080,1350);x.fillStyle="#D7F4E5";x.beginPath();x.arc(950,90,300,0,7);x.fill();
-  x.direction="rtl";x.textAlign="right";x.fillStyle="#06392C";x.font="900 54px sans-serif";x.fillText("QuickTiny",1000,110);
-  x.fillStyle="#FF7A59";x.fillRect(880,132,120,10);
-  x.fillStyle="#0B2B21";x.font="800 58px sans-serif";x.fillText("جاهزية ملف الفيزا",1000,260);
-  x.fillStyle="#06392C";x.beginPath();x.roundRect(80,330,920,420,44);x.fill();
-  x.fillStyle="#A7E8C8";x.font="700 38px sans-serif";x.fillText("نتيجة فحصي",940,440);
+  x.fillStyle="#F7F7F2";x.fillRect(0,0,1080,1350);x.fillStyle="#E9E9E0";x.beginPath();x.arc(950,90,300,0,7);x.fill();
+  x.direction="rtl";x.textAlign="right";x.fillStyle="#17141F";x.font="900 54px sans-serif";x.fillText("QuickTiny",1000,110);
+  x.fillStyle="#D8FF3E";x.fillRect(880,132,120,10);
+  x.fillStyle="#17141F";x.font="800 58px sans-serif";x.fillText("جاهزية ملف الفيزا",1000,260);
+  x.fillStyle="#17141F";x.beginPath();x.roundRect(80,330,920,420,44);x.fill();
+  x.fillStyle="#E9FF9E";x.font="700 38px sans-serif";x.fillText("نتيجة فحصي",940,440);
   x.fillStyle="#fff";x.font="900 170px sans-serif";x.fillText(scoreText()||"—",940,640);
-  x.fillStyle="#4C6E60";x.font="400 36px sans-serif";
+  x.fillStyle="#5C5866";x.font="400 36px sans-serif";
   x.fillText("افحص ملفك مجانًا قبل ما تدفع للمكتب",1000,860);
   x.fillText("شنغن · بريطانيا · أمريكا — للمقيمين في الخليج",1000,930);
-  x.direction="ltr";x.textAlign="left";x.fillStyle="#047857";x.font="700 32px sans-serif";
+  x.direction="ltr";x.textAlign="left";x.fillStyle="#17141F";x.font="700 32px sans-serif";
   x.fillText("quicktinyv2.vercel.app/ar/tools/visa-file-checker",80,1280);
   cv.toBlob(function(b){if(!b)return;var a=document.createElement("a");a.href=URL.createObjectURL(b);
    a.download="quicktiny-visa-readiness.png";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},4000);},"image/png");};
@@ -42,7 +42,7 @@ if(vcOut){
 /* --- Ad Pack: WhatsApp share row (free watermark carries the site URL) --- */
 if(/ad-pack-studio/.test(location.pathname)){
  var main=document.querySelector("main")||document.body;
- var box=document.createElement("section");box.style.cssText="max-width:1100px;margin:18px auto;padding:18px;border:2px solid #A7E8C8;border-radius:26px;background:#EFFAF3;color:#06392C";
+ var box=document.createElement("section");box.style.cssText="max-width:1100px;margin:18px auto;padding:18px;border:2px solid #E9FF9E;border-radius:26px;background:#F7F7F2;color:#17141F";
  box.innerHTML="<h2 style='margin:0 0 8px'>تعرف بائع يحتاج إعلان جاهز؟</h2><p style='margin:0 0 10px'>ابعث له الأداة مجانًا — صورة منتج واحدة تتحول لحملة إعلانية كاملة من المتصفح.</p>";
  var wa2=btn("مشاركة واتساب"),cp2=btn("نسخ رابط الأداة");
  wa2.onclick=function(){track("ad-pack-studio","whatsapp");
