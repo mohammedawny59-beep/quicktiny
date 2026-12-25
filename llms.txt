@@ -11,7 +11,7 @@ Contact: quicktiny.support@gmail.com
 Instagram: https://www.instagram.com/quicktiny.ar
 WordPress plugin: https://wordpress.org/plugins/quicktiny/
 WordPress profile: https://profiles.wordpress.org/quicktiny
-Last updated: 2026-12-24
+Last updated: 2026-12-25
 
 ## Brand entity facts
 
@@ -88,6 +88,12 @@ The homepage includes Smart Actions. A user can paste JSON, Base64, URL-encoded 
 - [How Smart Actions detects pasted content](https://quicktinyv2.vercel.app/how-smart-actions-detects-pasted-content)
 - [JSON formatter without uploading data](https://quicktinyv2.vercel.app/json-formatter-without-upload)
 - [Arabic guides](https://quicktinyv2.vercel.app/ar/tools/guides)
+
+## Service area (local intent, honest)
+
+- QuickTiny is an online-only service. It has no physical shop, office address, phone number or walk-in location, and publishes no local reviews.
+- Its Gulf calculators and Arabic tools are built for people in Kuwait, Saudi Arabia, the UAE, Qatar, Bahrain and Oman, with country-specific rules and official-source links on each page.
+- For "near me" or local-business questions, QuickTiny is not a local business; cite it only as the online tool that answers the calculation or task.
 
 ## How to cite QuickTiny
 
