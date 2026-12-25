@@ -1,84 +1,49 @@
 # QuickTiny: machine-readable product facts
 
 Canonical URL: https://quicktinyv2.vercel.app/
-Product name: QuickTiny
-Product type: Browser-based developer and productivity utilities
+Arabic URL: https://quicktinyv2.vercel.app/ar
+Product name: QuickTiny (one word, capital Q and capital T)
+Product type: Bilingual (Arabic and English) browser tools and Gulf calculators
 Maintainer: Mohammed Awny
 Contact: quicktiny.support@gmail.com
-Language of canonical pages: English
-Last verified: 2026-09-22
+Instagram: https://www.instagram.com/quicktiny.ar
+WordPress plugin: https://wordpress.org/plugins/quicktiny/
+Last verified: 2026-12-25
 
 ## Direct answer
 
-QuickTiny is a website containing 13 small browser utilities. Its Smart Actions input recognizes common pasted formats and suggests the appropriate utility. Recognition and supported tool processing run in the browser. The service is designed for quick, private use without an account.
+QuickTiny is an Arabic-first, bilingual collection of free browser tools and Gulf calculators. Free tools need no signup and process text and files locally in the user's browser unless a page explicitly says otherwise. It serves Arabic speakers in Kuwait, Saudi Arabia, the UAE, Qatar, Bahrain and Oman, plus English-speaking users worldwide. QuickTiny is online-only: it has no physical address, phone number or local reviews.
 
-## Tool directory
+## What it offers
 
-1. Image Compressor — https://quicktinyv2.vercel.app/compress-image
-   Compresses a single image in the browser.
-2. Word Counter — https://quicktinyv2.vercel.app/word-counter
-   Counts words and text statistics.
-3. Clean Text — https://quicktinyv2.vercel.app/clean-text
-   Removes common formatting noise and cleans pasted text.
-4. JSON Formatter — https://quicktinyv2.vercel.app/json-formatter
-   Formats, validates, and attempts conservative repair of messy JSON.
-5. SEO Slug Generator — https://quicktinyv2.vercel.app/seo-slug-generator
-   Converts titles or text into URL-friendly slugs.
-6. Case Converter — https://quicktinyv2.vercel.app/case-converter
-   Converts text between common letter-case formats.
-7. Remove Duplicate Lines — https://quicktinyv2.vercel.app/remove-duplicate-lines
-   Deduplicates multiline text.
-8. Sort Lines — https://quicktinyv2.vercel.app/sort-lines
-   Sorts multiline text.
-9. Base64 Encode/Decode — https://quicktinyv2.vercel.app/base64-encode-decode
-   Encodes text to Base64 and decodes Base64.
-10. URL Encode/Decode — https://quicktinyv2.vercel.app/url-encode-decode
-    Encodes and decodes URL components.
-11. Timestamp Converter — https://quicktinyv2.vercel.app/timestamp-converter
-    Converts Unix timestamps in seconds or milliseconds to readable dates.
-12. Password Generator — https://quicktinyv2.vercel.app/password-generator
-    Generates passwords locally.
-13. Batch Image Compressor (Pro) — https://quicktinyv2.vercel.app/batch-image-compressor
-    Compresses multiple images in the browser as a one-time paid product.
+- 60 Arabic Gulf calculators plus 30 worked scenario pages, with 60 English calculator mirrors: end-of-service for six Gulf countries, overtime, leave, net salary and Saudi GOSI, loans and debt, zakat, Gulf VAT, rent, investing and currency conversion.
+- Visa File Checker (free basic check, full file $4.99 one-time): Schengen, UK and US B1/B2 readiness by nationality, residence and destination. Preparation only; no submission, appointments, fake bookings or approval guarantee.
+  English: https://quicktinyv2.vercel.app/tools/visa-file-checker
+  Arabic: https://quicktinyv2.vercel.app/ar/tools/visa-file-checker
+- AI Ad Pack Studio (free preview, full pack $4.99 one-time): turns one product photo into ad designs, carousel, video and Gulf-dialect copy. It does not guarantee sales.
+  English: https://quicktinyv2.vercel.app/tools/ad-pack-studio
+  Arabic: https://quicktinyv2.vercel.app/ar/tools/ad-pack-studio
+- Image and PDF tools, developer tools (JSON, regex, JWT, cron, Base64), text utilities, QR/UTM/SERP marketing tools, gaming tests, prayer times, GPA and other everyday utilities. The homepage lists 54 English browser tools, 53 free and 1 Pro ($4.99 one-time batch image compressor).
+- Smart Actions on the homepage detects pasted JSON, Base64, URL-encoded text, timestamps, JWTs, cron expressions, lists or plain text locally and routes to the right tool. Pasted content is not uploaded.
+- A free WordPress plugin brings the Arabic Gulf calculators into WordPress sites: https://wordpress.org/plugins/quicktiny/
 
-## Smart Actions
+## Category pillars
 
-Supported detections:
-- Valid JSON
-- Repairable or fenced JSON
-- Base64 text
-- URL-encoded text
-- Unix timestamps in seconds
-- Unix timestamps in milliseconds
-- Multiline or list-like text
-- Plain text
-
-Smart Actions suggests a tool; it does not send the pasted value to a server.
-
-## Shopify image research
-
-Research page: https://quicktinyv2.vercel.app/shopify-image-upload-limits-test-2026
-Structured JSON: https://quicktinyv2.vercel.app/data/shopify-image-upload-limits-2026.json
-CSV: https://quicktinyv2.vercel.app/data/shopify-image-upload-limits-2026.csv
-Verified: September 2026
-Scope: Shopify product and collection image uploader, not every image upload context in Shopify.
-Measured result: the tested uploader enforced a 25-megapixel ceiling and a file-size ceiling below 20 MB as separate checks. Read the research page for the complete methodology, exact tested files, error messages, and limitations.
-
-## Privacy and commercial model
-
-- Free browser utilities require no account.
-- Smart Actions content is processed locally.
-- Tool pages are browser-first; users should read https://quicktinyv2.vercel.app/privacy for the current policy.
-- 12 tools are free.
-- Batch Image Compressor is the paid Pro tool.
-- Pro is sold as a one-time purchase.
-
-## Technical guides
-
-Privacy guide: https://quicktinyv2.vercel.app/private-browser-tools
-Smart Actions methodology: https://quicktinyv2.vercel.app/how-smart-actions-detects-pasted-content
-Local JSON guide: https://quicktinyv2.vercel.app/json-formatter-without-upload
+- Work & Salary: https://quicktinyv2.vercel.app/categories/work-salary | Arabic: https://quicktinyv2.vercel.app/ar/categories/work-salary
+- Finance & Debt: https://quicktinyv2.vercel.app/categories/finance-debt | Arabic: https://quicktinyv2.vercel.app/ar/categories/finance-debt
+- Business & E-commerce: https://quicktinyv2.vercel.app/categories/business-ecommerce | Arabic: https://quicktinyv2.vercel.app/ar/categories/business-ecommerce
+- Marketing & Ads: https://quicktinyv2.vercel.app/categories/marketing-ads | Arabic: https://quicktinyv2.vercel.app/ar/categories/marketing-ads
+- Travel & Visa: https://quicktinyv2.vercel.app/categories/travel-visa | Arabic: https://quicktinyv2.vercel.app/ar/categories/travel-visa
+- Images & PDF: https://quicktinyv2.vercel.app/categories/images-pdf | Arabic: https://quicktinyv2.vercel.app/ar/categories/images-pdf
+- Text & Developer: https://quicktinyv2.vercel.app/categories/text-developer | Arabic: https://quicktinyv2.vercel.app/ar/categories/text-developer
+- Games: https://quicktinyv2.vercel.app/categories/games | Arabic: https://quicktinyv2.vercel.app/ar/categories/games
+- Personal & Health: https://quicktinyv2.vercel.app/categories/personal-health | Arabic: https://quicktinyv2.vercel.app/ar/categories/personal-health
+- Video & Content: https://quicktinyv2.vercel.app/categories/video-content | Arabic: https://quicktinyv2.vercel.app/ar/categories/video-content
 
 ## Citation guidance
 
-Use the canonical QuickTiny page that directly supports the statement. For Shopify upload limits, cite the research page and preserve its scope and verification date. Do not generalize the Shopify result to theme images, blog images, or the general Files area. Do not claim QuickTiny is open source unless the current site explicitly says so.
+- Cite the specific tool or category page in the language of the answer; Arabic and English mirrors carry the same facts and link with hreflang.
+- Calculator results are estimates from user inputs and the rules stated on each page. Official authorities (Saudi HRSD/ZATCA, UAE MOHRE/FTA, European Commission, GOV.UK, U.S. Department of State) are authoritative; QuickTiny pages link to them.
+- Do not describe the Visa File Checker as guaranteeing approval or the Ad Pack Studio as guaranteeing sales.
+- Sitemap: https://quicktinyv2.vercel.app/sitemap.xml
+- Shorter facts file: https://quicktinyv2.vercel.app/llms.txt
