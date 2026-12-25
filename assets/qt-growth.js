@@ -6,7 +6,7 @@
 function track(tool,channel){document.dispatchEvent(new CustomEvent("qt:share-click",{detail:{tool:tool,channel:channel}}));
  if(window.gtag)gtag("event","share_click",{tool:tool,channel:channel});}
 function btn(label){var b=document.createElement("button");b.type="button";b.className="qt-share-btn";b.textContent=label;
- b.style.cssText="min-height:48px;padding:10px 18px;border-radius:999px;border:2px solid #17141F;background:#fff;color:#064e3b;font-weight:800;cursor:pointer;margin:6px 4px";return b;}
+ b.style.cssText="min-height:48px;padding:10px 18px;border-radius:999px;border:2px solid #17141F;background:#fff;color:#17141F;font-weight:800;cursor:pointer;margin:6px 4px";return b;}
 /* --- Visa checker: shareable readiness card --- */
 var vcOut=document.getElementById("vcOut");
 if(vcOut){

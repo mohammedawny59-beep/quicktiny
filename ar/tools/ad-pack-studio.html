@@ -1,75 +1,75 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI Ad Pack Studio | حوّل صورة منتجك إلى حملة إعلانية جاهزة | QuickTiny</title>
 <meta name="description" content="ارفع صورة منتجك: إزالة خلفية بالذكاء الاصطناعي داخل متصفحك، و١٦ مشهدًا فاخرًا، وثلاثة محركات فصل AI، وتكبير Real-ESRGAN، وعمق ثلاثي الأبعاد بفيديو بارالاكس، وكاروسيل، ونصوص بلهجتك، وفيديو MP4 بموسيقى — كلها مفتوحة المصدر وتعمل على جهازك. معاينة مجانية، والحزمة الكاملة بـ4.99 دولار.">
-<meta property="og:type" content="website"><meta property="og:site_name" content="QuickTiny"><meta property="og:title" content="AI Ad Pack Studio — صورة منتج واحدة، حملة إعلانية كاملة"><meta property="og:description" content="إزالة خلفية AI ومشاهد فاخرة وتصاميم ونصوص وفيديو لمنتجك، من المتصفح وبدون رفع صورتك لأي خادم."><meta property="og:image" content="https://quicktinyv2.vercel.app/og-image.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/ad-pack-studio"><link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/tools/ad-pack-studio"><link rel="canonical" href="https://quicktinyv2.vercel.app/ar/tools/ad-pack-studio"><meta name="theme-color" content="#EFFAF3"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/quicktiny-app-icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="QuickTiny"><meta property="og:title" content="AI Ad Pack Studio — صورة منتج واحدة، حملة إعلانية كاملة"><meta property="og:description" content="إزالة خلفية AI ومشاهد فاخرة وتصاميم ونصوص وفيديو لمنتجك، من المتصفح وبدون رفع صورتك لأي خادم."><meta property="og:image" content="https://quicktinyv2.vercel.app/assets/og.svg"><meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/ad-pack-studio"><link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/tools/ad-pack-studio"><link rel="canonical" href="https://quicktinyv2.vercel.app/ar/tools/ad-pack-studio"><meta name="theme-color" content="#F7F7F2"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/quicktiny-app-icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/ar/tools/assets/style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"هل تُرفع صورة منتجي إلى خادم؟","acceptedAnswer":{"@type":"Answer","text":"لا. إزالة الخلفية بالذكاء الاصطناعي تتم داخل متصفحك بنموذج يُنزَّل مرة واحدة (~55 ميغابايت) ثم يُحفظ في ذاكرة المتصفح. صورتك لا تغادر جهازك."}},{"@type":"Question","name":"ما الذي أحصل عليه مجانًا؟","acceptedAnswer":{"@type":"Answer","text":"معاينة بعلامة مائية لثلاثة مقاسات على مشاهد احترافية، ونصوص إعلانية وهوگات وكابشن. الحزمة الكاملة بدون علامة مائية مع الفيديو بـ4.99 دولار."}},{"@type":"Question","name":"ما صيغة الفيديو؟","acceptedAnswer":{"@type":"Answer","text":"يُصدَّر الفيديو بصيغة WebM من المتصفح. معظم المنصات تقبله، وإذا طلبت منصتك MP4 حوّله بأي محول مجاني."}}]}</script>
 <style>
 .ap-grid{display:grid;gap:1rem}.ap-scenes{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.6rem}
-.ap-scene{border:2px solid #a7f3d0;background:#effaf3;color:#064e3b;border-radius:16px;padding:.7rem;cursor:pointer;font:inherit;font-weight:700}
-.ap-scene[aria-pressed="true"]{border-color:#059669;background:#d1fae5;box-shadow:0 4px 14px rgba(5,150,105,.25)}
-html[data-theme=dark] .ap-scene{background:#0b2e25;color:#d1fae5;border-color:#065f46}
-html[data-theme=dark] .ap-scene[aria-pressed="true"]{background:#064e3b;border-color:#34d399}
+.ap-scene{border:2px solid #F2FFC4;background:#F7F7F2;color:#17141F;border-radius:16px;padding:.7rem;cursor:pointer;font:inherit;font-weight:700}
+.ap-scene[aria-pressed="true"]{border-color:#2A2536;background:#E9E9E0;box-shadow:0 4px 14px rgba(5,150,105,.25)}
+html[data-theme=dark] .ap-scene{background:#17141F;color:#E9E9E0;border-color:#17141F}
+html[data-theme=dark] .ap-scene[aria-pressed="true"]{background:#17141F;border-color:#D8FF3E}
 .ap-previews{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;align-items:start}
-.ap-previews figure{margin:0}.ap-previews canvas{width:100%;height:auto;border-radius:18px;border:2px solid #059669;background:#111}
+.ap-previews figure{margin:0}.ap-previews canvas{width:100%;height:auto;border-radius:18px;border:2px solid #2A2536;background:#111}
 #apPort{cursor:grab;touch-action:none}#apPort:active{cursor:grabbing}
 .ap-previews figcaption{font-weight:700;margin:.4rem 0}
 .ap-out{white-space:pre-wrap;background:#f8fafc;color:#0f172a;border:1px solid #cbd5e1;border-radius:14px;padding:1rem;line-height:1.9}
 html[data-theme=dark] .ap-out{background:#0f172a;color:#f8fafc;border-color:#334155}
 .ap-note{background:#fff7ed;color:#7c2d12;border:1px solid #fdba74;padding:.8rem 1rem;border-radius:14px}
-.ap-good{background:#effaf3;color:#064e3b;padding:.8rem 1rem;border-radius:14px}
-html[data-theme=dark] .ap-good{background:#0b2e25;color:#d1fae5}
+.ap-good{background:#F7F7F2;color:#17141F;padding:.8rem 1rem;border-radius:14px}
+html[data-theme=dark] .ap-good{background:#17141F;color:#E9E9E0}
 .ap-row{display:flex;gap:.6rem;flex-wrap:wrap}.ap-row>*{flex:1;min-width:160px}
-.ap-pay{border:2px dashed #059669}
-#apVideo{width:min(320px,100%);border-radius:18px;border:2px solid #059669;background:#000}
+.ap-pay{border:2px dashed #2A2536}
+#apVideo{width:min(320px,100%);border-radius:18px;border:2px solid #2A2536;background:#000}
 .ap-prog{height:14px;border-radius:99px;background:#e2e8f0;overflow:hidden;margin:.5rem 0;display:none}
 html[data-theme=dark] .ap-prog{background:#1e293b}
-.ap-prog>div{height:100%;width:0;background:linear-gradient(90deg,#059669,#f5c451);border-radius:99px;transition:width .3s}
-.ap-status{font-weight:700;color:#064e3b;background:#effaf3;border-radius:12px;padding:.6rem .9rem;display:none}
-html[data-theme=dark] .ap-status{background:#0b2e25;color:#d1fae5}
+.ap-prog>div{height:100%;width:0;background:linear-gradient(90deg,#2A2536,#D8FF3E);border-radius:99px;transition:width .3s}
+.ap-status{font-weight:700;color:#17141F;background:#F7F7F2;border-radius:12px;padding:.6rem .9rem;display:none}
+html[data-theme=dark] .ap-status{background:#17141F;color:#E9E9E0}
 
-.ap-ba{position:relative;max-width:420px;margin:auto;border-radius:18px;overflow:hidden;border:2px solid #059669;background:#111}
+.ap-ba{position:relative;max-width:420px;margin:auto;border-radius:18px;overflow:hidden;border:2px solid #2A2536;background:#111}
 .ap-ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ap-ba canvas{position:relative;width:100%;height:auto;display:block}
 .ap-var{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem}
-.ap-var button{padding:0;border:2px solid #a7f3d0;border-radius:16px;overflow:hidden;background:#effaf3;cursor:pointer}
+.ap-var button{padding:0;border:2px solid #F2FFC4;border-radius:16px;overflow:hidden;background:#F7F7F2;cursor:pointer}
 .ap-var canvas{width:100%;height:auto;display:block}
-.ap-var span{display:block;font-weight:700;padding:.4rem;color:#064e3b}
-html[data-theme=dark] .ap-var span{color:#d1fae5}html[data-theme=dark] .ap-var button{background:#0b2e25;border-color:#065f46}
+.ap-var span{display:block;font-weight:700;padding:.4rem;color:#17141F}
+html[data-theme=dark] .ap-var span{color:#E9E9E0}html[data-theme=dark] .ap-var button{background:#17141F;border-color:#17141F}
 .ap-car{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.8rem}
-.ap-car figure{margin:0}.ap-car canvas{width:100%;height:auto;border-radius:16px;border:2px solid #059669;background:#111}
+.ap-car figure{margin:0}.ap-car canvas{width:100%;height:auto;border-radius:16px;border:2px solid #2A2536;background:#111}
 .ap-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem 1rem}
 input[type=color]{height:44px;padding:2px}
 
 /* QuickTiny conversion upgrades */
-.qtc-bundle{background:linear-gradient(135deg,#06392c,#047857);color:#ecfdf5;border-radius:26px;padding:22px;margin:0 0 1rem;box-shadow:0 14px 34px -18px rgba(6,57,44,.55)}
-.qtc-bundle h2{color:#fff;margin:.2rem 0}.qtc-bundle p{color:#d1fae5;margin:.4rem 0}
-.qtc-bundle .qtc-price{font-size:1.6rem;font-weight:800;color:#fde68a}.qtc-bundle s{color:#a7f3d0}
-.qtc-bundle-btn{display:inline-block;background:#f5c451;color:#3a2703;font-weight:800;padding:.8rem 1.5rem;border-radius:999px;text-decoration:none;margin-top:.5rem}
+.qtc-bundle{background:linear-gradient(135deg,#17141F,#17141F);color:#F7F7F2;border-radius:26px;padding:22px;margin:0 0 1rem;box-shadow:0 14px 34px -18px rgba(6,57,44,.55)}
+.qtc-bundle h2{color:#fff;margin:.2rem 0}.qtc-bundle p{color:#E9E9E0;margin:.4rem 0}
+.qtc-bundle .qtc-price{font-size:1.6rem;font-weight:800;color:#F2FFC4}.qtc-bundle s{color:#F2FFC4}
+.qtc-bundle-btn{display:inline-block;background:#D8FF3E;color:#3a2703;font-weight:800;padding:.8rem 1.5rem;border-radius:999px;text-decoration:none;margin-top:.5rem}
 .qtc-anchor{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;margin:1rem 0}
-.qtc-anchor div{border:1.5px solid #afdcc2;border-radius:18px;padding:14px;background:#effaf3;color:#0b2b21}
-.qtc-anchor b{display:block;font-size:1.25rem;color:#046c4e}
-html[data-theme=dark] .qtc-anchor div{background:#0b2e25;color:#ecfdf5;border-color:#065f46}
-html[data-theme=dark] .qtc-anchor b{color:#6ee7b7}
-.qtc-guarantee{border-inline-start:5px solid #047857;background:#effaf3;color:#064e3b;padding:.8rem 1rem;border-radius:14px;margin:1rem 0}
-html[data-theme=dark] .qtc-guarantee{background:#0b2e25;color:#d1fae5}
+.qtc-anchor div{border:1.5px solid #C9C9BE;border-radius:18px;padding:14px;background:#F7F7F2;color:#17141F}
+.qtc-anchor b{display:block;font-size:1.25rem;color:#17141F}
+html[data-theme=dark] .qtc-anchor div{background:#17141F;color:#F7F7F2;border-color:#17141F}
+html[data-theme=dark] .qtc-anchor b{color:#E9FF9E}
+.qtc-guarantee{border-inline-start:5px solid #17141F;background:#F7F7F2;color:#17141F;padding:.8rem 1rem;border-radius:14px;margin:1rem 0}
+html[data-theme=dark] .qtc-guarantee{background:#17141F;color:#E9E9E0}
 .qtc-ba{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1rem 0}
 .qtc-ba figure{margin:0;border-radius:18px;padding:16px;min-height:150px}
 .qtc-before{background:#f1f5f9;color:#334155;border:1.5px dashed #94a3b8}
-.qtc-after{background:linear-gradient(150deg,#06392c,#0e9f76);color:#ecfdf5}
-.qtc-ba figcaption{font-weight:800;margin-bottom:.5rem}.qtc-after figcaption{color:#fde68a}
+.qtc-after{background:linear-gradient(150deg,#17141F,#2A2536);color:#F7F7F2}
+.qtc-ba figcaption{font-weight:800;margin-bottom:.5rem}.qtc-after figcaption{color:#F2FFC4}
 .qtc-ba ul{margin:0;padding-inline-start:1.1rem}
 html[data-theme=dark] .qtc-before{background:#1e293b;color:#e2e8f0;border-color:#64748b}
 .qtc-share{display:flex;gap:.6rem;flex-wrap:wrap;margin:.8rem 0}
-.qtc-share a,.qtc-share button{flex:1;min-width:160px;text-align:center;font:inherit;font-weight:800;padding:.8rem 1rem;border-radius:999px;border:2px solid #047857;background:#047857;color:#fff;text-decoration:none;cursor:pointer}
+.qtc-share a,.qtc-share button{flex:1;min-width:160px;text-align:center;font:inherit;font-weight:800;padding:.8rem 1rem;border-radius:999px;border:2px solid #17141F;background:#17141F;color:#fff;text-decoration:none;cursor:pointer}
 .qtc-coupon{display:none;border:2px dashed #b45309;background:#fffbeb;color:#78350f;border-radius:14px;padding:.9rem 1rem;margin:.6rem 0}
-html[data-theme=dark] .qtc-coupon{background:#2a1d05;color:#fde68a;border-color:#f5c451}
+html[data-theme=dark] .qtc-coupon{background:#2a1d05;color:#F2FFC4;border-color:#D8FF3E}
 .qtc-coupon code{font-size:1.2rem;font-weight:800;letter-spacing:.08em}
 .qtc-sticky{display:none}
-@media(max-width:760px){.qtc-sticky{display:flex;gap:.6rem;align-items:center;position:fixed;inset-inline:10px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:60;background:#06392c;color:#ecfdf5;border-radius:999px;padding:.55rem .7rem .55rem 1rem;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}
-.qtc-sticky span{flex:1;font-weight:800;font-size:.92rem}.qtc-sticky b{color:#fde68a}
-.qtc-sticky a{background:#f5c451;color:#3a2703;font-weight:800;padding:.65rem 1.1rem;border-radius:999px;text-decoration:none;white-space:nowrap}
+@media(max-width:760px){.qtc-sticky{display:flex;gap:.6rem;align-items:center;position:fixed;inset-inline:10px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:60;background:#17141F;color:#F7F7F2;border-radius:999px;padding:.55rem .7rem .55rem 1rem;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}
+.qtc-sticky span{flex:1;font-weight:800;font-size:.92rem}.qtc-sticky b{color:#F2FFC4}
+.qtc-sticky a{background:#D8FF3E;color:#3a2703;font-weight:800;padding:.65rem 1.1rem;border-radius:999px;text-decoration:none;white-space:nowrap}
 body{padding-bottom:150px}.qtc-ba{grid-template-columns:1fr}}
 @media print{.qtc-sticky,.qtc-share{display:none!important}}
 </style><link rel="stylesheet" href="/assets/qt-unify.css"></head><body>
@@ -117,7 +117,7 @@ body{padding-bottom:150px}.qtc-ba{grid-template-columns:1fr}}
 </div>
 <h3>هوية متجرك</h3><div class="ap-ctl">
 <div><label for="apLogo">شعار المتجر</label><input id="apLogo" type="file" accept="image/*"></div>
-<div><label for="apBrandColor">لون الهوية</label><input id="apBrandColor" type="color" value="#059669"></div>
+<div><label for="apBrandColor">لون الهوية</label><input id="apBrandColor" type="color" value="#2A2536"></div>
 <div><label for="apStore">اسم المتجر</label><input id="apStore" type="text" placeholder="مثال: عطور الديرة" maxlength="40"></div>
 <div><label for="apWhats">رقم واتساب للطلب</label><input id="apWhats" type="tel" placeholder="965xxxxxxxx" maxlength="20"></div>
 <div><label for="apDialect">لهجة النصوص</label><select id="apDialect"><option value="kw" selected>كويتية</option><option value="sa">سعودية</option><option value="ae">إماراتية</option><option value="msa">فصحى</option></select></div>
@@ -129,7 +129,7 @@ body{padding-bottom:150px}.qtc-ba{grid-template-columns:1fr}}
 <button id="apDepth" type="button">حساب العمق ثلاثي الأبعاد Depth Anything</button></div>
 <div class="ap-row"><button id="apAutoTheme" type="button">ثيم تلقائي من ألوان منتجك</button>
 <button id="apParallax" type="button">معاينة فيديو بارالاكس 3D</button></div>
-<canvas id="apDepthView" width="270" height="338" style="display:none;width:min(270px,100%);border-radius:16px;border:2px solid #059669;margin-top:.6rem"></canvas>
+<canvas id="apDepthView" width="270" height="338" style="display:none;width:min(270px,100%);border-radius:16px;border:2px solid #2A2536;margin-top:.6rem"></canvas>
 <p class="hint">النماذج تُنزَّل مرة واحدة عند أول استخدام ثم تعمل من ذاكرة المتصفح. صورتك لا تغادر جهازك أبدًا.</p>
 </section>
 
@@ -166,12 +166,12 @@ body{padding-bottom:150px}.qtc-ba{grid-template-columns:1fr}}
 
 <section class="card" id="qtc-roi"><h2>احسبها: بيع واحد زيادة يغطي سعرها؟</h2><p class="hint">مثال افتراضي بأرقامك أنت — ليس وعدًا بمبيعات أو دخل. النتيجة تعتمد على منتجك وسعرك وتسويقك.</p><div class="ap-row"><label>سعر منتجك ($) <input id="roiPrice" type="number" min="0" step="0.5" value="25"></label><label>هامش ربحك ٪ <input id="roiMargin" type="number" min="0" max="100" step="1" value="40"></label><label>طلباتك شهريًا <input id="roiOrders" type="number" min="0" step="1" value="30"></label></div><div id="roiOut" class="qtc-guarantee" aria-live="polite"></div><p class="hint">مقارنة مرجعية: مصمم + مونتير لحملة منتج واحدة يكلّف غالبًا مئات الدولارات؛ الحزمة هنا $4.99 مرة واحدة. هذا توفير تكلفة محتمل، وليس ضمان ربح.</p></section>
 <section class="card"><h2>آراء المشترين</h2><p>لسّا ما عندنا آراء منشورة نعرضها هنا — وما راح نخترع آراء أو أرقام مبيعات. أول تقييمات حقيقية من مشترين عبر Payhip تظهر في هذا القسم. اشتريت وجرّبت؟ رأيك الصريح عبر Payhip يساعدنا نحسّن الأداة.</p></section>
-<section class="qtc-bundle" id="bundle-soon" aria-label="عرض الحزمة المزدوجة"><span class="qt-paid-badge">وفّر $1.99</span><h2>الأداتان معًا بـ <span class="qtc-price">$7.99</span> <s>$9.98</s></h2><p>فاحص ملف الفيزا + AI Ad Pack Studio في حزمة واحدة: جهّز ملف سفرك، وبع منتجك بتصاميم احترافية — دفعة واحدة، بدون اشتراك.</p><a class="qtc-bundle-btn" href="#bundle-soon" data-qtc="bundle" aria-disabled="true">الحزمة المزدوجة $7.99 — تُفتح قريبًا</a><p class="hint" style="color:#d1fae5">رابط شراء الحزمة يُفعَّل قريبًا على Payhip؛ حتى ذلك الحين كل أداة متاحة منفردة بـ $4.99 بالأسفل.</p></section><section class="card"><h2>قبل / بعد: من صورة جوال إلى حملة</h2><div class="qtc-ba"><figure class="qtc-before"><figcaption>قبل</figcaption><ul><li>صورة منتج على خلفية غرفة عادية</li><li>إضاءة ضعيفة وسعر غير واضح</li><li>منشور واحد بلا كاروسيل ولا فيديو</li><li>كابشن مرتجل بلا رسالة واتساب</li></ul></figure><figure class="qtc-after"><figcaption>بعد — مع QuickTiny</figcaption><ul><li>منتجك كاملًا على مشهد «عطور فاخرة» أو «رخام أبيض» أو «مجلس خليجي» من 16 مشهدًا</li><li>سعر وعنوان وهوية متجرك وواتساب على التصميم</li><li>3 مقاسات + كاروسيل 5 شرائح + فيديو 10 ثوانٍ بموسيقى</li><li>نصوص وهوگات بلهجتك ورسالة طلب جاهزة</li></ul></figure></div><p class="hint">جرّب بنفسك أعلى الصفحة: ارفع صورة منتجك وقارن قبل/بعد بالمؤشر في قسم «تصاميمك» — المعاينة مجانية وتحمل علامة «صُنع بـ QuickTiny»، والحزمة الكاملة بدون علامة وبدقة 1080.</p>
+<section class="qtc-bundle" id="bundle-soon" aria-label="عرض الحزمة المزدوجة"><span class="qt-paid-badge">وفّر $1.99</span><h2>الأداتان معًا بـ <span class="qtc-price">$7.99</span> <s>$9.98</s></h2><p>فاحص ملف الفيزا + AI Ad Pack Studio في حزمة واحدة: جهّز ملف سفرك، وبع منتجك بتصاميم احترافية — دفعة واحدة، بدون اشتراك.</p><a class="qtc-bundle-btn" href="#bundle-soon" data-qtc="bundle" aria-disabled="true">الحزمة المزدوجة $7.99 — تُفتح قريبًا</a><p class="hint" style="color:#E9E9E0">رابط شراء الحزمة يُفعَّل قريبًا على Payhip؛ حتى ذلك الحين كل أداة متاحة منفردة بـ $4.99 بالأسفل.</p></section><section class="card"><h2>قبل / بعد: من صورة جوال إلى حملة</h2><div class="qtc-ba"><figure class="qtc-before"><figcaption>قبل</figcaption><ul><li>صورة منتج على خلفية غرفة عادية</li><li>إضاءة ضعيفة وسعر غير واضح</li><li>منشور واحد بلا كاروسيل ولا فيديو</li><li>كابشن مرتجل بلا رسالة واتساب</li></ul></figure><figure class="qtc-after"><figcaption>بعد — مع QuickTiny</figcaption><ul><li>منتجك كاملًا على مشهد «عطور فاخرة» أو «رخام أبيض» أو «مجلس خليجي» من 16 مشهدًا</li><li>سعر وعنوان وهوية متجرك وواتساب على التصميم</li><li>3 مقاسات + كاروسيل 5 شرائح + فيديو 10 ثوانٍ بموسيقى</li><li>نصوص وهوگات بلهجتك ورسالة طلب جاهزة</li></ul></figure></div><p class="hint">جرّب بنفسك أعلى الصفحة: ارفع صورة منتجك وقارن قبل/بعد بالمؤشر في قسم «تصاميمك» — المعاينة مجانية وتحمل علامة «صُنع بـ QuickTiny»، والحزمة الكاملة بدون علامة وبدقة 1080.</p>
 <h3>قارن التكلفة بصراحة</h3><div class="qtc-anchor"><div>مصمم + مونتير لحملة منتج واحدة<b>مئات الدولارات غالبًا</b>حسب السوق وعدد التصاميم والفيديو</div><div>الحزمة الكاملة هنا<b>$4.99 مرة واحدة</b>كل المشاهد والمقاسات والكاروسيل والفيديو والنصوص، بدون اشتراك</div><div>تصوير منتج احترافي بجلسة<b>تكلفة إضافية منفصلة</b>هذه الأداة تستخدم صورتك الحقيقية كما هي</div></div>
 <div class="qtc-guarantee"><strong>ضمان صريح:</strong> إذا اشتريت ولم يعمل رمز الوصول أو لم تُفتح الحزمة الكاملة، راسلنا عبر Payhip وسنصلحه أو نعيد لك المبلغ عبر Payhip. جرّب المعاينة المجانية أولًا وتأكد أن النتيجة تناسب منتجك قبل الدفع.</div>
 <h3>شارك نتيجتك… وخذ كوبون الحزمة</h3><p>المعاينة المجانية تحمل علامة «صُنع بـ QuickTiny». شاركها مع صديق يحتاجها، وبعد المشاركة يظهر لك كود كوبون الحزمة المزدوجة.</p><div class="qtc-share"><a href="https://wa.me/?text=%D8%AD%D9%88%D9%91%D9%84%D8%AA%20%D8%B5%D9%88%D8%B1%D8%A9%20%D9%85%D9%86%D8%AA%D8%AC%D9%8A%20%D8%A5%D9%84%D9%89%20%D8%AA%D8%B5%D8%A7%D9%85%D9%8A%D9%85%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D9%8A%D8%A9%20%D9%85%D8%AC%D8%A7%D9%86%D9%8B%D8%A7%20%E2%80%94%20%D8%AC%D8%B1%D9%91%D8%A8%20%D8%A8%D9%86%D9%81%D8%B3%D9%83%D8%8C%20%D8%B5%D9%8F%D9%86%D8%B9%20%D8%A8%D9%80%20QuickTiny%20https%3A//quicktinyv2.vercel.app/ar/tools/ad-pack-studio" target="_blank" rel="noopener" data-qtc-share="whatsapp">مشاركة عبر واتساب</a><button type="button" data-qtc-share="copy" data-qtc-text="حوّلت صورة منتجي إلى تصاميم إعلانية مجانًا — جرّب بنفسك، صُنع بـ QuickTiny https://quicktinyv2.vercel.app/ar/tools/ad-pack-studio">نسخ رابط المشاركة</button></div><div class="qtc-coupon" data-qtc-coupon aria-live="polite">شكرًا للمشاركة! كود كوبون الحزمة: <code dir="ltr">SHAREBUNDLE</code><br>تنبيه صريح: الكوبون لم يُفعَّل بعد على Payhip — سيُنشئه صاحب الموقع قريبًا، فاحفظ الكود واستخدمه عند فتح رابط الحزمة $7.99. لا نعد بخصم قبل تفعيله فعليًا.</div></section><section class="card ap-pay"><h2>الحزمة الكاملة — $4.99 دفعة واحدة</h2>
 <p>دقة كاملة 1080 بدون علامة مائية، كل المشاهد الستة عشر وكل المقاسات، الكاروسيل، تصدير الفيديو بالموسيقى، وملف ZIP فيه التصاميم والنصوص ورسالة واتساب جاهزة. بدون اشتراك شهري.</p>
-<a id="apPay" href="https://payhip.com/b/E5Yea" target="_blank" rel="noopener" style="display:inline-block;padding:.8rem 1.6rem;border-radius:999px;background:#047857;color:#fff;font-weight:700;text-decoration:none">اشترِ الحزمة الكاملة — $4.99</a>
+<a id="apPay" href="https://payhip.com/b/E5Yea" target="_blank" rel="noopener" style="display:inline-block;padding:.8rem 1.6rem;border-radius:999px;background:#17141F;color:#fff;font-weight:700;text-decoration:none">اشترِ الحزمة الكاملة — $4.99</a>
 <div class="ap-row" style="margin-top:.8rem"><input id="apCode" type="text" placeholder="رمز الوصول بعد الشراء" autocomplete="off"><button id="apUnlock" type="button">فتح الحزمة</button></div>
 <div id="apPayMsg" aria-live="polite"></div></section>
 
@@ -190,24 +190,24 @@ function emit(name){document.dispatchEvent(new CustomEvent("qt:adpack-event",{de
 var img=null,scene="perfume",unlocked=false,started=false,cut=null,lastFile=null;
 var dragX=0,dragY=0;
 var scenes={
- perfume:{ar:"عطور فاخرة",photo:"perfume",ground:.776,accent:"#f5c451",ink:"#fff7e6",dark:true,warm:"rgba(245,180,70,"},
- darkoud:{ar:"عود داكن فاخر",photo:"darkoud",ground:.82,accent:"#f5c451",ink:"#fff7e6",dark:true,warm:"rgba(245,180,70,"},
+ perfume:{ar:"عطور فاخرة",photo:"perfume",ground:.776,accent:"#D8FF3E",ink:"#FBFBF7",dark:true,warm:"rgba(245,180,70,"},
+ darkoud:{ar:"عود داكن فاخر",photo:"darkoud",ground:.82,accent:"#D8FF3E",ink:"#FBFBF7",dark:true,warm:"rgba(245,180,70,"},
  marble:{ar:"رخام أبيض",photo:"marble",ground:.80,accent:"#b45309",ink:"#3f2a12",dark:false,warm:"rgba(255,210,150,"},
- desert:{ar:"صحراء ذهبية",photo:"desert",ground:.88,accent:"#f5c451",ink:"#fff7e6",dark:true,warm:"rgba(255,180,90,"},
- majlis:{ar:"مجلس خليجي",photo:"majlis",ground:.84,accent:"#f5c451",ink:"#fff7e6",dark:true,warm:"rgba(255,190,110,"},
+ desert:{ar:"صحراء ذهبية",photo:"desert",ground:.88,accent:"#D8FF3E",ink:"#FBFBF7",dark:true,warm:"rgba(255,180,90,"},
+ majlis:{ar:"مجلس خليجي",photo:"majlis",ground:.84,accent:"#D8FF3E",ink:"#FBFBF7",dark:true,warm:"rgba(255,190,110,"},
  beach:{ar:"شاطئ صيفي",photo:"beach",ground:.83,accent:"#0369a1",ink:"#082f49",dark:false,warm:"rgba(140,220,255,"},
- eid:{ar:"عيد",photo:"eid",ground:.80,accent:"#f5c451",ink:"#ecfdf5",dark:true,warm:"rgba(245,200,100,"},
- national:{ar:"اليوم الوطني",photo:"national",ground:.82,accent:"#f5c451",ink:"#ffffff",dark:true,warm:"rgba(255,210,120,"},
- coffee:{ar:"قهوة عربية",photo:"coffee",ground:.80,accent:"#f5c451",ink:"#fff7e6",dark:true,warm:"rgba(255,180,100,"},
- skincare:{ar:"عناية وبشرة",photo:"skincare",ground:.80,accent:"#047857",ink:"#064e3b",dark:false,warm:"rgba(160,230,200,"},
- watches:{ar:"ساعات ومجوهرات",photo:"watches",ground:.80,accent:"#f5c451",ink:"#fff7e6",dark:true,warm:"rgba(245,200,110,"},
+ eid:{ar:"عيد",photo:"eid",ground:.80,accent:"#D8FF3E",ink:"#F7F7F2",dark:true,warm:"rgba(245,200,100,"},
+ national:{ar:"اليوم الوطني",photo:"national",ground:.82,accent:"#D8FF3E",ink:"#ffffff",dark:true,warm:"rgba(255,210,120,"},
+ coffee:{ar:"قهوة عربية",photo:"coffee",ground:.80,accent:"#D8FF3E",ink:"#FBFBF7",dark:true,warm:"rgba(255,180,100,"},
+ skincare:{ar:"عناية وبشرة",photo:"skincare",ground:.80,accent:"#17141F",ink:"#17141F",dark:false,warm:"rgba(160,230,200,"},
+ watches:{ar:"ساعات ومجوهرات",photo:"watches",ground:.80,accent:"#D8FF3E",ink:"#FBFBF7",dark:true,warm:"rgba(245,200,110,"},
  electronics:{ar:"إلكترونيات نيون",photo:"electronics",ground:.84,accent:"#22d3ee",ink:"#ecfeff",dark:true,warm:"rgba(80,220,255,"},
  kids:{ar:"أطفال",photo:"kids",ground:.80,accent:"#db2777",ink:"#500724",dark:false,warm:"rgba(255,190,220,"},
  fashion:{ar:"أزياء وعبايات",photo:"fashion",ground:.786,accent:"#b45309",ink:"#431407",dark:false,warm:"rgba(255,190,150,"},
- food:{ar:"تمر وأغذية",photo:"food",ground:.665,accent:"#f5c451",ink:"#fff7e6",dark:true,warm:"rgba(255,170,80,"},
- ramadan:{ar:"رمضان",photo:"ramadan",ground:.756,accent:"#f5c451",ink:"#ecfdf5",dark:true,warm:"rgba(245,190,90,"},
- studio:{ar:"استوديو بسيط",photo:null,ground:.79,accent:"#059669",ink:"#0f172a",dark:false,bg:["#fbfcfe","#dfe7ee"],warm:"rgba(160,220,190,"},
- gradient:{ar:"تدرج نعناعي",photo:null,ground:.79,accent:"#ffd166",ink:"#ffffff",dark:true,bg:["#047857","#0f766e"],warm:"rgba(255,209,102,"}};
+ food:{ar:"تمر وأغذية",photo:"food",ground:.665,accent:"#D8FF3E",ink:"#FBFBF7",dark:true,warm:"rgba(255,170,80,"},
+ ramadan:{ar:"رمضان",photo:"ramadan",ground:.756,accent:"#D8FF3E",ink:"#F7F7F2",dark:true,warm:"rgba(245,190,90,"},
+ studio:{ar:"استوديو بسيط",photo:null,ground:.79,accent:"#2A2536",ink:"#0f172a",dark:false,bg:["#fbfcfe","#dfe7ee"],warm:"rgba(160,220,190,"},
+ gradient:{ar:"تدرج نعناعي",photo:null,ground:.79,accent:"#ffd166",ink:"#ffffff",dark:true,bg:["#17141F","#2A2536"],warm:"rgba(255,209,102,"}};
 var sceneImgs={},sceneLoading={};
 window.QT_SCENES=window.QT_SCENES||{};
 function loadScene(key,cb){var sc=scenes[key];
@@ -441,7 +441,7 @@ function render(canvas,wm,zoom,panY,opts){opts=opts||{};var w=canvas.width,h=can
  var priceY=v.layout==="bottom"?h*.925:h*.885;
  if(v.price&&!opts.hidePrice){var label=v.old?v.price+"  ·  بدل "+v.old:v.price;
   var gold=x.createLinearGradient(0,priceY-w*.05,0,priceY+w*.05);
-  if(brand.color){gold.addColorStop(0,brand.color);gold.addColorStop(1,brand.color)}else{gold.addColorStop(0,"#ffe9a8");gold.addColorStop(.5,"#f5c451");gold.addColorStop(1,"#d99a1f")}
+  if(brand.color){gold.addColorStop(0,brand.color);gold.addColorStop(1,brand.color)}else{gold.addColorStop(0,"#ffe9a8");gold.addColorStop(.5,"#D8FF3E");gold.addColorStop(1,"#d99a1f")}
   pill(x,w/2,priceY,label,Math.round(w*.05*(opts.priceScale||1)),gold,brand.color?"#ffffff":"#3a2703",w*.055)}
  if(v.cta&&v.layout!=="bottom"&&!opts.hideCta){
   pill(x,w/2,h*.955,opts.ctaText||v.cta,Math.round(w*.036),brand.color||(sc.dark?"rgba(6,40,30,.88)":"rgba(6,78,59,.92)"),"#ffffff",w*.045)}
@@ -534,10 +534,10 @@ function animate(cb){var c=$("apVideo"),keys=montageScenes(),v=vals();
     x.save();x.globalAlpha=(sp-.82)/.18;x.drawImage(off,0,0);x.restore()}
    if(parallaxOn){x.save();for(var pi=0;pi<26;pi++){var px=((pi*173+el*46*(1+pi%3))%(c.width+80))-40,
      py=(pi*211)%c.height,pr=3+(pi%5)*3;
-     x.globalAlpha=.10+(pi%4)*.05;x.fillStyle=brand.color||"#f5c451";
+     x.globalAlpha=.10+(pi%4)*.05;x.fillStyle=brand.color||"#D8FF3E";
      x.beginPath();x.arc(px,py,pr,0,7);x.fill()}x.restore()}
    // animated Arabic text reveal bar
-   x.save();x.fillStyle=brand.color||"#f5c451";
+   x.save();x.fillStyle=brand.color||"#D8FF3E";
    x.fillRect(c.width*.2,c.height*.205,c.width*.6*Math.min(1,sp*2.2),6);x.restore();
   }else{var ep=Math.min(1,(el-8.5)/1.5);
    render(c,!unlocked,1.05,0,{scene:keys[2],hidePrice:true,hideCta:true,headline:"",sub:""});
@@ -552,7 +552,7 @@ function animate(cb){var c=$("apVideo"),keys=montageScenes(),v=vals();
    wrap(x,v.cta||"اطلب الآن",c.width/2,c.height*.57,c.width*.85,72);
    if(brand.whats){x.font="800 58px system-ui";x.direction="ltr";
     x.fillText("WhatsApp: "+brand.whats,c.width/2,c.height*.67)}
-   x.font="800 84px system-ui";x.direction="rtl";x.fillStyle="#f5c451";
+   x.font="800 84px system-ui";x.direction="rtl";x.fillStyle="#D8FF3E";
    x.fillText(v.price,c.width/2,c.height*.78)}
   if(p<1)anim=requestAnimationFrame(frame);else if(cb)cb()}
  anim=requestAnimationFrame(frame)})}
