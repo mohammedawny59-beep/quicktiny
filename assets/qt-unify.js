@@ -119,8 +119,8 @@ var fl=document.createElement("div");fl.className="qt-mode-float";fl.appendChild
 
 /* UX principles layer 2026-12-24 */
 (function(){try{if(window.__qtUxLoad)return;window.__qtUxLoad=1;
-var l=document.createElement("link");l.rel="stylesheet";l.href="/assets/qt-ux.css?v=identityc20251225";document.head.appendChild(l);
-var s=document.createElement("script");s.src="/assets/qt-ux.js?v=identityc20251225";s.defer=true;
+var l=document.createElement("link");l.rel="stylesheet";l.href="/assets/qt-ux.css?v=mobilefix20251225";document.head.appendChild(l);
+var s=document.createElement("script");s.src="/assets/qt-ux.js?v=mobilefix20251225";s.defer=true;
 document.body?document.body.appendChild(s):document.addEventListener("DOMContentLoaded",function(){document.body.appendChild(s)});
 }catch(e){}})();
 
@@ -136,7 +136,7 @@ links.forEach(function(l){var a=document.createElement('a');a.href=l[1];a.textCo
 f.appendChild(d)}
 if(!localStorage.getItem('qt-cookie-ok')){var b=document.createElement('div');
 b.setAttribute('role','region');b.setAttribute('aria-label',ar?'إشعار الكوكيز':'Cookie notice');
-b.style.cssText='position:fixed;bottom:16px;inset-inline:16px;z-index:90;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border:1px solid rgba(23,20,31,.25);border-radius:24px;padding:16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;color:#17141F';
+b.className='qt-cookie';b.style.cssText='position:fixed;bottom:16px;inset-inline:16px;z-index:90;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border:1px solid rgba(23,20,31,.25);border-radius:24px;padding:16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;color:#17141F';
 b.innerHTML='<span style="flex:1;min-width:220px">'+(ar?'نستخدم كوكيز للتحليلات والإعلانات. أدواتك تعمل على جهازك ولا تُرفع ملفاتك.':'We use cookies for analytics and ads. Tools run on your device; your files are not uploaded.')+'</span>';
 var ok=document.createElement('button');ok.textContent=ar?'موافق':'OK';
 ok.style.cssText='min-height:48px;padding:12px 24px;border-radius:999px;background:#17141F;color:#fff;border:0;font-weight:800';
@@ -148,11 +148,11 @@ document.body.appendChild(b)}
 (function(){try{
 var f=document.createElement("link");f.rel="stylesheet";f.href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap";document.head.appendChild(f);
 document.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"]').forEach(function(l){l.remove()});
-var ic=document.createElement("link");ic.rel="icon";ic.type="image/svg+xml";ic.href="/assets/favicon.svg?v=identityc20251225";document.head.appendChild(ic);
-var ap=document.createElement("link");ap.rel="apple-touch-icon";ap.href="/assets/app-icon.svg?v=identityc20251225";document.head.appendChild(ap);
+var ic=document.createElement("link");ic.rel="icon";ic.type="image/svg+xml";ic.href="/assets/favicon.svg?v=mobilefix20251225";document.head.appendChild(ic);
+var ap=document.createElement("link");ap.rel="apple-touch-icon";ap.href="/assets/app-icon.svg?v=mobilefix20251225";document.head.appendChild(ap);
 function paint(){var d=document.documentElement.getAttribute("data-theme")==="dark"||document.documentElement.getAttribute("data-qt-theme")==="dark";var m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement("meta");m.name="theme-color";document.head.appendChild(m)}m.content=d?"#121017":"#F7F7F2"}
 paint();document.addEventListener("click",function(){setTimeout(paint,80)},true);
-document.querySelectorAll(".brand,.fbrand,.logo,.qt-side-brand").forEach(function(b){if(!b.querySelector("img")){var i=document.createElement("img");i.src="/assets/favicon.svg?v=identityc20251225";i.alt="";i.width=30;i.height=30;i.style.cssText="vertical-align:-7px;margin-inline-end:8px;border-radius:8px";b.insertBefore(i,b.firstChild)}});
+document.querySelectorAll(".brand,.fbrand,.logo,.qt-side-brand").forEach(function(b){if(!b.querySelector("img")){var i=document.createElement("img");i.src="/assets/favicon.svg?v=mobilefix20251225";i.alt="";i.width=30;i.height=30;i.style.cssText="vertical-align:-7px;margin-inline-end:8px;border-radius:8px";b.insertBefore(i,b.firstChild)}});
 }catch(e){}})();
 /* Inspiration reel DhVynHyoEjg: hero word reveal + pear highlight (EN home only, text preserved) */
 (function(){try{if(document.documentElement.lang==="ar")return;var h=document.querySelector(".hero h1,[data-qt-hero] h1,main h1");if(!h||h.dataset.qtWords)return;if(location.pathname!=="/"&&location.pathname!=="/index.html")return;h.dataset.qtWords="1";var words=h.textContent.trim().split(/\s+/);if(words.length<2||words.length>14)return;h.textContent="";words.forEach(function(w,i){var s=document.createElement("span");s.className="qt-word"+(i===words.length-1?" qt-hl":"");s.style.setProperty("--i",i);s.textContent=w;h.appendChild(s);h.appendChild(document.createTextNode(" "))})}catch(e){}})();

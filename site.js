@@ -739,5 +739,5 @@ function qtCountTo(el, to, fmt, dur){
 
 /* QuickTiny unify layer loader 2026-12-24 */
 (function(){if(window.__qtUnifyLoad)return;window.__qtUnifyLoad=1;
-var l=document.createElement("link");l.rel="stylesheet";l.href="/assets/qt-unify.css?v=identityc20251225";document.head.appendChild(l);
-var s=document.createElement("script");s.src="/assets/qt-unify.js?v=identityc20251225";s.defer=true;document.body?document.body.appendChild(s):document.addEventListener("DOMContentLoaded",function(){document.body.appendChild(s)});})();
+var l=document.createElement("link");l.rel="stylesheet";l.href="/assets/qt-unify.css?v=mobilefix20251225";document.head.appendChild(l);
+var s=document.createElement("script");s.src="/assets/qt-unify.js?v=mobilefix20251225";s.defer=true;document.body?document.body.appendChild(s):document.addEventListener("DOMContentLoaded",function(){document.body.appendChild(s)});})();
