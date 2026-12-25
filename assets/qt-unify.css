@@ -525,3 +525,28 @@ html:is([data-theme="dark"],[data-qt-theme="dark"]) code,html:is([data-theme="da
 .reveal,.qt-rv,.qt-ux-reveal,.qt-inview,[data-reveal]{opacity:1!important;transform:none!important;clip-path:none!important;visibility:visible!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{body{background:#fff!important;color:#17141F!important}footer{background:#fff!important;color:#17141F!important}}
+
+/* Inspiration sources reel DhVynHyoEjg, license-safe original implementations:
+   Supahero-style hero, tasteful text animation, 21st.dev-style components,
+   Originkit-style animated buttons/menus/backgrounds, open fonts (Space Grotesk
+   OFL + IBM Plex Sans Arabic OFL), MotionSites stop-scroll motion. */
+body{background-image:radial-gradient(720px 460px at 88% -8%,rgba(216,255,62,.32),transparent 62%),linear-gradient(rgba(23,20,31,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(23,20,31,.045) 1px,transparent 1px)!important;background-size:auto,56px 56px,56px 56px!important}
+html:is([data-theme="dark"],[data-qt-theme="dark"]) body{background-image:radial-gradient(720px 460px at 88% -8%,rgba(216,255,62,.16),transparent 62%),linear-gradient(rgba(247,247,242,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(247,247,242,.05) 1px,transparent 1px)!important;background-size:auto,56px 56px,56px 56px!important}
+.hero,[data-qt-hero]{position:relative;padding-block:clamp(32px,6vw,72px)}
+.hero h1,[data-qt-hero] h1{font-size:clamp(2.6rem,7vw,5.2rem);line-height:1.04;max-width:14ch}
+html[lang="ar"] .hero h1{max-width:20ch;line-height:1.25}
+.qt-hl{background:linear-gradient(transparent 62%,#D8FF3E 62%,#D8FF3E 94%,transparent 94%);padding-inline:.08em;border-radius:4px}
+html:is([data-theme="dark"],[data-qt-theme="dark"]) .qt-hl{color:#17141F}
+@keyframes qt-word-in{from{opacity:.35;transform:translateY(10px)}to{opacity:1;transform:none}}
+.qt-word{display:inline-block;animation:qt-word-in 280ms cubic-bezier(.23,1,.32,1) both;animation-delay:calc(var(--i,0)*45ms)}
+.btn,.btn-primary,.btn-cta{position:relative;overflow:hidden}
+.btn::after,.btn-primary::after,.btn-cta::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(216,255,62,.45) 50%,transparent 65%);transform:translateX(-120%);transition:transform 280ms cubic-bezier(.23,1,.32,1);pointer-events:none}
+.btn:hover::after,.btn-primary:hover::after,.btn-cta:hover::after{transform:translateX(120%)}
+html[dir="rtl"] .btn::after{transform:translateX(120%)}html[dir="rtl"] .btn:hover::after{transform:translateX(-120%)}
+.nav-links a,.qt-topnav a,.qt-sidebar a.qt-side-link{position:relative}
+.nav-links a::after,.qt-topnav a::after{content:"";position:absolute;inset-inline:14px;bottom:6px;height:3px;border-radius:99px;background:#D8FF3E;transform:scaleX(0);transform-origin:inline-start;transition:transform 200ms cubic-bezier(.23,1,.32,1)}
+.nav-links a:hover::after,.qt-topnav a:hover::after,.nav-links a[aria-current="page"]::after{transform:scaleX(1)}
+.tool-card,.card{position:relative}
+.tool-card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),rgba(216,255,62,.28),transparent 45%);opacity:0;transition:opacity 200ms cubic-bezier(.23,1,.32,1);pointer-events:none}
+.tool-card:hover::before{opacity:1}
+@media(prefers-reduced-motion:reduce){.qt-word{animation:none}.btn::after{display:none}body{background-image:none!important}}
