@@ -498,25 +498,25 @@ function qtInitPngCard(){
    .map(r=>r.textContent.replace(/\s+/g," ").trim());
   const cv=document.createElement("canvas");cv.width=1080;cv.height=1350;
   const x=cv.getContext("2d");
-  x.fillStyle="#EFFAF3";x.fillRect(0,0,1080,1350);
-  x.fillStyle="#D7F4E5";x.beginPath();x.arc(950,90,300,0,7);x.fill();
-  x.fillStyle="#FFE3D9";x.beginPath();x.arc(70,1240,260,0,7);x.fill();
-  x.fillStyle="#06392C";x.font="900 54px 'IBM Plex Sans Arabic',sans-serif";x.textAlign="right";x.direction="rtl";
+  x.fillStyle="#F7F7F2";x.fillRect(0,0,1080,1350);
+  x.fillStyle="#E9E9E0";x.beginPath();x.arc(950,90,300,0,7);x.fill();
+  x.fillStyle="#F2FFC4";x.beginPath();x.arc(70,1240,260,0,7);x.fill();
+  x.fillStyle="#17141F";x.font="900 54px 'IBM Plex Sans Arabic',sans-serif";x.textAlign="right";x.direction="rtl";
   x.fillText("QuickTiny",1000,110);
-  x.fillStyle="#FF7A59";x.fillRect(880,132,120,10);
-  x.fillStyle="#0B2B21";x.font="700 52px 'IBM Plex Sans Arabic',sans-serif";
+  x.fillStyle="#D8FF3E";x.fillRect(880,132,120,10);
+  x.fillStyle="#17141F";x.font="700 52px 'IBM Plex Sans Arabic',sans-serif";
   let y=qtWrapText(x,title,1000,240,920,72,3);
-  x.fillStyle="#06392C";x.beginPath();x.roundRect(80,y+30,920,360,44);x.fill();
-  x.fillStyle="#A7E8C8";x.font="700 36px 'IBM Plex Sans Arabic',sans-serif";
+  x.fillStyle="#17141F";x.beginPath();x.roundRect(80,y+30,920,360,44);x.fill();
+  x.fillStyle="#E9FF9E";x.font="700 36px 'IBM Plex Sans Arabic',sans-serif";
   x.fillText(head?head.label:"النتيجة",940,y+120);
   x.fillStyle="#FFFFFF";x.font="900 92px 'IBM Plex Sans Arabic',sans-serif";
   qtWrapText(x,head?head.text:"",940,y+240,860,110,2);
-  x.fillStyle="#4C6E60";x.font="400 34px 'IBM Plex Sans Arabic',sans-serif";
+  x.fillStyle="#5C5866";x.font="400 34px 'IBM Plex Sans Arabic',sans-serif";
   let ry=y+500;
   rows.slice(1).forEach(r=>{ry=qtWrapText(x,r,1000,ry,920,52,2)+14;});
-  x.fillStyle="#046C4E";x.font="700 34px 'IBM Plex Sans Arabic',sans-serif";
+  x.fillStyle="#17141F";x.font="700 34px 'IBM Plex Sans Arabic',sans-serif";
   x.fillText("احسبها بنفسك مجانًا",1000,1240);
-  x.fillStyle="#7FA294";x.font="400 30px sans-serif";x.direction="ltr";x.textAlign="left";
+  x.fillStyle="#8A8694";x.font="400 30px sans-serif";x.direction="ltr";x.textAlign="left";
   x.fillText("quicktinyv2.vercel.app/ar/tools",80,1300);
   document.dispatchEvent(new CustomEvent("qt:share-click",{detail:{tool:form.dataset.calculator,channel:"png-card"}}));
   cv.toBlob(blob=>{
@@ -538,7 +538,7 @@ function qtInitDark(){
  const apply=t=>{
   document.documentElement.dataset.qtTheme=t;
   const meta=document.querySelector('meta[name="theme-color"]');
-  if(meta)meta.content=t==="dark"?"#06231B":"#EFFAF3";
+  if(meta)meta.content=t==="dark"?"#121017":"#F7F7F2";
  };
  apply(theme);
  const nav=document.querySelector(".qt-topnav");
@@ -607,7 +607,7 @@ function qtInitPwa(){
   const l=document.createElement("link");l.rel="manifest";l.href="/manifest.webmanifest";document.head.appendChild(l);
  }
  if(!document.querySelector('meta[name="theme-color"]')){
-  const m=document.createElement("meta");m.name="theme-color";m.content="#EFFAF3";document.head.appendChild(m);
+  const m=document.createElement("meta");m.name="theme-color";m.content="#F7F7F2";document.head.appendChild(m);
  }
  if("serviceWorker" in navigator&&location.protocol==="https:"){
   navigator.serviceWorker.register("/ar/tools/sw.js",{scope:"/ar/tools/"}).catch(()=>{});
@@ -853,9 +853,9 @@ function qtInitEmbed(){
  const sel=sec.querySelector("#qtEmbedTool"),code=sec.querySelector("#qtEmbedCode"),status=sec.querySelector(".qt-embed-status");
  const render=()=>{
   const slug=sel.value,title=qtToolTitle(slug);
-  code.value='<div style="border:1.5px solid #D2EBDB;border-radius:20px;padding:20px;font-family:sans-serif;text-align:center;background:#EFFAF3">\n'+
-   '  <p style="margin:0 0 12px;font-weight:700;color:#0B2B21">'+title+'</p>\n'+
-   '  <a href="https://quicktinyv2.vercel.app/ar/tools/'+slug+'" target="_blank" rel="noopener" style="display:inline-block;background:#059669;color:#fff;padding:12px 26px;border-radius:999px;text-decoration:none;font-weight:700">احسبها مجانًا في QuickTiny</a>\n</div>';
+  code.value='<div style="border:1.5px solid #DEDED4;border-radius:20px;padding:20px;font-family:sans-serif;text-align:center;background:#F7F7F2">\n'+
+   '  <p style="margin:0 0 12px;font-weight:700;color:#17141F">'+title+'</p>\n'+
+   '  <a href="https://quicktinyv2.vercel.app/ar/tools/'+slug+'" target="_blank" rel="noopener" style="display:inline-block;background:#2A2536;color:#fff;padding:12px 26px;border-radius:999px;text-decoration:none;font-weight:700">احسبها مجانًا في QuickTiny</a>\n</div>';
  };
  sel.addEventListener("change",render);render();
  sec.querySelector("[data-qt-embed-copy]").addEventListener("click",async()=>{
@@ -875,5 +875,5 @@ if(typeof document!=="undefined")document.addEventListener("DOMContentLoaded",()
 
 /* QuickTiny unify layer loader 2026-12-24 */
 (function(){if(window.__qtUnifyLoad)return;window.__qtUnifyLoad=1;
-var l=document.createElement("link");l.rel="stylesheet";l.href="/assets/qt-unify.css?v=skills20261224";document.head.appendChild(l);
-var s=document.createElement("script");s.src="/assets/qt-unify.js?v=skills20261224";s.defer=true;document.body?document.body.appendChild(s):document.addEventListener("DOMContentLoaded",function(){document.body.appendChild(s)});})();
+var l=document.createElement("link");l.rel="stylesheet";l.href="/assets/qt-unify.css?v=identityc20251225";document.head.appendChild(l);
+var s=document.createElement("script");s.src="/assets/qt-unify.js?v=identityc20251225";s.defer=true;document.body?document.body.appendChild(s):document.addEventListener("DOMContentLoaded",function(){document.body.appendChild(s)});})();

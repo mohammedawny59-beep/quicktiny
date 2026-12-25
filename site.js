@@ -137,11 +137,11 @@ function qtShareNudge() {
                : { h: "Done! 🎉 Liked this tool?", p: "Share it with a friend who makes content — it's free and has no watermark.", copy: "Copy link", copied: "✓ Copied", share: "Share", close: "Close" };
     if (!document.getElementById("qtShareCss")) {
       var css = document.createElement("style"); css.id = "qtShareCss";
-      css.textContent = "#qtShareNudge{position:fixed;z-index:9990;inset-inline-end:16px;bottom:16px;width:min(360px,calc(100vw - 32px));padding:16px 16px 14px;border-radius:18px;background:#141826;color:#eef0fb;border:1px solid rgba(123,123,255,.45);box-shadow:0 24px 60px -20px rgba(0,0,0,.7);animation:qtSnIn .45s cubic-bezier(.2,.9,.2,1)}"
-        + "@keyframes qtSnIn{from{opacity:0;transform:translateY(20px)}}#qtShareNudge b{display:block;font-size:16px;margin-bottom:4px}#qtShareNudge p{margin:0 0 12px;font-size:13.5px;color:#c8cde0;line-height:1.55}"
-        + "#qtShareNudge .r{display:flex;flex-wrap:wrap;gap:8px}#qtShareNudge a,#qtShareNudge button{all:unset;cursor:pointer;font-size:13px;font-weight:700;padding:8px 12px;border-radius:999px;background:#232a40;color:#fff}"
-        + "#qtShareNudge a:hover,#qtShareNudge button:hover{background:#0b3529}#qtShareNudge .main{background:linear-gradient(135deg,#059669,#34d399);color:#0b0d17}#qtShareNudge .x{position:absolute;top:8px;inset-inline-end:10px;padding:2px 8px;background:transparent;font-size:18px;color:#9aa3b8}"
-        + "#qtShareNudge a:focus-visible,#qtShareNudge button:focus-visible{outline:2px solid #34d399}@media (prefers-reduced-motion:reduce){#qtShareNudge{animation:none}}";
+      css.textContent = "#qtShareNudge{position:fixed;z-index:9990;inset-inline-end:16px;bottom:16px;width:min(360px,calc(100vw - 32px));padding:16px 16px 14px;border-radius:18px;background:#17141F;color:#F7F7F2;border:1px solid rgba(123,123,255,.45);box-shadow:0 24px 60px -20px rgba(0,0,0,.7);animation:qtSnIn .45s cubic-bezier(.2,.9,.2,1)}"
+        + "@keyframes qtSnIn{from{opacity:0;transform:translateY(20px)}}#qtShareNudge b{display:block;font-size:16px;margin-bottom:4px}#qtShareNudge p{margin:0 0 12px;font-size:13.5px;color:#C9C9BE;line-height:1.55}"
+        + "#qtShareNudge .r{display:flex;flex-wrap:wrap;gap:8px}#qtShareNudge a,#qtShareNudge button{all:unset;cursor:pointer;font-size:13px;font-weight:700;padding:8px 12px;border-radius:999px;background:#2A2536;color:#fff}"
+        + "#qtShareNudge a:hover,#qtShareNudge button:hover{background:#1E1A29}#qtShareNudge .main{background:linear-gradient(135deg,#2A2536,#D8FF3E);color:#121017}#qtShareNudge .x{position:absolute;top:8px;inset-inline-end:10px;padding:2px 8px;background:transparent;font-size:18px;color:#8A8694}"
+        + "#qtShareNudge a:focus-visible,#qtShareNudge button:focus-visible{outline:2px solid #D8FF3E}@media (prefers-reduced-motion:reduce){#qtShareNudge{animation:none}}";
       document.head.appendChild(css);
     }
     var box = document.createElement("div"); box.id = "qtShareNudge"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", T.h);
@@ -498,7 +498,7 @@ function qtCompareButton(li, before, after, o){
 function qtCelebrate(el){
   if (!el || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
   var r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-  var colors = ["#34d399", "#059669", "#ffd166", "#7ff0b0", "#ff8fab"];
+  var colors = ["#D8FF3E", "#2A2536", "#ffd166", "#E9FF9E", "#ff8fab"];
   var box = document.createElement("div"); box.className = "qt-burst"; box.setAttribute("aria-hidden", "true");
   box.style.left = cx + "px"; box.style.top = cy + "px";
   for (var i = 0; i < 26; i++) {
@@ -640,7 +640,7 @@ function qtCountTo(el, to, fmt, dur){
   var btn = null;
   function paint(){
     var t = cur();
-    var meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute("content", t === "light" ? "#f5f6fc" : "#05060f");
+    var meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute("content", t === "light" ? "#F7F7F2" : "#121017");
     if (!btn) return;
     btn.innerHTML = t === "light" ? MOON : SUN;
     var label = t === "light" ? (AR ? "الوضع الداكن" : "Dark mode") : (AR ? "الوضع الفاتح" : "Light mode");
@@ -739,5 +739,5 @@ function qtCountTo(el, to, fmt, dur){
 
 /* QuickTiny unify layer loader 2026-12-24 */
 (function(){if(window.__qtUnifyLoad)return;window.__qtUnifyLoad=1;
-var l=document.createElement("link");l.rel="stylesheet";l.href="/assets/qt-unify.css?v=unify20261224d";document.head.appendChild(l);
-var s=document.createElement("script");s.src="/assets/qt-unify.js?v=unify20261224d";s.defer=true;document.body?document.body.appendChild(s):document.addEventListener("DOMContentLoaded",function(){document.body.appendChild(s)});})();
+var l=document.createElement("link");l.rel="stylesheet";l.href="/assets/qt-unify.css?v=identityc20251225";document.head.appendChild(l);
+var s=document.createElement("script");s.src="/assets/qt-unify.js?v=identityc20251225";s.defer=true;document.body?document.body.appendChild(s):document.addEventListener("DOMContentLoaded",function(){document.body.appendChild(s)});})();

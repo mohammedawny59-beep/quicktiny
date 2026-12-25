@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#EFFAF3"/>
-  <circle cx="390" cy="122" r="34" fill="#FF7A59"/>
-  <path d="M142 126h126c71 0 118 43 118 109 0 43-23 77-60 94l72 57h-88l-56-45h-35v45h-77V126zm77 67v83h43c29 0 47-15 47-42 0-26-18-41-47-41h-43z" fill="#059669"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="t d">
+<title id="t">QuickTiny app icon</title><desc id="d">Ghost white Q ring with a neon pear bolt on deep ink. Full-bleed square; the platform applies its own corner mask.</desc>
+<rect width="512" height="512" fill="#17141F"/>
+<g transform="translate(58 44) scale(4.4)"><circle cx="44" cy="44" r="32" fill="none" stroke="#F7F7F2" stroke-width="16"/><polygon points="58,56 80,56 66,70 88,70 54,92 62,76 50,76" fill="#D8FF3E"/></g>
 </svg>

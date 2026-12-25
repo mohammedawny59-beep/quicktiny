@@ -5,8 +5,8 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#EFFAF3",
-  "theme_color": "#059669",
+  "background_color": "#F7F7F2",
+  "theme_color": "#17141F",
   "categories": [
     "utilities",
     "productivity",
@@ -14,7 +14,7 @@
   ],
   "icons": [
     {
-      "src": "/quicktiny-app-icon.svg",
+      "src": "/assets/app-icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
@@ -27,7 +27,7 @@
       "url": "/ar/tools?utm_source=app_shortcut",
       "icons": [
         {
-          "src": "/quicktiny-app-icon.svg",
+          "src": "/assets/app-icon.svg",
           "sizes": "any",
           "type": "image/svg+xml"
         }

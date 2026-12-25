@@ -1,5 +1,5 @@
 // Bump VERSION when the CORE list changes; old caches are deleted on activate.
-const VERSION = "v3";
+const VERSION = "v4-identityc";
 const CORE_CACHE = "quicktiny-core-" + VERSION;
 const RUNTIME_CACHE = "quicktiny-runtime-" + VERSION;
 const RUNTIME_MAX_ENTRIES = 60;
