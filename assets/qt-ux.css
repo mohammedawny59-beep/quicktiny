@@ -5,7 +5,7 @@
    RTL/LTR via logical properties. prefers-reduced-motion fully respected. */
 :root{
   --qt-mint:#F7F7F2; --qt-emerald:#17141F; --qt-coral:#D8FF3E;
-  --qt-mint-rgb:239,250,243; --qt-emerald-rgb:4,120,87; --qt-coral-rgb:255,90,54;
+  --qt-mint-rgb:239,250,243; --qt-emerald-rgb:23,20,31; --qt-coral-rgb:216,255,62;
   --qt-glass:rgba(var(--qt-mint-rgb),.72);
   --qt-glass-strong:rgba(var(--qt-mint-rgb),.92);
   --qt-ring:rgba(var(--qt-coral-rgb),.55);
@@ -424,7 +424,7 @@ button,.btn,[role="button"],input[type="submit"],input[type="button"],.qt-chip,.
  padding:12px 24px!important;min-height:44px!important;line-height:1.25;
  border-radius:999px;transition:transform .16s ease,box-shadow .16s ease,background .16s ease,opacity .16s ease}
 .btn-primary,.qt-primary-cta,button[type="submit"],input[type="submit"]{min-height:48px!important;padding:12px 24px!important}
-button:hover,.btn:hover,[role="button"]:hover{transform:translateY(-1px);box-shadow:0 10px 24px -12px rgba(4,120,87,.55)}
+button:hover,.btn:hover,[role="button"]:hover{transform:translateY(-1px);box-shadow:0 10px 24px -12px rgba(23,20,31,.55)}
 button:active,.btn:active,[role="button"]:active{transform:translateY(1px) scale(.99);box-shadow:none}
 button:focus-visible,.btn:focus-visible,[role="button"]:focus-visible,a:focus-visible{outline:3px solid #D8FF3E;outline-offset:2px}
 button:disabled,.btn:disabled,[aria-disabled="true"]{opacity:.45;pointer-events:none;transform:none;box-shadow:none}
@@ -439,14 +439,14 @@ html.qt-reveal{opacity:1!important;clip-path:none!important;-webkit-mask-image:n
 .btn .arr,.btn svg{transition:transform .35s}.btn:hover .arr{transform:rotate(-45deg)}
 .btn-primary,.btn-cta,.cta,.buy-btn{position:relative}
 .btn-primary::before,.buy-btn::before{content:'';width:8px;height:8px;border-radius:50%;background:#D8FF3E;display:inline-block;margin-inline-end:8px}
-.tool-card:hover,.card:hover{transform:translateY(-3px);box-shadow:0 24px 48px -24px rgba(4,120,87,.45)}
+.tool-card:hover,.card:hover{transform:translateY(-3px);box-shadow:0 24px 48px -24px rgba(23,20,31,.45)}
 .qt-toast-stack{position:fixed;bottom:24px;inset-inline-end:24px;z-index:200;display:flex;flex-direction:column;gap:8px}
 .qt-toast{background:#17141F;color:#F7F7F2;padding:12px 16px;border-radius:16px;box-shadow:0 16px 40px -16px rgba(0,0,0,.4);animation:qtToastIn .35s cubic-bezier(.22,1,.36,1)}
 @keyframes qtToastIn{from{opacity:0;transform:translateY(12px)}}
 @media(prefers-reduced-motion:reduce){.btn,button,.tool-card,.card{transition:none!important}.qt-toast{animation:none}}
 
 /* ===== Premium details 2026-12-24 (reel DhGSxM9FcfV) ===== */
-.qt-skel{position:relative;overflow:hidden;background:rgba(215,244,229,.55);border-radius:16px;min-height:18px}
+.qt-skel{position:relative;overflow:hidden;background:rgba(233,233,224,.55);border-radius:16px;min-height:18px}
 .qt-skel::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.75) 50%,transparent 80%);animation:qtShimmer 1.2s infinite;transform:translateX(-100%)}
 @keyframes qtShimmer{to{transform:translateX(100%)}}
 .qt-field-wrap{position:relative}
@@ -462,7 +462,7 @@ html.qt-reveal{opacity:1!important;clip-path:none!important;-webkit-mask-image:n
 
 /* UX laws audit 2026-12-24 */
 .qt-coral-demote{background:transparent!important;color:#17141F!important;border:2px solid #17141F!important}
-.qt-progress{height:6px;border-radius:99px;background:rgba(215,244,229,.8);overflow:hidden;margin:8px 0 16px}
+.qt-progress{height:6px;border-radius:99px;background:rgba(233,233,224,.8);overflow:hidden;margin:8px 0 16px}
 .qt-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#17141F,#D8FF3E);border-radius:99px;transition:width .5s cubic-bezier(.22,1,.36,1)}
 .qt-adv-toggle{display:flex;align-items:center;gap:8px;font-weight:800;color:#17141F;background:none;border:none;cursor:pointer;padding:12px 4px;min-height:48px}
 .qt-peak{animation:qtPeak .7s cubic-bezier(.34,1.56,.64,1)}
@@ -475,10 +475,10 @@ html.qt-reveal{opacity:1!important;clip-path:none!important;-webkit-mask-image:n
   opacity:1!important;transform:none!important;clip-path:none!important;
   -webkit-mask-image:none!important;mask-image:none!important;visibility:visible!important}
 :root{--qt60:#F7F7F2;--qt30:#17141F;--qt30d:#17141F;--qt10:#D8FF3E;--qtink:#17141F;
-  --qtmut:#4A4654;--qtcard:rgba(255,255,255,.72);--qtline:rgba(4,120,87,.18);
-  --qtr:24px;--qtsh:0 18px 44px -24px rgba(6,57,44,.35)}
+  --qtmut:#4A4654;--qtcard:rgba(255,255,255,.72);--qtline:rgba(23,20,31,.18);
+  --qtr:24px;--qtsh:0 18px 44px -24px rgba(23,20,31,.35)}
 html[data-theme="dark"],html[data-qt-theme="dark"]{--qt60:#121017;--qtink:#F7F7F2;
-  --qtmut:#C9C9BE;--qtcard:rgba(13,42,34,.72);--qtline:rgba(167,243,208,.22)}
+  --qtmut:#C9C9BE;--qtcard:rgba(30,26,41,.72);--qtline:rgba(247,247,242,.22)}
 body{background:linear-gradient(160deg,var(--qt60),#EFEFE8 55%,var(--qt60))!important;
   color:var(--qtink)!important;font-family:"Space Grotesk","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;
   line-height:1.7;margin:0}
@@ -539,9 +539,9 @@ button:active,.btn:active,[role="button"]:active{transform:scale(.97);transition
 .card,.tool-card,.ch-card,.ho-card,.qt-cross a{
   transition:transform var(--qt-dur-ui) var(--qt-ease-out),box-shadow var(--qt-dur-ui) var(--qt-ease-out),
   border-color var(--qt-dur-ui) var(--qt-ease-out);backdrop-filter:blur(12px) saturate(150%);
-  -webkit-backdrop-filter:blur(12px) saturate(150%);box-shadow:0 1px 2px rgba(6,57,44,.05),0 12px 32px -24px rgba(6,57,44,.35)}
+  -webkit-backdrop-filter:blur(12px) saturate(150%);box-shadow:0 1px 2px rgba(23,20,31,.05),0 12px 32px -24px rgba(23,20,31,.35)}
 @media(hover:hover){.card:hover,.tool-card:hover,.ch-card:hover,.ho-card:hover{transform:translateY(-2px);
-  box-shadow:0 2px 4px rgba(6,57,44,.06),0 20px 40px -28px rgba(6,57,44,.45)}}
+  box-shadow:0 2px 4px rgba(23,20,31,.06),0 20px 40px -28px rgba(23,20,31,.45)}}
 input,select,textarea{transition:border-color var(--qt-dur-ui) var(--qt-ease-out),box-shadow var(--qt-dur-ui) var(--qt-ease-out)}
 /* Impeccable: retire the eyebrow/kicker tell — quiet label, no pulsing dot, no shouty tracking */
 .eyebrow,.kicker,.qt-eyebrow{text-transform:none;letter-spacing:0;font-size:.92rem;font-weight:700;opacity:.85}

@@ -21,7 +21,7 @@ html[data-theme=dark] .vc2-out{background:#0f172a;color:#f8fafc;border-color:#33
 @media print{header,.vc-pay,.qt-bottomnav,#vcPhotoCard,#vcDocCard{display:none!important}}
 
 /* QuickTiny conversion upgrades */
-.qtc-bundle{background:linear-gradient(135deg,#17141F,#17141F);color:#F7F7F2;border-radius:26px;padding:22px;margin:0 0 1rem;box-shadow:0 14px 34px -18px rgba(6,57,44,.55)}
+.qtc-bundle{background:linear-gradient(135deg,#17141F,#17141F);color:#F7F7F2;border-radius:26px;padding:22px;margin:0 0 1rem;box-shadow:0 14px 34px -18px rgba(23,20,31,.55)}
 .qtc-bundle h2{color:#fff;margin:.2rem 0}.qtc-bundle p{color:#E9E9E0;margin:.4rem 0}
 .qtc-bundle .qtc-price{font-size:1.6rem;font-weight:800;color:#F2FFC4}.qtc-bundle s{color:#F2FFC4}
 .qtc-bundle-btn{display:inline-block;background:#D8FF3E;color:#3a2703;font-weight:800;padding:.8rem 1.5rem;border-radius:999px;text-decoration:none;margin-top:.5rem}
@@ -238,7 +238,7 @@ function drawPhoto(){var c=$("vcPhotoCanvas"),x=c.getContext("2d"),s=specs[$("vc
   tx.drawImage(img,0,0,t.width,t.height);
   if($("vcBg").checked)replaceBg(tx,t.width,t.height,s.bg,+$("vcTol").value);
   x.drawImage(t,(s.w-w)/2+ox,(s.h-h)/2+oy);}
- x.save();x.strokeStyle="rgba(5,150,105,.9)";x.lineWidth=Math.max(3,s.w/180);x.setLineDash([14,10]);
+ x.save();x.strokeStyle="rgba(23,20,31,.9)";x.lineWidth=Math.max(3,s.w/180);x.setLineDash([14,10]);
  x.beginPath();x.ellipse(s.w/2,s.h*.43,s.w*.30,s.h*.34,0,0,Math.PI*2);x.stroke();x.restore();
  $("vcPhotoVerdict").innerHTML='<div class="vc2-good">المقاس: '+s.label+' · الإخراج '+s.w+'×'+s.h+' بكسل · ارتفاع الرأس المستهدف: '+s.head+'. تأكد أن العينين مفتوحتان والتعبير طبيعي ولا ظل خلفك.</div>';}
 function replaceBg(x,w,h,bg,tol){try{var d=x.getImageData(0,0,w,h),a=d.data,seen=new Uint8Array(w*h),q=[];
@@ -260,7 +260,7 @@ pc.addEventListener("pointerdown",function(e){drag={x:e.clientX,y:e.clientY,ox:o
 pc.addEventListener("pointermove",function(e){if(!drag)return;var r=pc.getBoundingClientRect();ox=drag.ox+(e.clientX-drag.x)*pc.width/r.width;oy=drag.oy+(e.clientY-drag.y)*pc.height/r.height;drawPhoto()});
 pc.addEventListener("pointerup",function(){drag=null});
 function cleanCanvas(){var src=$("vcPhotoCanvas"),c=document.createElement("canvas");c.width=src.width;c.height=src.height;var x=c.getContext("2d");x.drawImage(src,0,0);
- x.save();x.strokeStyle="rgba(5,150,105,.9)";x.lineWidth=Math.max(3,c.width/180);x.setLineDash([14,10]);x.beginPath();x.ellipse(c.width/2,c.height*.43,c.width*.30,c.height*.34,0,0,Math.PI*2);
+ x.save();x.strokeStyle="rgba(23,20,31,.9)";x.lineWidth=Math.max(3,c.width/180);x.setLineDash([14,10]);x.beginPath();x.ellipse(c.width/2,c.height*.43,c.width*.30,c.height*.34,0,0,Math.PI*2);
  // erase guide by redrawing photo without guide: easiest is temporarily hide by drawing from scratch
  x.restore();return c}
 function exportCanvas(){var c=$("vcPhotoCanvas"),s=specs[$("vcPhotoDest").value],out=document.createElement("canvas");out.width=s.w;out.height=s.h;var x=out.getContext("2d");x.fillStyle=s.bg;x.fillRect(0,0,s.w,s.h);
