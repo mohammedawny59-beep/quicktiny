@@ -20,3 +20,18 @@ html:is([data-theme="dark"],[data-qt-theme="dark"]) input[type="checkbox"],html:
 .result .qt-history-list li,.result .qt-whatif-out,.result .qt-share-status{color:#F7F7F2!important}
 button:disabled{opacity:.55}
 html:is([data-theme="dark"],[data-qt-theme="dark"]) .result,html:is([data-theme="dark"],[data-qt-theme="dark"]) .card.result,html:is([data-theme="dark"],[data-qt-theme="dark"]) .result-panel,html:is([data-theme="dark"],[data-qt-theme="dark"]) .vc2-out,html:is([data-theme="dark"],[data-qt-theme="dark"]) .ap-out{background:linear-gradient(155deg,#1E1A29,#121017)!important;color:#F7F7F2!important;border:1px solid rgba(247,247,242,.3)!important}
+
+/* Identity C batch 2026-12-26: clean hero, guides override (Ghost White/Deep Ink/Neon Pear) */
+.hero-float{display:none!important}
+.hero h1{word-spacing:.07em}
+html[lang="ar"] .hero h1{word-spacing:.03em}
+.hero-badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:24px}
+.hero-badges .badge{margin:0}
+.stat-row{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:center}
+.guide a{color:var(--text)!important;text-decoration:underline;text-decoration-color:#D8FF3E;text-decoration-thickness:2px;text-underline-offset:3px}
+.guide .btn{color:#17141F!important;text-decoration:none!important}
+.guide-cta{background:rgba(216,255,62,.16)!important;border:1px solid var(--line-strong)!important;color:var(--text)}
+.guide-card{background:transparent!important;border:1px solid var(--line)!important}
+.guide-card:hover{border-color:var(--text)!important}
+.guide-table th{background:rgba(216,255,62,.18)!important;color:var(--text)!important}
+@media(max-width:520px){.hero-badges{gap:8px;margin-top:20px}.stat-row{gap:12px 20px}}
