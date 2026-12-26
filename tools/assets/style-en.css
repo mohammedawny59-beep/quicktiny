@@ -183,3 +183,5 @@ body .vc2-note,body .vc2-note strong,body .ap-note,body .ap-note strong{color:#1
 html:is([data-theme="dark"],[data-qt-theme="dark"]) body main a[style*="255,255,255"],html:is([data-theme="dark"],[data-qt-theme="dark"]) body main a[style*="255, 255, 255"]{background:#F7F7F2!important;color:#17141F!important}
 html:is([data-theme="dark"],[data-qt-theme="dark"]) body main .vc2-note,html:is([data-theme="dark"],[data-qt-theme="dark"]) body main .vc2-note strong,html:is([data-theme="dark"],[data-qt-theme="dark"]) body main .ap-note strong{color:#17141F!important}
 html:is([data-theme="dark"],[data-qt-theme="dark"]) body .qt-crumb{background:#121017!important}
+/* P0 v8: footer links never default-blue */
+body footer a{color:inherit!important}
