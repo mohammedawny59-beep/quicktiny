@@ -72,14 +72,29 @@ html[data-theme=dark] .qtc-coupon{background:#2a1d05;color:#F2FFC4;border-color:
 .qtc-sticky a{background:#D8FF3E;color:#3a2703;font-weight:800;padding:.65rem 1.1rem;border-radius:999px;text-decoration:none;white-space:nowrap}
 body{padding-bottom:150px}.qtc-ba{grid-template-columns:1fr}}
 @media print{.qtc-sticky,.qtc-share{display:none!important}}
-</style><link rel="stylesheet" href="/assets/qt-unify.css"></head><body>
+
+/* AdPack simplify 2026-12-26: clear steps, advanced collapsed, whitespace, Identity C */
+main .card{margin:0 0 24px;padding:24px}
+main h2{margin:8px 0 16px;line-height:1.35}
+.ap-steps{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 24px}
+.ap-steps a{padding:10px 16px;border:1.5px solid rgba(23,20,31,.25);border-radius:999px;color:#17141F;background:#F7F7F2;text-decoration:none;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+html[data-theme=dark] .ap-steps a{background:#17141F;color:#F7F7F2;border-color:rgba(247,247,242,.35)}
+details.ap-adv{border:1.5px solid rgba(23,20,31,.18);border-radius:16px;padding:8px 16px;margin:16px 0;background:rgba(247,247,242,.6)}
+html[data-theme=dark] details.ap-adv{background:rgba(23,20,31,.6);border-color:rgba(247,247,242,.25)}
+details.ap-adv summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.ap-scenes{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+.ap-previews{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+#apVideo{display:block;width:min(280px,100%);height:auto;margin:16px auto}
+#apGenerate{width:100%;min-height:52px;font-weight:800;margin-top:16px}
+@media(max-width:640px){main .card{padding:16px}.ap-scenes{grid-template-columns:repeat(3,1fr)}}
+</style><link rel="stylesheet" href="/assets/qt-unify.css?v=fix20261226"></head><body>
 <header class="qt-topbar"><div class="wrap qt-topbar-in"><a class="brand" href="/ar/tools">Quick<span>Tiny</span></a><nav class="qt-topnav" aria-label="التنقل"><a href="/ar">الرئيسية العربية</a><a href="/ar/tools">كل الأدوات</a><a href="/" lang="en">English</a></nav></div></header>
 <main class="wrap">
 <section class="hero"><div class="eyebrow">تسويق · معاينة مجانية بدون تسجيل</div><h1>إعلان يبيع، مو بس تصميم حلو</h1>
 <p class="lead">ارفع صورة منتجك كما هي من جوالك: الذكاء الاصطناعي يزيل الخلفية بدقة داخل متصفحك، ويضع منتجك كاملًا على واحد من ١٦ مشهدًا فاخرًا، مع محركات فصل AI احترافية، وتكبير وتوضيح Real-ESRGAN، وعمق حقيقي يحوّل الفيديو لبارالاكس ثلاثي الأبعاد، وهوية متجرك وكاروسيل ونصوص بلهجتك وفيديو MP4 بموسيقى. الحزمة الكاملة بـ<strong>4.99 دولار</strong> — بيع واحد زيادة يغطي سعرها.</p>
 <p class="hint">صورتك لا تُرفع لأي خادم. أول مرة فقط يُنزَّل نموذج إزالة الخلفية (~55 ميغابايت) ثم يعمل من ذاكرة المتصفح. للبائعين الأفراد والشركات الصغيرة على إنستغرام وتيك توك.</p></section>
 
-<div class="layout"><section class="card"><h2>١) منتجك</h2>
+<nav class="ap-steps" aria-label="خطوات الحزمة"><a href="#apStep1">١ منتجك</a><a href="#apStep2">٢ المشهد</a><a href="#apStep3">٣ التصاميم</a><a href="#apStep4">٤ كاروسيل</a><a href="#apStep5">٥ فيديو</a><a href="#apStep6">٦ النصوص</a></nav><div class="layout"><section class="card"><h2 id="apStep1">١) منتجك</h2>
 <label for="apFile">صورة المنتج</label><input id="apFile" type="file" accept="image/*">
 <div class="ap-status" id="apStatus" aria-live="polite"></div>
 <div class="ap-prog" id="apProg"><div id="apProgBar"></div></div>
@@ -97,14 +112,14 @@ body{padding-bottom:150px}.qtc-ba{grid-template-columns:1fr}}
 <div><label for="apTone">الأسلوب</label><select id="apTone"><option value="luxury">فاخر</option><option value="fun">خفيف ومرح</option><option value="direct" selected>مباشر بيعي</option><option value="emotional">عاطفي</option></select></div>
 <div><label for="apLang">لغة الإعلان</label><select id="apLang"><option value="ar" selected>العربية</option><option value="en">English</option></select></div></div>
 <label for="apCta">دعوة الشراء</label><input id="apCta" type="text" value="اطلب الآن — توصيل لكل الخليج" maxlength="60">
-<h2>٢) المشهد والتنسيق</h2><div class="ap-scenes" id="apScenes" role="group" aria-label="مشاهد التصميم"></div>
+<h2 id="apStep2">٢) المشهد والتنسيق</h2><div class="ap-scenes" id="apScenes" role="group" aria-label="مشاهد التصميم"></div>
 <label for="apScale">حجم المنتج</label><input id="apScale" type="range" min="55" max="145" value="100">
 <label for="apLayout">موضع العنوان والسعر</label><select id="apLayout">
 <option value="classic" selected>كلاسيكي — عنوان أعلى وسعر أسفل</option>
 <option value="bottom">عنوان وسعر أسفل المشهد</option>
 <option value="minimal">بسيط — اسم المنتج والسعر فقط</option></select>
 <p class="hint">اسحب المنتج بإصبعك أو الفأرة على التصميم الطولي لتحريكه. المنتج يظهر دائمًا كاملًا بدون قص.</p>
-<h3>إعادة الإضاءة</h3><div class="ap-ctl">
+<details class="ap-adv"><summary>إعدادات متقدمة — إعادة الإضاءة</summary><div class="ap-ctl">
 <div><label for="apWarmth">دفء الإضاءة</label><input id="apWarmth" type="range" min="0" max="45" value="16"></div>
 <div><label for="apBright">سطوع المنتج</label><input id="apBright" type="range" min="70" max="135" value="104"></div>
 <div><label for="apContrast">التباين</label><input id="apContrast" type="range" min="70" max="140" value="106"></div>
@@ -115,25 +130,25 @@ body{padding-bottom:150px}.qtc-ba{grid-template-columns:1fr}}
 <div><label for="apRotate">تدوير المنتج</label><input id="apRotate" type="range" min="-30" max="30" value="0"></div>
 <div><label for="apFlip">عكس المنتج أفقيًا</label><select id="apFlip"><option value="0" selected>بدون عكس</option><option value="1">معكوس</option></select></div>
 </div>
-<h3>هوية متجرك</h3><div class="ap-ctl">
+</details><details class="ap-adv"><summary>هوية متجرك (اختياري)</summary><div class="ap-ctl">
 <div><label for="apLogo">شعار المتجر</label><input id="apLogo" type="file" accept="image/*"></div>
 <div><label for="apBrandColor">لون الهوية</label><input id="apBrandColor" type="color" value="#2A2536"></div>
 <div><label for="apStore">اسم المتجر</label><input id="apStore" type="text" placeholder="مثال: عطور الديرة" maxlength="40"></div>
 <div><label for="apWhats">رقم واتساب للطلب</label><input id="apWhats" type="tel" placeholder="965xxxxxxxx" maxlength="20"></div>
 <div><label for="apDialect">لهجة النصوص</label><select id="apDialect"><option value="kw" selected>كويتية</option><option value="sa">سعودية</option><option value="ae">إماراتية</option><option value="msa">فصحى</option></select></div>
 </div><p class="hint">هوية متجرك تُحفظ على جهازك فقط وتظهر على التصاميم والفيديو.</p>
-<button id="apGenerate" type="button">اصنع حزمتي الإعلانية</button>
+</details><button id="apGenerate" type="button">اصنع حزمتي الإعلانية</button>
 <p class="hint">المعاينة مجانية بعلامة مائية. الحزمة الكاملة $4.99: دقة كاملة بدون علامة، كل المشاهد والمقاسات، فيديو، وملف نصوص.</p>
-<h3>محرك WOW — أدوات مفتوحة المصدر على جهازك</h3>
+<details class="ap-adv"><summary>محرك WOW — أدوات متقدمة على جهازك</summary>
 <div class="ap-row"><button id="apUpscale" type="button">توضيح وتكبير المنتج Real-ESRGAN</button>
 <button id="apDepth" type="button">حساب العمق ثلاثي الأبعاد Depth Anything</button></div>
 <div class="ap-row"><button id="apAutoTheme" type="button">ثيم تلقائي من ألوان منتجك</button>
 <button id="apParallax" type="button">معاينة فيديو بارالاكس 3D</button></div>
 <canvas id="apDepthView" width="270" height="338" style="display:none;width:min(270px,100%);border-radius:16px;border:2px solid #2A2536;margin-top:.6rem"></canvas>
-<p class="hint">النماذج تُنزَّل مرة واحدة عند أول استخدام ثم تعمل من ذاكرة المتصفح. صورتك لا تغادر جهازك أبدًا.</p>
+<p class="hint">النماذج تُنزَّل مرة واحدة عند أول استخدام ثم تعمل من ذاكرة المتصفح. صورتك لا تغادر جهازك أبدًا.</p></details>
 </section>
 
-<section class="card"><h2>٣) تصاميمك</h2>
+<section class="card"><h2 id="apStep3">٣) تصاميمك</h2>
 <div class="ap-previews">
 <figure><figcaption>منشور مربع 1080×1080</figcaption><canvas id="apSq" width="540" height="540"></canvas></figure>
 <figure><figcaption>منشور طولي 1080×1350 — اسحب المنتج هنا</figcaption><canvas id="apPort" width="540" height="675"></canvas></figure>
@@ -147,12 +162,12 @@ body{padding-bottom:150px}.qtc-ba{grid-template-columns:1fr}}
 <div class="ap-var" id="apVarGrid" style="margin-top:.8rem"></div>
 <div class="ap-row"><button id="apDlFree" type="button">تنزيل المعاينة (علامة مائية)</button>
 <button id="apDlFull" type="button">تنزيل الدقة الكاملة — $4.99</button></div>
-<h2>٤) كاروسيل إنستغرام — ٥ شرائح</h2>
+<h2 id="apStep4">٤) كاروسيل إنستغرام — ٥ شرائح</h2>
 <p class="hint">هوك، فائدة، تفاصيل مكبّرة، عرض السعر، ودعوة شراء. نزّل كل شريحة لوحدها أو الكل ZIP.</p>
 <button id="apCarouselBtn" type="button">اصنع الكاروسيل</button>
 <div class="ap-car" id="apCarousel" style="margin-top:.8rem"></div>
 <div class="ap-row"><button id="apCarouselZip" type="button">تنزيل الكاروسيل كامل ZIP — $4.99</button></div>
-<h2>٥) فيديو إعلاني ١٠ ثوانٍ بموسيقى</h2>
+<h2 id="apStep5">٥) فيديو إعلاني ١٠ ثوانٍ بموسيقى</h2>
 <canvas id="apVideo" width="720" height="1280"></canvas>
 <div class="ap-row"><button id="apPlay" type="button">تشغيل المعاينة المتحركة</button>
 <button id="apRecord" type="button">تصدير الفيديو WebM — $4.99</button>
@@ -160,7 +175,7 @@ body{padding-bottom:150px}.qtc-ba{grid-template-columns:1fr}}
 <p class="hint">الفيديو ١٠ ثوانٍ عمودي: تنقّل بين ٣ مشاهد، نصوص عربية متحركة، ظهور السعر، وبطاقة أخيرة بشعارك وواتساب، مع إيقاع موسيقي مولّد داخل المتصفح يُدمج في التصدير. تصدير MP4 يستخدم ffmpeg.wasm داخل متصفحك (تنزيل ~31MB أول مرة فقط) فيخرج ملفًا جاهزًا لإنستغرام وتيك توك مباشرة، وإذا تعذّر على جهازك نعطيك WebM بدلًا منه.</p>
 </section></div>
 
-<section class="card"><h2>٦) نصوصك الجاهزة بلهجتك</h2><div id="apCopy" class="ap-out">اضغط «اصنع حزمتي الإعلانية» لتوليد النصوص والهوگات والكابشن.</div>
+<section class="card"><h2 id="apStep6">٦) نصوصك الجاهزة بلهجتك</h2><div id="apCopy" class="ap-out">اضغط «اصنع حزمتي الإعلانية» لتوليد النصوص والهوگات والكابشن.</div>
 <div class="ap-row"><button id="apCopyBtn" type="button">نسخ النصوص</button>
 <button id="apPack" type="button">تنزيل الحزمة كاملة ZIP — $4.99</button></div></section>
 
