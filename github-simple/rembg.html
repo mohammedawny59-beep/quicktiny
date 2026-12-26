@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>rembg — Remove an image background | GitHub, Simply · QuickTiny</title>
+<meta name="description" content="Removes image backgrounds automatically on your computer — one photo or a whole folder, handy for product shots.">
+<link rel="canonical" href="https://quicktinyv2.vercel.app/github-simple/rembg">
+<link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/github-simple/rembg">
+<link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/github-simple/rembg">
+<link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/github-simple/rembg">
+<meta property="og:title" content="rembg — Remove an image background | GitHub, Simply · QuickTiny">
+<meta property="og:description" content="Removes image backgrounds automatically on your computer — one photo or a whole folder, handy for product shots.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://quicktinyv2.vercel.app/github-simple/rembg">
+<meta property="og:image" content="https://quicktinyv2.vercel.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F7F2">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17141F">
+<script>(function(){try{var t=localStorage.getItem("qt-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://quicktinyv2.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "GitHub, Simply", "item": "https://quicktinyv2.vercel.app/github-simple"}, {"@type": "ListItem", "position": 3, "name": "rembg", "item": "https://quicktinyv2.vercel.app/github-simple/rembg"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "rembg", "description": "Removes image backgrounds automatically on your computer — one photo or a whole folder, handy for product shots.", "url": "https://quicktinyv2.vercel.app/github-simple/rembg", "applicationCategory": "Images & design", "operatingSystem": "Windows / macOS / Linux (Python)", "downloadUrl": "https://github.com/danielgatis/rembg", "sameAs": ["https://github.com/danielgatis/rembg"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is rembg free?", "acceptedAnswer": {"@type": "Answer", "text": "Free (mind the model license). The code is MIT-free, but the AI models have their own licenses — some newer models require a paid agreement for commercial use, so choose carefully for client work."}}, {"@type": "Question", "name": "What does rembg run on?", "acceptedAnswer": {"@type": "Answer", "text": "Windows / macOS / Linux (Python)."}}, {"@type": "Question", "name": "What do I need before starting with rembg?", "acceptedAnswer": {"@type": "Answer", "text": "Python + an image; the model downloads itself the first time (internet once)."}}]}</script>
+<style>
+:root{--bg:#F7F7F2;--ink:#17141F;--pear:#D8FF3E;--muted:#5C5866;--line:#E4E2D8;--card:#FFFFFF;--soft:#EFEEE4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Space Grotesk","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.7}
+html[lang=ar] body{font-family:"IBM Plex Sans Arabic","Space Grotesk",system-ui,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px 64px}
+header.top{display:flex;align-items:center;gap:16px;padding:24px 0 8px}
+.logo{font-weight:800;font-size:24px;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+.logo i{font-style:normal;background:var(--pear);border-radius:6px;padding:0 4px}
+.sp{flex:1}.pillbtn{min-height:48px;display:inline-flex;align-items:center;padding:8px 20px;border:1.5px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:700;background:transparent;cursor:pointer;font:inherit}
+.pillbtn:hover{background:var(--ink);color:var(--bg)}
+.crumb{color:var(--muted);font-size:14px;padding:8px 0}.crumb a{color:var(--muted)}
+h1{font-size:clamp(38px,7vw,72px);line-height:1.12;letter-spacing:-.02em;margin:16px 0 8px;font-weight:800}
+h1 .hl{background:var(--pear);padding:0 14px;border-radius:16px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.sub{font-size:clamp(17px,2.4vw,21px);color:var(--muted);max-width:720px;margin:0 0 24px}
+h2{font-size:clamp(26px,4vw,38px);line-height:1.25;margin:48px 0 16px;letter-spacing:-.01em}
+h3{margin:0 0 8px;font-size:22px}
+.eyebrow{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:var(--muted)}
+.finder{background:var(--ink);color:var(--bg);border-radius:32px;padding:32px 24px;margin:24px 0}
+.finder h2{margin:0 0 8px;color:var(--bg)}.finder p{color:#CFCBD8;margin:0 0 16px}
+.search{width:100%;min-height:56px;border-radius:999px;border:2px solid transparent;padding:12px 24px;font:inherit;font-size:17px;background:var(--bg);color:var(--ink)}
+.search:focus{outline:3px solid var(--pear);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.chip{min-height:48px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--bg);background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.chip[aria-pressed=true]{background:var(--pear);border-color:var(--pear);color:var(--ink)}
+.filters{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px}
+.filters label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700}
+.filters select{min-height:48px;border-radius:999px;padding:8px 16px;font:inherit;border:1.5px solid var(--bg);background:transparent;color:inherit}
+.filters select option{color:var(--ink)}
+.count{font-weight:700;margin:24px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:8px;color:var(--ink);text-decoration:none;transition:transform .18s ease,border-color .18s ease}
+.card:hover{transform:translateY(-3px);border-color:var(--ink)}
+.card .need{font-size:14px;font-weight:700;color:var(--muted)}
+.card p{margin:0;color:#3A3644}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.tag{background:var(--soft);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700}
+.tag.cat{background:var(--pear)}
+.go{font-weight:800;margin-top:8px}
+.note{background:var(--soft);border-radius:24px;padding:24px;margin:24px 0}
+.note p{margin:0 0 8px}.note p:last-child{margin:0}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(440px,100%),1fr));gap:16px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
+.q .n{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:999px;background:var(--ink);color:var(--pear);font-weight:800;font-size:18px;margin-bottom:8px}
+.q ol{margin:8px 0;padding-inline-start:24px}.q li{margin:8px 0}
+.q p{margin:8px 0}
+code{background:var(--soft);border-radius:8px;padding:2px 8px;font-size:.92em;direction:ltr;unicode-bidi:embed;word-break:break-all}
+.btns{display:flex;flex-wrap:wrap;gap:16px;margin:24px 0}
+.btn{min-height:56px;display:inline-flex;align-items:center;padding:12px 32px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:800;text-decoration:none;border:1.5px solid var(--ink)}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn:hover{background:var(--pear);color:var(--ink);border-color:var(--ink)}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 24px;margin:8px 0}
+.faq summary{font-weight:800;cursor:pointer;min-height:32px}
+.faq p{margin:8px 0 0;color:#3A3644}
+footer{border-top:1px solid var(--line);margin-top:64px;padding-top:24px;color:var(--muted);font-size:14px}
+footer a{color:var(--ink)}
+.noresult{font-weight:700;padding:24px 0}
+@media(max-width:560px){.wrap{padding:0 16px 48px}.finder{padding:24px 16px;border-radius:24px}h1{font-size:38px}.btn{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<link rel="stylesheet" href="/assets/qt-unify.css?v=identityc20261226">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="logo" href="/">QuickTiny<i>.</i></a>
+<span class="sp"></span>
+<a class="pillbtn" href="/ar/github-simple/rembg" hreflang="ar">العربية</a>
+</header>
+<nav class="crumb" aria-label="breadcrumb"><a href="/">Home</a> › <a href="/github-simple">GitHub, Simply</a> › <a href="/github-simple/rembg">rembg</a></nav><main>
+<p class="eyebrow">Images &amp; design · Remove an image background</p>
+<h1>rembg</h1>
+<p class="sub">Removes image backgrounds automatically on your computer — one photo or a whole folder, handy for product shots.</p>
+<span class="meta"><span class="tag cat">Images &amp; design</span><span class="tag">Medium (command line)</span><span class="tag">Free (mind the model license)</span><span class="tag">Windows / macOS / Linux (Python)</span></span>
+<div class="btns">
+<a class="btn" href="https://github.com/danielgatis/rembg" target="_blank" rel="noopener noreferrer">Download / start from the official link</a>
+<a class="btn alt" href="https://github.com/danielgatis/rembg" target="_blank" rel="noopener noreferrer">Project page on GitHub</a>
+</div>
+<div class="qgrid">
+<section class="q"><span class="n">1</span><h2 style="margin:0 0 8px;font-size:24px">1 · What is it?</h2><p>Removes image backgrounds automatically on your computer — one photo or a whole folder, handy for product shots.</p><h3>The maker&#x27;s explanation, simplified</h3><p>The project presents it as a local AI background remover, built for developers though its basic command is simple.</p></section>
+<section class="q"><span class="n">2</span><h2 style="margin:0 0 8px;font-size:24px">2 · What is it for? How does it help you?</h2><p>Prepare product photos with clean backgrounds without paying per image.</p><h3>A practical example</h3><p>A whole folder of product photos gets transparent backgrounds in one batch.</p></section>
+<section class="q"><span class="n">3</span><h2 style="margin:0 0 8px;font-size:24px">3 · How do you set it up?</h2><ol><li>Install Python, then: pip install &quot;rembg[cpu,cli]&quot;</li><li>One image: rembg i input.png output.png</li><li>A whole folder: rembg p</li></ol></section>
+<section class="q"><span class="n">4</span><h2 style="margin:0 0 8px;font-size:24px">4 · What does it need from you?</h2><p>Python + an image; the model downloads itself the first time (internet once).</p><p><strong>Device:</strong> Windows / macOS / Linux (Python)</p><p><strong>Difficulty:</strong> Medium (command line)</p><p><strong>Cost:</strong> Free (mind the model license)</p></section>
+</div>
+<div class="note"><h3>Safety &amp; license, in plain language</h3><p>Your images stay on your device; don&#x27;t run server mode (rembg s) exposed on a network unprotected.</p><p>The code is MIT-free, but the AI models have their own licenses — some newer models require a paid agreement for commercial use, so choose carefully for client work.</p></div>
+<section class="faq"><h2>Questions you might have</h2><details><summary>Is rembg free?</summary><p>Free (mind the model license). The code is MIT-free, but the AI models have their own licenses — some newer models require a paid agreement for commercial use, so choose carefully for client work.</p></details><details><summary>What does rembg run on?</summary><p>Windows / macOS / Linux (Python).</p></details><details><summary>What do I need before starting with rembg?</summary><p>Python + an image; the model downloads itself the first time (internet once).</p></details></section>
+<h2>Tools close to your need</h2>
+<div class="grid"><a class="card" href="/github-simple/upscayl" data-need="images" data-diff="easy" data-devices="windows mac linux" data-cost="free" data-search="Upscayl Enlarge a blurry image Enlarges small or blurry images with AI and sharpens them, on your own computer. Images &amp; design upscale image ai تكبير صورة ضبابية تحسين جودة ذكاء">
+<span class="need">Enlarge a blurry image</span>
+<h3>Upscayl</h3>
+<p>Enlarges small or blurry images with AI and sharpens them, on your own computer.</p>
+<span class="meta"><span class="tag cat">Images &amp; design</span><span class="tag">Easy (if your computer qualifies)</span><span class="tag">Free</span><span class="tag">Windows / macOS / Linux — needs a Vulkan GPU</span></span>
+<span class="go">See details &amp; steps →</span>
+</a>
+<a class="card" href="/github-simple/excalidraw" data-need="images" data-diff="easy" data-devices="browser android ios" data-cost="freemium" data-search="Excalidraw Sketch a diagram or idea A browser whiteboard for sketching diagrams and ideas in a hand-drawn style, shareable by link, nothing to install. Images &amp; design whiteboard diagram sketch سبورة مخطط رسم أفكار شرح">
+<span class="need">Sketch a diagram or idea</span>
+<h3>Excalidraw</h3>
+<p>A browser whiteboard for sketching diagrams and ideas in a hand-drawn style, shareable by link, nothing to install.</p>
+<span class="meta"><span class="tag cat">Images &amp; design</span><span class="tag">Easy</span><span class="tag">Free + paid Excalidraw+ for teams</span><span class="tag">Browser (computer and phone)</span></span>
+<span class="go">See details &amp; steps →</span>
+</a>
+<a class="card" href="/github-simple/n8n" data-need="automation" data-diff="medium" data-devices="browser" data-cost="freemium" data-search="n8n Automate repetitive work Connect your apps with visual steps so repetitive work runs itself — e.g. new order → email + spreadsheet row. Automation automation workflow أتمتة ربط تطبيقات متجر طلبات إيميل جدول zapier بديل">
+<span class="need">Automate repetitive work</span>
+<h3>n8n</h3>
+<p>Connect your apps with visual steps so repetitive work runs itself — e.g. new order → email + spreadsheet row.</p>
+<span class="meta"><span class="tag cat">Automation</span><span class="tag">Medium (cloud) / needs help (self-hosted)</span><span class="tag">Free self-hosted + paid cloud</span><span class="tag">Browser (cloud or your server)</span></span>
+<span class="go">See details &amp; steps →</span>
+</a></div>
+<p style="margin-top:32px"><a class="pillbtn" href="/github-simple">← All GitHub, Simply tools</a></p>
+</main>
+<footer><p>QuickTiny — simple free tools. Download links are official only; check each tool&#x27;s license before specific commercial use.</p>
+<p><a href="/">Home</a> · <a href="/github-simple">GitHub, Simply</a> · <a href="/categories/github-simple">Categories</a></p></footer>
+</div>
+<script defer src="/assets/qt-unify.js?v=identityc20261226"></script>
+</body>
+</html>

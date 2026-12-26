@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HandBrake — أضغط أو أحوّل فيديو | GitHub ببساطة · QuickTiny</title>
+<meta name="description" content="يضغط الفيديو الكبير لحجم أصغر ويحوّله لصيغة تشتغل على الجوال والتلفزيون، بإعدادات جاهزة.">
+<link rel="canonical" href="https://quicktinyv2.vercel.app/ar/github-simple/handbrake">
+<link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/github-simple/handbrake">
+<link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/github-simple/handbrake">
+<link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/github-simple/handbrake">
+<meta property="og:title" content="HandBrake — أضغط أو أحوّل فيديو | GitHub ببساطة · QuickTiny">
+<meta property="og:description" content="يضغط الفيديو الكبير لحجم أصغر ويحوّله لصيغة تشتغل على الجوال والتلفزيون، بإعدادات جاهزة.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://quicktinyv2.vercel.app/ar/github-simple/handbrake">
+<meta property="og:image" content="https://quicktinyv2.vercel.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F7F2">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17141F">
+<script>(function(){try{var t=localStorage.getItem("qt-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://quicktinyv2.vercel.app/ar"}, {"@type": "ListItem", "position": 2, "name": "GitHub ببساطة", "item": "https://quicktinyv2.vercel.app/ar/github-simple"}, {"@type": "ListItem", "position": 3, "name": "HandBrake", "item": "https://quicktinyv2.vercel.app/ar/github-simple/handbrake"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "HandBrake", "description": "يضغط الفيديو الكبير لحجم أصغر ويحوّله لصيغة تشتغل على الجوال والتلفزيون، بإعدادات جاهزة.", "url": "https://quicktinyv2.vercel.app/ar/github-simple/handbrake", "applicationCategory": "فيديو", "operatingSystem": "Windows / macOS / Linux", "downloadUrl": "https://handbrake.fr/downloads.php", "sameAs": ["https://github.com/HandBrake/HandBrake"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "ar"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "هل HandBrake مجاني؟", "acceptedAnswer": {"@type": "Answer", "text": "مجاني. مجاني، GPL-2.0 (معظمه)."}}, {"@type": "Question", "name": "على شو بيشتغل HandBrake؟", "acceptedAnswer": {"@type": "Answer", "text": "Windows / macOS / Linux."}}, {"@type": "Question", "name": "شو بحتاج قبل ما أبدأ بـHandBrake؟", "acceptedAnswer": {"@type": "Answer", "text": "تثبيت فقط، بدون حساب؛ وملف فيديو."}}]}</script>
+<style>
+:root{--bg:#F7F7F2;--ink:#17141F;--pear:#D8FF3E;--muted:#5C5866;--line:#E4E2D8;--card:#FFFFFF;--soft:#EFEEE4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Space Grotesk","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.7}
+html[lang=ar] body{font-family:"IBM Plex Sans Arabic","Space Grotesk",system-ui,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px 64px}
+header.top{display:flex;align-items:center;gap:16px;padding:24px 0 8px}
+.logo{font-weight:800;font-size:24px;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+.logo i{font-style:normal;background:var(--pear);border-radius:6px;padding:0 4px}
+.sp{flex:1}.pillbtn{min-height:48px;display:inline-flex;align-items:center;padding:8px 20px;border:1.5px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:700;background:transparent;cursor:pointer;font:inherit}
+.pillbtn:hover{background:var(--ink);color:var(--bg)}
+.crumb{color:var(--muted);font-size:14px;padding:8px 0}.crumb a{color:var(--muted)}
+h1{font-size:clamp(38px,7vw,72px);line-height:1.12;letter-spacing:-.02em;margin:16px 0 8px;font-weight:800}
+h1 .hl{background:var(--pear);padding:0 14px;border-radius:16px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.sub{font-size:clamp(17px,2.4vw,21px);color:var(--muted);max-width:720px;margin:0 0 24px}
+h2{font-size:clamp(26px,4vw,38px);line-height:1.25;margin:48px 0 16px;letter-spacing:-.01em}
+h3{margin:0 0 8px;font-size:22px}
+.eyebrow{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:var(--muted)}
+.finder{background:var(--ink);color:var(--bg);border-radius:32px;padding:32px 24px;margin:24px 0}
+.finder h2{margin:0 0 8px;color:var(--bg)}.finder p{color:#CFCBD8;margin:0 0 16px}
+.search{width:100%;min-height:56px;border-radius:999px;border:2px solid transparent;padding:12px 24px;font:inherit;font-size:17px;background:var(--bg);color:var(--ink)}
+.search:focus{outline:3px solid var(--pear);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.chip{min-height:48px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--bg);background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.chip[aria-pressed=true]{background:var(--pear);border-color:var(--pear);color:var(--ink)}
+.filters{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px}
+.filters label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700}
+.filters select{min-height:48px;border-radius:999px;padding:8px 16px;font:inherit;border:1.5px solid var(--bg);background:transparent;color:inherit}
+.filters select option{color:var(--ink)}
+.count{font-weight:700;margin:24px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:8px;color:var(--ink);text-decoration:none;transition:transform .18s ease,border-color .18s ease}
+.card:hover{transform:translateY(-3px);border-color:var(--ink)}
+.card .need{font-size:14px;font-weight:700;color:var(--muted)}
+.card p{margin:0;color:#3A3644}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.tag{background:var(--soft);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700}
+.tag.cat{background:var(--pear)}
+.go{font-weight:800;margin-top:8px}
+.note{background:var(--soft);border-radius:24px;padding:24px;margin:24px 0}
+.note p{margin:0 0 8px}.note p:last-child{margin:0}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(440px,100%),1fr));gap:16px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
+.q .n{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:999px;background:var(--ink);color:var(--pear);font-weight:800;font-size:18px;margin-bottom:8px}
+.q ol{margin:8px 0;padding-inline-start:24px}.q li{margin:8px 0}
+.q p{margin:8px 0}
+code{background:var(--soft);border-radius:8px;padding:2px 8px;font-size:.92em;direction:ltr;unicode-bidi:embed;word-break:break-all}
+.btns{display:flex;flex-wrap:wrap;gap:16px;margin:24px 0}
+.btn{min-height:56px;display:inline-flex;align-items:center;padding:12px 32px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:800;text-decoration:none;border:1.5px solid var(--ink)}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn:hover{background:var(--pear);color:var(--ink);border-color:var(--ink)}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 24px;margin:8px 0}
+.faq summary{font-weight:800;cursor:pointer;min-height:32px}
+.faq p{margin:8px 0 0;color:#3A3644}
+footer{border-top:1px solid var(--line);margin-top:64px;padding-top:24px;color:var(--muted);font-size:14px}
+footer a{color:var(--ink)}
+.noresult{font-weight:700;padding:24px 0}
+@media(max-width:560px){.wrap{padding:0 16px 48px}.finder{padding:24px 16px;border-radius:24px}h1{font-size:38px}.btn{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<link rel="stylesheet" href="/assets/qt-unify.css?v=identityc20261226">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="logo" href="/ar">QuickTiny<i>.</i></a>
+<span class="sp"></span>
+<a class="pillbtn" href="/github-simple/handbrake" hreflang="en">English</a>
+</header>
+<nav class="crumb" aria-label="breadcrumb"><a href="/ar">الرئيسية</a> › <a href="/ar/github-simple">GitHub ببساطة</a> › <a href="/ar/github-simple/handbrake">HandBrake</a></nav><main>
+<p class="eyebrow">فيديو · أضغط أو أحوّل فيديو</p>
+<h1>HandBrake</h1>
+<p class="sub">يضغط الفيديو الكبير لحجم أصغر ويحوّله لصيغة تشتغل على الجوال والتلفزيون، بإعدادات جاهزة.</p>
+<span class="meta"><span class="tag cat">فيديو</span><span class="tag">سهل</span><span class="tag">مجاني</span><span class="tag">Windows / macOS / Linux</span></span>
+<div class="btns">
+<a class="btn" href="https://handbrake.fr/downloads.php" target="_blank" rel="noopener noreferrer">التنزيل / البدء من الرابط الرسمي</a>
+<a class="btn alt" href="https://github.com/HandBrake/HandBrake" target="_blank" rel="noopener noreferrer">صفحة المشروع على GitHub</a>
+</div>
+<div class="qgrid">
+<section class="q"><span class="n">1</span><h2 style="margin:0 0 8px;font-size:24px">١ · شو هي؟</h2><p>يضغط الفيديو الكبير لحجم أصغر ويحوّله لصيغة تشتغل على الجوال والتلفزيون، بإعدادات جاهزة.</p><h3>شرح صاحب الأداة، مبسّط</h3><p>صاحب المشروع بيشرحه كمحول فيديو مفتوح المصدر: تختار إعدادًا جاهزًا وهو يضبط الجودة والحجم عنك.</p></section>
+<section class="q"><span class="n">2</span><h2 style="margin:0 0 8px;font-size:24px">٢ · شو هدفها؟ شو بتفيدك؟</h2><p>تبعث فيديو كبير بالإيميل/واتساب أو ترفعه بسرعة بدون ما يخرب شكله.</p><h3>مثال عملي</h3><p>فيديو 800 ميجا من الكاميرا بيصير نسخة خفيفة للجوال بضغطة واحدة.</p></section>
+<section class="q"><span class="n">3</span><h2 style="margin:0 0 8px;font-size:24px">٣ · كيف تزبّطها؟</h2><ol><li>ثبّت البرنامج من الموقع الرسمي.</li><li>افتح ملف الفيديو.</li><li>اختر إعدادًا جاهزًا (جوال/ويب) واضغط بدء.</li></ol></section>
+<section class="q"><span class="n">4</span><h2 style="margin:0 0 8px;font-size:24px">٤ · شو محتاجة منك؟</h2><p>تثبيت فقط، بدون حساب؛ وملف فيديو.</p><p><strong>الجهاز:</strong> Windows / macOS / Linux</p><p><strong>الصعوبة:</strong> سهل</p><p><strong>التكلفة:</strong> مجاني</p></section>
+</div>
+<div class="note"><h3>أمان وترخيص، بلغة بسيطة</h3><p>handbrake.fr فقط — ظهرت تاريخيًا نسخ مزيفة ملغومة على مواقع تنزيل وسيطة.</p><p>مجاني، GPL-2.0 (معظمه).</p></div>
+<section class="faq"><h2>أسئلة بتخطر ببالك</h2><details><summary>هل HandBrake مجاني؟</summary><p>مجاني. مجاني، GPL-2.0 (معظمه).</p></details><details><summary>على شو بيشتغل HandBrake؟</summary><p>Windows / macOS / Linux.</p></details><details><summary>شو بحتاج قبل ما أبدأ بـHandBrake؟</summary><p>تثبيت فقط، بدون حساب؛ وملف فيديو.</p></details></section>
+<h2>أدوات قريبة من حاجتك</h2>
+<div class="grid"><a class="card" href="/ar/github-simple/shotcut" data-need="video" data-diff="easy-medium" data-devices="windows mac linux" data-cost="free" data-search="Shotcut أمنتج فيديو برنامج مونتاج فيديو كامل: قص، ترتيب مقاطع، نصوص، فلاتر، وتصدير — بديل مجاني لبرامج المونتاج المدفوعة. فيديو video editor montage مونتاج قص فيديو ريلز premiere بديل مجاني">
+<span class="need">أمنتج فيديو</span>
+<h3>Shotcut</h3>
+<p>برنامج مونتاج فيديو كامل: قص، ترتيب مقاطع، نصوص، فلاتر، وتصدير — بديل مجاني لبرامج المونتاج المدفوعة.</p>
+<span class="meta"><span class="tag cat">فيديو</span><span class="tag">سهل–متوسط</span><span class="tag">مجاني بالكامل</span><span class="tag">Windows / macOS / Linux</span></span>
+<span class="go">شوف التفاصيل والخطوات ←</span>
+</a>
+<a class="card" href="/ar/github-simple/obs-studio" data-need="video" data-diff="medium" data-devices="windows mac linux" data-cost="free" data-search="OBS Studio أسجّل شاشتي أو أبث يسجّل شاشتك ويبث مباشرة، مع ترتيب مشاهد (شاشة + كاميرا + صوت) مثل صانعي المحتوى. فيديو screen record stream تسجيل شاشة بث مباشر يوتيوب شرح">
+<span class="need">أسجّل شاشتي أو أبث</span>
+<h3>OBS Studio</h3>
+<p>يسجّل شاشتك ويبث مباشرة، مع ترتيب مشاهد (شاشة + كاميرا + صوت) مثل صانعي المحتوى.</p>
+<span class="meta"><span class="tag cat">فيديو</span><span class="tag">متوسط</span><span class="tag">مجاني</span><span class="tag">Windows / macOS / Linux</span></span>
+<span class="go">شوف التفاصيل والخطوات ←</span>
+</a>
+<a class="card" href="/ar/github-simple/yt-dlp" data-need="video" data-diff="medium" data-devices="windows mac linux" data-cost="free" data-search="yt-dlp أحفظ فيديو للمشاهدة دون اتصال يحفظ فيديو أو صوت من مواقع كثيرة على جهازك للمشاهدة دون اتصال، بأمر واحد. فيديو download video offline تنزيل حفظ فيديو صوت دون اتصال">
+<span class="need">أحفظ فيديو للمشاهدة دون اتصال</span>
+<h3>yt-dlp</h3>
+<p>يحفظ فيديو أو صوت من مواقع كثيرة على جهازك للمشاهدة دون اتصال، بأمر واحد.</p>
+<span class="meta"><span class="tag cat">فيديو</span><span class="tag">متوسط (سطر أوامر بسيط)</span><span class="tag">مجاني</span><span class="tag">Windows / macOS / Linux</span></span>
+<span class="go">شوف التفاصيل والخطوات ←</span>
+</a></div>
+<p style="margin-top:32px"><a class="pillbtn" href="/ar/github-simple">← كل أدوات GitHub ببساطة</a></p>
+</main>
+<footer><p>QuickTiny — أدوات مجانية بسيطة. روابط التنزيل رسمية فقط؛ راجع ترخيص كل أداة قبل الاستخدام التجاري الخاص.</p>
+<p><a href="/ar">الرئيسية</a> · <a href="/ar/github-simple">GitHub ببساطة</a> · <a href="/ar/categories/github-simple">التصنيفات</a></p></footer>
+</div>
+<script defer src="/assets/qt-unify.js?v=identityc20261226"></script>
+</body>
+</html>
