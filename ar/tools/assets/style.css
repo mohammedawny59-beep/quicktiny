@@ -20,3 +20,59 @@ html:is([data-theme="dark"],[data-qt-theme="dark"]) input[type="checkbox"],html:
 .result .qt-history-list li,.result .qt-whatif-out,.result .qt-share-status{color:#F7F7F2!important}
 button:disabled{opacity:.55}
 html:is([data-theme="dark"],[data-qt-theme="dark"]) .result,html:is([data-theme="dark"],[data-qt-theme="dark"]) .card.result,html:is([data-theme="dark"],[data-qt-theme="dark"]) .result-panel,html:is([data-theme="dark"],[data-qt-theme="dark"]) .vc2-out,html:is([data-theme="dark"],[data-qt-theme="dark"]) .ap-out{background:linear-gradient(155deg,#1E1A29,#121017)!important;color:#F7F7F2!important;border:1px solid rgba(247,247,242,.3)!important}
+
+/* ===== Design audit fix 2026-12-26 (Identity C kept) =====
+   Root cause of "ugly pills": .benefits>* / .trust>* were in the glass-card
+   group (radius 24 + border + shadow, no block padding), and .faq-item got
+   card padding 24px + summary padding. Lists are text, not cards. */
+/* --- clean lists: no pills, editorial rows with hairline dividers --- */
+.benefits,.trust{list-style:none;padding:0;margin:16px 0;display:block}
+.benefits>li,.trust>li,.benefits>*,.trust>*{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:inherit!important;position:relative;padding:10px 0 10px 30px;padding-inline:30px 0;margin:0;font-size:15px;line-height:1.6}
+[dir="rtl"] .benefits>li,[dir="rtl"] .trust>li{padding:10px 30px 10px 0}
+.benefits>li+li,.trust>li+li{border-top:1px solid rgba(23,20,31,.10)!important}
+.benefits>li::before,.trust>li::before{content:"✓";position:absolute;inset-inline-start:0;top:11px;width:20px;height:20px;border-radius:50%;background:#D8FF3E;color:#17141F;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+html:is([data-theme="dark"],[data-qt-theme="dark"]) .benefits>li+li,html:is([data-theme="dark"],[data-qt-theme="dark"]) .trust>li+li{border-top-color:rgba(247,247,242,.14)!important}
+main ul:not(.benefits):not(.trust),main ol,.content ul,.content ol{padding-inline-start:22px;margin:12px 0 20px}
+main li,.content li{margin-bottom:8px;line-height:1.65}
+main li::marker,.content li::marker{color:#17141F;font-weight:700}
+html:is([data-theme="dark"],[data-qt-theme="dark"]) main li::marker{color:#D8FF3E}
+/* --- FAQ: quiet rows, one padding, modest radius --- */
+.faq-item{background:rgba(255,255,255,.65)!important;border:1px solid rgba(23,20,31,.14)!important;border-radius:16px!important;box-shadow:none!important;padding:0 20px!important;margin:0 0 8px!important;backdrop-filter:none!important}
+.faq-item summary{padding:16px 0!important;min-height:24px;font-size:15.5px;line-height:1.45}
+.faq-item p{margin:0 0 16px!important;line-height:1.7}
+.faq-item[open]{border-color:rgba(23,20,31,.35)!important}
+html:is([data-theme="dark"],[data-qt-theme="dark"]) .faq-item{background:rgba(247,247,242,.06)!important;border-color:rgba(247,247,242,.18)!important}
+/* --- shape/spacing consistency (8/16/24) --- */
+.card,.tool-card,.tool-panel,.guide-card,.scenario-card,.related,.formula,.disclaimer{border-radius:20px!important}
+.related-grid a,.qt-cross a{border-radius:16px!important;padding:16px!important}
+input,select,textarea{border-radius:14px!important}
+.chip,.badge,.tag{min-height:36px!important;padding:6px 14px!important;font-size:13px}
+main section{margin-top:48px}
+main h2{margin:40px 0 16px;line-height:1.25}
+main h3{margin:24px 0 8px}
+.grid,.cards,.tools-grid,.ch-grid,.related-grid{gap:16px!important}
+@media(max-width:640px){.wrap{padding-inline:20px}main section{margin-top:40px}.card,.tool-card{padding:20px!important}}
+/* duplicate breadcrumb: page-native .crumb wins, injected .qt-crumb removed by JS; hide if both slip through */
+body:has(.crumb) .qt-crumb,body:has(.breadcrumb) .qt-crumb{display:none!important}
+/* --- compact footer: categories/main/legal visible, all-tools collapsed --- */
+footer{margin-top:64px!important;padding:40px 0 32px!important;border-radius:24px 24px 0 0}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:24px!important}
+.footer-col h2,.footer-col h3,.footer-col h4,.footer-col .fc-title{display:block;margin:0 0 12px!important}
+.footer-col a{display:flex!important;align-items:center;min-height:36px!important;padding:4px 0!important;margin:0!important;width:auto!important;font-size:14px;line-height:1.4}
+footer a{min-height:36px}
+.footer-bottom{margin-top:24px!important;padding-top:16px!important}
+.qt-footlinks{display:none!important} /* duplicate of grid+legal; JS keeps legal row */
+.qt-legal{padding:12px 0 0!important;justify-content:flex-start!important}
+.qt-legal a{min-height:36px;display:inline-flex;align-items:center}
+/* pre-JS / no-JS fallback: cap each column so footer never explodes.
+   Links stay in DOM (crawlable); JS replaces cap with expandable <details>. */
+footer:not(.qt-foot-compact) .footer-col>a:nth-of-type(n+7){display:none!important}
+.qt-foot-more{margin-top:4px}
+.qt-foot-more summary{cursor:pointer;list-style:none;min-height:36px;display:flex;align-items:center;font-size:14px;font-weight:700;color:#D8FF3E;padding:4px 0}
+.qt-foot-more summary::-webkit-details-marker{display:none}
+.qt-foot-more summary::after{content:"+";margin-inline-start:8px;font-weight:800}
+.qt-foot-more[open] summary::after{content:"–"}
+.qt-foot-more a{display:flex!important}
+@media(max-width:640px){footer{padding-bottom:104px!important}.footer-grid{grid-template-columns:1fr 1fr;gap:20px 16px!important}}
+@media(max-width:380px){.footer-grid{grid-template-columns:1fr}}
+.qt-cross a{display:block!important}.qt-cross a b{display:block;margin-bottom:4px;line-height:1.35}.qt-cross a span{display:block;line-height:1.55;opacity:.85}
