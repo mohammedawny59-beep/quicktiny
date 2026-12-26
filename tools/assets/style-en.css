@@ -8,4 +8,7 @@ html{direction:ltr}:root{--bg:#F7F7F2;--bg2:#EFEFE8;--card:#fff;--ink:#17141F;--
 .qt-totop{padding:0!important;line-height:1!important;text-align:center}
 .qt-totop.show{display:flex!important;align-items:center;justify-content:center}
 input[type="checkbox"],input[type="radio"]{appearance:auto;-webkit-appearance:auto;width:22px!important;height:22px!important;min-width:22px;min-height:0!important;padding:0!important;margin:0;flex:0 0 22px;border:0!important;background:transparent!important;box-shadow:none!important;accent-color:#17141F;vertical-align:middle}
+
+.tool-card .qt-country-badge{position:static!important;align-self:flex-start;margin-top:8px;background:#D8FF3E!important;color:#17141F!important;border-radius:999px;padding:4px 12px;font-size:.8rem;font-weight:900;line-height:1.4}
+.tool-card{gap:8px}
 html:is([data-theme="dark"],[data-qt-theme="dark"]) input[type="checkbox"],html:is([data-theme="dark"],[data-qt-theme="dark"]) input[type="radio"]{accent-color:#D8FF3E}
