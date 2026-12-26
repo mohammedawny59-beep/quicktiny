@@ -179,3 +179,7 @@ html body a[style*="255,255,255"]{background:#F7F7F2!important;color:#17141F!imp
 /* P0 v6 */
 html:is([data-theme="dark"],[data-qt-theme="dark"]) body [style*="#F7F7F2"] h2,html:is([data-theme="dark"],[data-qt-theme="dark"]) body [style*="#F7F7F2"] p,html:is([data-theme="dark"],[data-qt-theme="dark"]) body [style*="rgb(247, 247, 242)"] h2,html:is([data-theme="dark"],[data-qt-theme="dark"]) body [style*="rgb(247, 247, 242)"] p{color:#17141F!important}
 body .vc2-note,body .vc2-note strong,body .ap-note,body .ap-note strong{color:#17141F!important}
+/* P0 v7 live-QA follow-up */
+html:is([data-theme="dark"],[data-qt-theme="dark"]) body main a[style*="255,255,255"],html:is([data-theme="dark"],[data-qt-theme="dark"]) body main a[style*="255, 255, 255"]{background:#F7F7F2!important;color:#17141F!important}
+html:is([data-theme="dark"],[data-qt-theme="dark"]) body main .vc2-note,html:is([data-theme="dark"],[data-qt-theme="dark"]) body main .vc2-note strong,html:is([data-theme="dark"],[data-qt-theme="dark"]) body main .ap-note strong{color:#17141F!important}
+html:is([data-theme="dark"],[data-qt-theme="dark"]) body .qt-crumb{background:#121017!important}
