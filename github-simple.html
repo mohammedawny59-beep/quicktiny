@@ -24,62 +24,54 @@
 <style>
 :root{--bg:#F7F7F2;--ink:#17141F;--pear:#D8FF3E;--muted:#5C5866;--line:#E4E2D8;--card:#FFFFFF;--soft:#EFEEE4}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Space Grotesk","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.7}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Space Grotesk","IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.6}
 html[lang=ar] body{font-family:"IBM Plex Sans Arabic","Space Grotesk",system-ui,sans-serif}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px 64px}
-header.top{display:flex;align-items:center;gap:16px;padding:24px 0 8px}
-.logo{font-weight:800;font-size:24px;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
-.logo i{font-style:normal;background:var(--pear);border-radius:6px;padding:0 4px}
-.sp{flex:1}.pillbtn{min-height:48px;display:inline-flex;align-items:center;padding:8px 20px;border:1.5px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:700;background:transparent;cursor:pointer;font:inherit}
-.pillbtn:hover{background:var(--ink);color:var(--bg)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px 56px}
+header.top{display:flex;align-items:center;gap:16px;padding:20px 0 4px}
+.logo{font-weight:800;font-size:24px;color:var(--ink);text-decoration:none}.logo i{font-style:normal;background:var(--pear);border-radius:6px;padding:0 4px}
+.sp{flex:1}.pillbtn{min-height:48px;display:inline-flex;align-items:center;padding:8px 20px;border:1.5px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:700;background:transparent}
 .crumb{color:var(--muted);font-size:14px;padding:8px 0}.crumb a{color:var(--muted)}
-h1{font-size:clamp(38px,7vw,72px);line-height:1.12;letter-spacing:-.02em;margin:16px 0 8px;font-weight:800}
-h1 .hl{background:var(--pear);padding:0 14px;border-radius:16px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.sub{font-size:clamp(17px,2.4vw,21px);color:var(--muted);max-width:720px;margin:0 0 24px}
-h2{font-size:clamp(26px,4vw,38px);line-height:1.25;margin:48px 0 16px;letter-spacing:-.01em}
-h3{margin:0 0 8px;font-size:22px}
+h1{font-size:clamp(36px,6vw,64px);line-height:1.12;margin:12px 0 8px;font-weight:800}
+h1 .hl{background:var(--pear);padding:0 12px;border-radius:14px;box-decoration-break:clone}
+.sub{font-size:18px;color:var(--muted);max-width:720px;margin:0 0 20px}
+h2{font-size:clamp(24px,4vw,34px);line-height:1.25;margin:40px 0 14px}
+h3{margin:0;font-size:20px;line-height:1.3}
 .eyebrow{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:var(--muted)}
-.finder{background:var(--ink);color:var(--bg);border-radius:32px;padding:32px 24px;margin:24px 0}
-.finder h2{margin:0 0 8px;color:var(--bg)}.finder p{color:#CFCBD8;margin:0 0 16px}
-.search{width:100%;min-height:56px;border-radius:999px;border:2px solid transparent;padding:12px 24px;font:inherit;font-size:17px;background:var(--bg);color:var(--ink)}
-.search:focus{outline:3px solid var(--pear);outline-offset:2px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
-.chip{min-height:48px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--bg);background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
-.chip[aria-pressed=true]{background:var(--pear);border-color:var(--pear);color:var(--ink)}
-.filters{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px}
-.filters label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700}
-.filters select{min-height:48px;border-radius:999px;padding:8px 16px;font:inherit;border:1.5px solid var(--bg);background:transparent;color:inherit}
-.filters select option{color:var(--ink)}
-.count{font-weight:700;margin:24px 0 8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:8px;color:var(--ink);text-decoration:none;transition:transform .18s ease,border-color .18s ease}
-.card:hover{transform:translateY(-3px);border-color:var(--ink)}
-.card .need{font-size:14px;font-weight:700;color:var(--muted)}
-.card p{margin:0;color:#3A3644}
-.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
-.tag{background:var(--soft);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700}
-.tag.cat{background:var(--pear)}
-.go{font-weight:800;margin-top:8px}
-.note{background:var(--soft);border-radius:24px;padding:24px;margin:24px 0}
-.note p{margin:0 0 8px}.note p:last-child{margin:0}
-.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(440px,100%),1fr));gap:16px}
-.q{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
-.q .n{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:999px;background:var(--ink);color:var(--pear);font-weight:800;font-size:18px;margin-bottom:8px}
-.q ol{margin:8px 0;padding-inline-start:24px}.q li{margin:8px 0}
-.q p{margin:8px 0}
-code{background:var(--soft);border-radius:8px;padding:2px 8px;font-size:.92em;direction:ltr;unicode-bidi:embed;word-break:break-all}
-.btns{display:flex;flex-wrap:wrap;gap:16px;margin:24px 0}
-.btn{min-height:56px;display:inline-flex;align-items:center;padding:12px 32px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:800;text-decoration:none;border:1.5px solid var(--ink)}
-.btn.alt{background:transparent;color:var(--ink)}
-.btn:hover{background:var(--pear);color:var(--ink);border-color:var(--ink)}
-.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 24px;margin:8px 0}
-.faq summary{font-weight:800;cursor:pointer;min-height:32px}
-.faq p{margin:8px 0 0;color:#3A3644}
-footer{border-top:1px solid var(--line);margin-top:64px;padding-top:24px;color:var(--muted);font-size:14px}
+.gh-finder{background:#17141F!important;color:#F7F7F2!important;border-radius:24px;padding:24px;margin:20px 0}
+.gh-finder h2{margin:0 0 6px;color:#F7F7F2!important;font-size:28px}
+.gh-finder p{color:#D8D4E2!important;margin:0 0 14px}
+.gh-search{width:100%;min-height:52px;border-radius:999px;border:2px solid transparent;padding:10px 20px;font:inherit;font-size:16px;background:#F7F7F2!important;color:#17141F!important}
+.gh-search::placeholder{color:#5C5866;opacity:1}
+.gh-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.gh-chip{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid #F7F7F2;background:transparent;color:#F7F7F2!important;font:inherit;font-weight:600;cursor:pointer}
+.gh-chip[aria-pressed=true]{background:#D8FF3E;border-color:#D8FF3E;color:#17141F!important}
+.gh-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.gh-filters label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:#F7F7F2!important}
+.gh-filters select{min-height:48px;width:100%;border-radius:14px;padding:8px 12px;font:inherit;border:1.5px solid #8E8A9C;background:#241F31!important;color:#F7F7F2!important}
+.gh-filters select option{background:#fff;color:#17141F}
+.gh-count{font-weight:700;margin:18px 0 10px}
+.gh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:14px;align-items:stretch}
+.gh-card{background:#fff!important;border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:6px;color:#17141F!important;text-decoration:none;min-height:0!important;height:auto}
+.gh-card:hover{border-color:#17141F}.gh-card h3,.gh-q h3{color:#17141F!important}html[data-theme=dark] .gh-card,html[data-qt-theme=dark] .gh-card,html[data-theme=dark] .gh-q,html[data-qt-theme=dark] .gh-q,html[data-theme=dark] .gh-faq details{background:#1E1A29!important;color:#F7F7F2!important;border-color:#3A3548}html[data-theme=dark] .gh-card h3,html[data-qt-theme=dark] .gh-card h3,html[data-theme=dark] .gh-q h3{color:#F7F7F2!important}html[data-theme=dark] .gh-card p,html[data-qt-theme=dark] .gh-card p{color:#D8D4E2}html[data-theme=dark] .gh-need,html[data-theme=dark] .gh-meta{color:#B9B4C8}
+.gh-need{font-size:13px;font-weight:700;color:#5C5866}
+.gh-card p{margin:0;color:#3A3644;font-size:15px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.gh-meta{display:block;margin-top:auto;padding-top:10px;font-size:13px;font-weight:600;color:#5C5866;line-height:1.5}
+.gh-go{font-weight:800;margin-top:6px;font-size:15px}
+.gh-note{background:var(--soft);border-radius:20px;padding:20px;margin:20px 0}
+.gh-qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(420px,100%),1fr));gap:14px}
+.gh-q{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px}
+.gh-q .n{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:999px;background:var(--ink);color:var(--pear);font-weight:800;margin-bottom:8px}
+.gh-q ol{margin:8px 0;padding-inline-start:22px}.gh-q li,.gh-q p{margin:6px 0}
+code{background:var(--soft);border-radius:8px;padding:2px 8px;direction:ltr;unicode-bidi:embed;word-break:break-all}
+.gh-btns{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
+.gh-btn{min-height:52px;display:inline-flex;align-items:center;padding:10px 28px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:800;text-decoration:none;border:1.5px solid var(--ink)}
+.gh-btn.gh-alt{background:transparent;color:var(--ink)}
+.gh-faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 20px;margin:8px 0}
+.gh-faq summary{font-weight:800;cursor:pointer}
+footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;color:var(--muted);font-size:14px}
 footer a{color:var(--ink)}
-.noresult{font-weight:700;padding:24px 0}
-@media(max-width:560px){.wrap{padding:0 16px 48px}.finder{padding:24px 16px;border-radius:24px}h1{font-size:38px}.btn{width:100%;justify-content:center}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:640px){.wrap{padding:0 16px 44px}.gh-finder{padding:18px 16px}.gh-filters{grid-template-columns:1fr}.gh-grid{grid-template-columns:1fr}h1{font-size:36px}.gh-btn{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <link rel="stylesheet" href="/assets/qt-unify.css?v=identityc20261226">
 </head>
@@ -94,153 +86,153 @@ footer a{color:var(--ink)}
 <p class="eyebrow">QuickTiny · 19 tools</p>
 <h1>GitHub, <span class="hl">Simply</span></h1>
 <p class="sub">Powerful free programs hidden in a place that scares non-programmers. Here we ask: what do you want to do? Then we hand you the right tool, in simple steps, official links only.</p>
-<section class="finder" aria-label="What do you want to do today?">
+<section class="gh-finder" aria-label="What do you want to do today?">
 <h2>What do you want to do today?</h2><p>Pick a need or search in your own words — “compress video”, “background”, “transcribe” — and filter by difficulty, device and cost.</p>
-<input class="search" type="search" id="q" placeholder="Search: compress video, background, excel…" aria-label="Search for a tool by your need" autocomplete="off">
-<div class="chips"><button type="button" class="chip" data-needbtn="all" aria-pressed="true">All</button><button type="button" class="chip" data-needbtn="automation" aria-pressed="false">Automation</button><button type="button" class="chip" data-needbtn="video" aria-pressed="false">Video</button><button type="button" class="chip" data-needbtn="office" aria-pressed="false">Spreadsheets &amp; office</button><button type="button" class="chip" data-needbtn="pdf" aria-pressed="false">PDF &amp; files</button><button type="button" class="chip" data-needbtn="images" aria-pressed="false">Images &amp; design</button><button type="button" class="chip" data-needbtn="audio" aria-pressed="false">Audio &amp; text</button><button type="button" class="chip" data-needbtn="devices" aria-pressed="false">My devices &amp; files</button></div>
-<div class="filters"><label>Difficulty<select id="f-diff"><option value="all">All levels</option><option value="easy">Easy</option><option value="easy-medium">Easy–medium</option><option value="medium">Medium</option><option value="help">Needs help</option></select></label><label>Device<select id="f-dev"><option value="all">All devices</option><option value="windows">Windows</option><option value="mac">macOS</option><option value="linux">Linux</option><option value="android">Android</option><option value="ios">iOS</option><option value="browser">Browser</option></select></label><label>Cost<select id="f-cost"><option value="all">All</option><option value="free">Free</option><option value="freemium">Free + paid version</option></select></label></div>
+<input class="gh-search" type="search" id="q" placeholder="Search: compress video, background, excel…" aria-label="Search for a tool by your need" autocomplete="off">
+<div class="gh-chips"><button type="button" class="gh-chip" data-needbtn="all" aria-pressed="true">All</button><button type="button" class="gh-chip" data-needbtn="automation" aria-pressed="false">Automation</button><button type="button" class="gh-chip" data-needbtn="video" aria-pressed="false">Video</button><button type="button" class="gh-chip" data-needbtn="office" aria-pressed="false">Spreadsheets &amp; office</button><button type="button" class="gh-chip" data-needbtn="pdf" aria-pressed="false">PDF &amp; files</button><button type="button" class="gh-chip" data-needbtn="images" aria-pressed="false">Images &amp; design</button><button type="button" class="gh-chip" data-needbtn="audio" aria-pressed="false">Audio &amp; text</button><button type="button" class="gh-chip" data-needbtn="devices" aria-pressed="false">My devices &amp; files</button></div>
+<div class="gh-filters"><label>Difficulty<select id="f-diff"><option value="all">All levels</option><option value="easy">Easy</option><option value="easy-medium">Easy–medium</option><option value="medium">Medium</option><option value="help">Needs help</option></select></label><label>Device<select id="f-dev"><option value="all">All devices</option><option value="windows">Windows</option><option value="mac">macOS</option><option value="linux">Linux</option><option value="android">Android</option><option value="ios">iOS</option><option value="browser">Browser</option></select></label><label>Cost<select id="f-cost"><option value="all">All</option><option value="free">Free</option><option value="freemium">Free + paid version</option></select></label></div>
 </section>
-<p class="count" id="count" data-unit="tools">19 / 19 tools</p>
-<div class="grid" id="grid">
-<a class="card" href="/github-simple/n8n" data-need="automation" data-diff="medium" data-devices="browser" data-cost="freemium" data-search="n8n Automate repetitive work Connect your apps with visual steps so repetitive work runs itself — e.g. new order → email + spreadsheet row. Automation automation workflow أتمتة ربط تطبيقات متجر طلبات إيميل جدول zapier بديل">
-<span class="need">Automate repetitive work</span>
+<p class="gh-count" id="count" data-unit="tools">19 / 19 tools</p>
+<div class="gh-grid" id="grid">
+<a class="gh-card" href="/github-simple/n8n" data-need="automation" data-diff="medium" data-devices="browser" data-cost="freemium" data-search="n8n Automate repetitive work Connect your apps with visual steps so repetitive work runs itself — e.g. new order → email + spreadsheet row. Automation automation workflow أتمتة ربط تطبيقات متجر طلبات إيميل جدول zapier بديل">
+<span class="gh-need">Automate repetitive work</span>
 <h3>n8n</h3>
 <p>Connect your apps with visual steps so repetitive work runs itself — e.g. new order → email + spreadsheet row.</p>
-<span class="meta"><span class="tag cat">Automation</span><span class="tag">Medium (cloud) / needs help (self-hosted)</span><span class="tag">Free self-hosted + paid cloud</span><span class="tag">Browser (cloud or your server)</span></span>
-<span class="go">See details &amp; steps →</span>
+<span class="gh-meta">Automation · Medium (cloud) / needs help (self-hosted) · Free self-hosted + paid cloud · Browser (cloud or your server)</span>
+<span class="gh-go">See details &amp; steps →</span>
 </a>
-<a class="card" href="/github-simple/shotcut" data-need="video" data-diff="easy-medium" data-devices="windows mac linux" data-cost="free" data-search="Shotcut Edit a video A full video editor — cut, arrange clips, add text and filters, then export. Video video editor montage مونتاج قص فيديو ريلز premiere بديل مجاني">
-<span class="need">Edit a video</span>
+<a class="gh-card" href="/github-simple/shotcut" data-need="video" data-diff="easy-medium" data-devices="windows mac linux" data-cost="free" data-search="Shotcut Edit a video A full video editor — cut, arrange clips, add text and filters, then export. Video video editor montage مونتاج قص فيديو ريلز premiere بديل مجاني">
+<span class="gh-need">Edit a video</span>
 <h3>Shotcut</h3>
 <p>A full video editor — cut, arrange clips, add text and filters, then export.</p>
-<span class="meta"><span class="tag cat">Video</span><span class="tag">Easy–medium</span><span class="tag">Completely free</span><span class="tag">Windows / macOS / Linux</span></span>
-<span class="go">See details &amp; steps →</span>
+<span class="gh-meta">Video · Easy–medium · Completely free · Windows / macOS / Linux</span>
+<span class="gh-go">See details &amp; steps →</span>
 </a>
-<a class="card" href="/github-simple/handbrake" data-need="video" data-diff="easy" data-devices="windows mac linux" data-cost="free" data-search="HandBrake Shrink or convert a video Shrinks big videos and converts them to formats that play on phones and TVs, with ready presets. Video compress convert video ضغط تحويل فيديو حجم mp4 تصغير">
-<span class="need">Shrink or convert a video</span>
+<a class="gh-card" href="/github-simple/handbrake" data-need="video" data-diff="easy" data-devices="windows mac linux" data-cost="free" data-search="HandBrake Shrink or convert a video Shrinks big videos and converts them to formats that play on phones and TVs, with ready presets. Video compress convert video ضغط تحويل فيديو حجم mp4 تصغير">
+<span class="gh-need">Shrink or convert a video</span>
 <h3>HandBrake</h3>
 <p>Shrinks big videos and converts them to formats that play on phones and TVs, with ready presets.</p>
-<span class="meta"><span class="tag cat">Video</span><span class="tag">Easy</span><span class="tag">Free</span><span class="tag">Windows / macOS / Linux</span></span>
-<span class="go">See details &amp; steps →</span>
+<span class="gh-meta">Video · Easy · Free · Windows / macOS / Linux</span>
+<span class="gh-go">See details &amp; steps →</span>
 </a>
-<a class="card" href="/github-simple/obs-studio" data-need="video" data-diff="medium" data-devices="windows mac linux" data-cost="free" data-search="OBS Studio Record my screen or stream Records your screen and streams live, mixing screen, camera and audio into scenes. Video screen record stream تسجيل شاشة بث مباشر يوتيوب شرح">
-<span class="need">Record my screen or stream</span>
+<a class="gh-card" href="/github-simple/obs-studio" data-need="video" data-diff="medium" data-devices="windows mac linux" data-cost="free" data-search="OBS Studio Record my screen or stream Records your screen and streams live, mixing screen, camera and audio into scenes. Video screen record stream تسجيل شاشة بث مباشر يوتيوب شرح">
+<span class="gh-need">Record my screen or stream</span>
 <h3>OBS Studio</h3>
 <p>Records your screen and streams live, mixing screen, camera and audio into scenes.</p>
-<span class="meta"><span class="tag cat">Video</span><span class="tag">Medium</span><span class="tag">Free</span><span class="tag">Windows / macOS / Linux</span></span>
-<span class="go">See details &amp; steps →</span>
+<span class="gh-meta">Video · Medium · Free · Windows / macOS / Linux</span>
+<span class="gh-go">See details &amp; steps →</span>
 </a>
-<a class="card" href="/github-simple/libreoffice" data-need="office" data-diff="easy" data-devices="windows mac linux" data-cost="free" data-search="LibreOffice Open Excel/Word for free A full free office suite — documents, spreadsheets and presentations that open Microsoft files. Spreadsheets &amp; office · Free alternatives excel word office إكسل وورد بديل مجاني جداول عروض">
-<span class="need">Open Excel/Word for free</span>
+<a class="gh-card" href="/github-simple/libreoffice" data-need="office" data-diff="easy" data-devices="windows mac linux" data-cost="free" data-search="LibreOffice Open Excel/Word for free A full free office suite — documents, spreadsheets and presentations that open Microsoft files. Spreadsheets &amp; office · Free alternatives excel word office إكسل وورد بديل مجاني جداول عروض">
+<span class="gh-need">Open Excel/Word for free</span>
 <h3>LibreOffice</h3>
 <p>A full free office suite — documents, spreadsheets and presentations that open Microsoft files.</p>
-<span class="meta"><span class="tag cat">Spreadsheets &amp; office · Free alternatives</span><span class="tag">Easy</span><span class="tag">Free</span><span class="tag">Windows / macOS / Linux</span></span>
-<span class="go">See details &amp; steps →</span>
+<span class="gh-meta">Spreadsheets &amp; office · Free alternatives · Easy · Free · Windows / macOS / Linux</span>
+<span class="gh-go">See details &amp; steps →</span>
 </a>
-<a class="card" href="/github-simple/markitdown" data-need="office" data-diff="help" data-devices="windows mac linux" data-cost="free" data-search="MarkItDown Turn files into AI-readable text Turns PDF/Excel/Word/PowerPoint files into clean Markdown text that AI tools read well. By Microsoft. Spreadsheets &amp; office · PDF &amp; files pdf excel markdown تحويل نص ذكاء اصطناعي ملفات مايكروسوفت">
-<span class="need">Turn files into AI-readable text</span>
+<a class="gh-card" href="/github-simple/markitdown" data-need="office" data-diff="help" data-devices="windows mac linux" data-cost="free" data-search="MarkItDown Turn files into AI-readable text Turns PDF/Excel/Word/PowerPoint files into clean Markdown text that AI tools read well. By Microsoft. Spreadsheets &amp; office · PDF &amp; files pdf excel markdown تحويل نص ذكاء اصطناعي ملفات مايكروسوفت">
+<span class="gh-need">Turn files into AI-readable text</span>
 <h3>MarkItDown</h3>
 <p>Turns PDF/Excel/Word/PowerPoint files into clean Markdown text that AI tools read well. By Microsoft.</p>
-<span class="meta"><span class="tag cat">Spreadsheets &amp; office · PDF &amp; files</span><span class="tag">Needs help (command line)</span><span class="tag">Free</span><span class="tag">Wherever Python runs</span></span>
-<span class="go">See details &amp; steps →</span>
+<span class="gh-meta">Spreadsheets &amp; office · PDF &amp; files · Needs help (command line) · Free · Wherever Python runs</span>
+<span class="gh-go">See details &amp; steps →</span>
 </a>
-<a class="card" href="/github-simple/stirling-pdf" data-need="pdf" data-diff="easy-medium" data-devices="windows mac linux browser" data-cost="freemium" data-search="Stirling PDF Merge or sign a PDF One PDF toolbox — merge, split, compress, sign, convert, redact — on your own device instead of uploading files. PDF &amp; files pdf merge split sign compress دمج تقسيم توقيع ضغط تحويل">
-<span class="need">Merge or sign a PDF</span>
+<a class="gh-card" href="/github-simple/stirling-pdf" data-need="pdf" data-diff="easy-medium" data-devices="windows mac linux browser" data-cost="freemium" data-search="Stirling PDF Merge or sign a PDF One PDF toolbox — merge, split, compress, sign, convert, redact — on your own device instead of uploading files. PDF &amp; files pdf merge split sign compress دمج تقسيم توقيع ضغط تحويل">
+<span class="gh-need">Merge or sign a PDF</span>
 <h3>Stirling PDF</h3>
 <p>One PDF toolbox — merge, split, compress, sign, convert, redact — on your own device instead of uploading files.</p>
-<span class="meta"><span class="tag cat">PDF &amp; files</span><span class="tag">Easy–medium (app) / medium (server)</span><span class="tag">Free for individuals + paid team plans</span><span class="tag">Windows / macOS / Linux + browser</span></span>
-<span class="go">See details &amp; steps →</span>
+<span class="gh-meta">PDF &amp; files · Easy–medium (app) / medium (server) · Free for individuals + paid team plans · Windows / macOS / Linux + browser</span>
+<span class="gh-go">See details &amp; steps →</span>
 </a>
-<a class="card" href="/github-simple/upscayl" data-need="images" data-diff="easy" data-devices="windows mac linux" data-cost="free" data-search="Upscayl Enlarge a blurry image Enlarges small or blurry images with AI and sharpens them, on your own computer. Images &amp; design upscale image ai تكبير صورة ضبابية تحسين جودة ذكاء">
-<span class="need">Enlarge a blurry image</span>
+<a class="gh-card" href="/github-simple/upscayl" data-need="images" data-diff="easy" data-devices="windows mac linux" data-cost="free" data-search="Upscayl Enlarge a blurry image Enlarges small or blurry images with AI and sharpens them, on your own computer. Images &amp; design upscale image ai تكبير صورة ضبابية تحسين جودة ذكاء">
+<span class="gh-need">Enlarge a blurry image</span>
 <h3>Upscayl</h3>
 <p>Enlarges small or blurry images with AI and sharpens them, on your own computer.</p>
-<span class="meta"><span class="tag cat">Images &amp; design</span><span class="tag">Easy (if your computer qualifies)</span><span class="tag">Free</span><span class="tag">Windows / macOS / Linux — needs a Vulkan GPU</span></span>
-<span class="go">See details &amp; steps →</span>
+<span class="gh-meta">Images &amp; design · Easy (if your computer qualifies) · Free · Windows / macOS / Linux — needs a Vulkan GPU</span>
+<span class="gh-go">See details &amp; steps →</span>
 </a>
-<a class="card" href="/github-simple/rembg" data-need="images" data-diff="medium" data-devices="windows mac linux" data-cost="free" data-search="rembg Remove an image background Removes image backgrounds automatically on your computer — one photo or a whole folder, handy for product shots. Images &amp; design remove background خلفية صورة منتجات شفافة قص">
-<span class="need">Remove an image background</span>
+<a class="gh-card" href="/github-simple/rembg" data-need="images" data-diff="medium" data-devices="windows mac linux" data-cost="free" data-search="rembg Remove an image background Removes image backgrounds automatically on your computer — one photo or a whole folder, handy for product shots. Images &amp; design remove background خلفية صورة منتجات شفافة قص">
+<span class="gh-need">Remove an image background</span>
 <h3>rembg</h3>
 <p>Removes image backgrounds automatically on your computer — one photo or a whole folder, handy for product shots.</p>
-<span class="meta"><span class="tag cat">Images &amp; design</span><span class="tag">Medium (command line)</span><span class="tag">Free (mind the model license)</span><span class="tag">Windows / macOS / Linux (Python)</span></span>
-<span class="go">See details &amp; steps →</span>
+<span class="gh-meta">Images &amp; design · Medium (command line) · Free (mind the model license) · Windows / macOS / Linux (Python)</span>
+<span class="gh-go">See details &amp; steps →</span>
 </a>
-<a class="card" href="/github-simple/localsend" data-need="devices" data-diff="easy" data-devices="windows mac linux android ios" data-cost="free" data-search="LocalSend Move files between my devices Sends files between your phone and computer over your local network — no internet, no account, like AirDrop for every device. My devices &amp; files airdrop transfer نقل ملفات جوال كمبيوتر واي فاي صور">
-<span class="need">Move files between my devices</span>
+<a class="gh-card" href="/github-simple/localsend" data-need="devices" data-diff="easy" data-devices="windows mac linux android ios" data-cost="free" data-search="LocalSend Move files between my devices Sends files between your phone and computer over your local network — no internet, no account, like AirDrop for every device. My devices &amp; files airdrop transfer نقل ملفات جوال كمبيوتر واي فاي صور">
+<span class="gh-need">Move files between my devices</span>
 <h3>LocalSend</h3>
 <p>Sends files between your phone and computer over your local network — no internet, no account, like AirDrop for every device.</p>
-<span class="meta"><span class="tag cat">My devices &amp; files</span><span class="tag">Easy</span><span class="tag">Free</span><span class="tag">Windows / macOS / Linux / Android / iOS</span></span>
-<span class="go">See details &amp; steps →</span>
+<span class="gh-meta">My devices &amp; files · Easy · Free · Windows / macOS / Linux / Android / iOS</span>
+<span class="gh-go">See details &amp; steps →</span>
 </a>
-<a class="card" href="/github-simple/whisper" data-need="audio" data-diff="help" data-devices="windows mac linux" data-cost="free" data-search="Whisper Turn speech into text Turns recorded speech into text in many languages (including Arabic) on your computer — great for captions. By OpenAI. Audio &amp; text transcribe speech text تفريغ صوت نص كابشن ترجمة عربي">
-<span class="need">Turn speech into text</span>
+<a class="gh-card" href="/github-simple/whisper" data-need="audio" data-diff="help" data-devices="windows mac linux" data-cost="free" data-search="Whisper Turn speech into text Turns recorded speech into text in many languages (including Arabic) on your computer — great for captions. By OpenAI. Audio &amp; text transcribe speech text تفريغ صوت نص كابشن ترجمة عربي">
+<span class="gh-need">Turn speech into text</span>
 <h3>Whisper</h3>
 <p>Turns recorded speech into text in many languages (including Arabic) on your computer — great for captions. By OpenAI.</p>
-<span class="meta"><span class="tag cat">Audio &amp; text</span><span class="tag">Needs help (command line)</span><span class="tag">Free</span><span class="tag">Windows / macOS / Linux (Python)</span></span>
-<span class="go">See details &amp; steps →</span>
+<span class="gh-meta">Audio &amp; text · Needs help (command line) · Free · Windows / macOS / Linux (Python)</span>
+<span class="gh-go">See details &amp; steps →</span>
 </a>
-<a class="card" href="/github-simple/yt-dlp" data-need="video" data-diff="medium" data-devices="windows mac linux" data-cost="free" data-search="yt-dlp Save a video for offline viewing Saves video or audio from many sites to your device for offline viewing, with one command. Video download video offline تنزيل حفظ فيديو صوت دون اتصال">
-<span class="need">Save a video for offline viewing</span>
+<a class="gh-card" href="/github-simple/yt-dlp" data-need="video" data-diff="medium" data-devices="windows mac linux" data-cost="free" data-search="yt-dlp Save a video for offline viewing Saves video or audio from many sites to your device for offline viewing, with one command. Video download video offline تنزيل حفظ فيديو صوت دون اتصال">
+<span class="gh-need">Save a video for offline viewing</span>
 <h3>yt-dlp</h3>
 <p>Saves video or audio from many sites to your device for offline viewing, with one command.</p>
-<span class="meta"><span class="tag cat">Video</span><span class="tag">Medium (simple command line)</span><span class="tag">Free</span><span class="tag">Windows / macOS / Linux</span></span>
-<span class="go">See details &amp; steps →</span>
+<span class="gh-meta">Video · Medium (simple command line) · Free · Windows / macOS / Linux</span>
+<span class="gh-go">See details &amp; steps →</span>
 </a>
-<a class="card" href="/github-simple/losslesscut" data-need="video" data-diff="easy" data-devices="windows mac linux" data-cost="free" data-search="LosslessCut Trim video fast, no quality loss Trims video/audio in seconds with zero quality loss and no long re-encoding. Video trim cut video قص تقطيع فيديو سريع بدون خسارة">
-<span class="need">Trim video fast, no quality loss</span>
+<a class="gh-card" href="/github-simple/losslesscut" data-need="video" data-diff="easy" data-devices="windows mac linux" data-cost="free" data-search="LosslessCut Trim video fast, no quality loss Trims video/audio in seconds with zero quality loss and no long re-encoding. Video trim cut video قص تقطيع فيديو سريع بدون خسارة">
+<span class="gh-need">Trim video fast, no quality loss</span>
 <h3>LosslessCut</h3>
 <p>Trims video/audio in seconds with zero quality loss and no long re-encoding.</p>
-<span class="meta"><span class="tag cat">Video</span><span class="tag">Easy</span><span class="tag">Free from GitHub (store versions optionally paid)</span><span class="tag">Windows / macOS / Linux</span></span>
-<span class="go">See details &amp; steps →</span>
+<span class="gh-meta">Video · Easy · Free from GitHub (store versions optionally paid) · Windows / macOS / Linux</span>
+<span class="gh-go">See details &amp; steps →</span>
 </a>
-<a class="card" href="/github-simple/audacity" data-need="audio" data-diff="easy-medium" data-devices="windows mac linux" data-cost="free" data-search="Audacity Record and edit audio Records and edits audio — cut, clean noise, level volume, export MP3 — a staple for podcasts and voice-over. Audio &amp; text audio record edit podcast تسجيل صوت بودكاست تعليق mp3 ضجيج">
-<span class="need">Record and edit audio</span>
+<a class="gh-card" href="/github-simple/audacity" data-need="audio" data-diff="easy-medium" data-devices="windows mac linux" data-cost="free" data-search="Audacity Record and edit audio Records and edits audio — cut, clean noise, level volume, export MP3 — a staple for podcasts and voice-over. Audio &amp; text audio record edit podcast تسجيل صوت بودكاست تعليق mp3 ضجيج">
+<span class="gh-need">Record and edit audio</span>
 <h3>Audacity</h3>
 <p>Records and edits audio — cut, clean noise, level volume, export MP3 — a staple for podcasts and voice-over.</p>
-<span class="meta"><span class="tag cat">Audio &amp; text</span><span class="tag">Easy–medium</span><span class="tag">Free</span><span class="tag">Windows / macOS / Linux (no official mobile app)</span></span>
-<span class="go">See details &amp; steps →</span>
+<span class="gh-meta">Audio &amp; text · Easy–medium · Free · Windows / macOS / Linux (no official mobile app)</span>
+<span class="gh-go">See details &amp; steps →</span>
 </a>
-<a class="card" href="/github-simple/excalidraw" data-need="images" data-diff="easy" data-devices="browser android ios" data-cost="freemium" data-search="Excalidraw Sketch a diagram or idea A browser whiteboard for sketching diagrams and ideas in a hand-drawn style, shareable by link, nothing to install. Images &amp; design whiteboard diagram sketch سبورة مخطط رسم أفكار شرح">
-<span class="need">Sketch a diagram or idea</span>
+<a class="gh-card" href="/github-simple/excalidraw" data-need="images" data-diff="easy" data-devices="browser android ios" data-cost="freemium" data-search="Excalidraw Sketch a diagram or idea A browser whiteboard for sketching diagrams and ideas in a hand-drawn style, shareable by link, nothing to install. Images &amp; design whiteboard diagram sketch سبورة مخطط رسم أفكار شرح">
+<span class="gh-need">Sketch a diagram or idea</span>
 <h3>Excalidraw</h3>
 <p>A browser whiteboard for sketching diagrams and ideas in a hand-drawn style, shareable by link, nothing to install.</p>
-<span class="meta"><span class="tag cat">Images &amp; design</span><span class="tag">Easy</span><span class="tag">Free + paid Excalidraw+ for teams</span><span class="tag">Browser (computer and phone)</span></span>
-<span class="go">See details &amp; steps →</span>
+<span class="gh-meta">Images &amp; design · Easy · Free + paid Excalidraw+ for teams · Browser (computer and phone)</span>
+<span class="gh-go">See details &amp; steps →</span>
 </a>
-<a class="card" href="/github-simple/joplin" data-need="devices" data-diff="easy-medium" data-devices="windows mac linux android ios" data-cost="freemium" data-search="Joplin Organize notes and to-dos Organized notes and to-dos in notebooks, syncing encrypted across your devices — a free alternative to paid note apps. My devices &amp; files · Free alternatives notes todo ملاحظات مهام تنظيم دفتر بديل notion evernote">
-<span class="need">Organize notes and to-dos</span>
+<a class="gh-card" href="/github-simple/joplin" data-need="devices" data-diff="easy-medium" data-devices="windows mac linux android ios" data-cost="freemium" data-search="Joplin Organize notes and to-dos Organized notes and to-dos in notebooks, syncing encrypted across your devices — a free alternative to paid note apps. My devices &amp; files · Free alternatives notes todo ملاحظات مهام تنظيم دفتر بديل notion evernote">
+<span class="gh-need">Organize notes and to-dos</span>
 <h3>Joplin</h3>
 <p>Organized notes and to-dos in notebooks, syncing encrypted across your devices — a free alternative to paid note apps.</p>
-<span class="meta"><span class="tag cat">My devices &amp; files · Free alternatives</span><span class="tag">Easy–medium (sync is one-time setup)</span><span class="tag">Free app + optional paid Joplin Cloud</span><span class="tag">Windows / macOS / Linux / Android / iOS</span></span>
-<span class="go">See details &amp; steps →</span>
+<span class="gh-meta">My devices &amp; files · Free alternatives · Easy–medium (sync is one-time setup) · Free app + optional paid Joplin Cloud · Windows / macOS / Linux / Android / iOS</span>
+<span class="gh-go">See details &amp; steps →</span>
 </a>
-<a class="card" href="/github-simple/keepassxc" data-need="devices" data-diff="easy-medium" data-devices="windows mac linux" data-cost="free" data-search="KeePassXC Keep my passwords safely Keeps all your passwords in one encrypted file on your device, opened by a single master password, with a strong password generator. My devices &amp; files password manager كلمات سر حماية أمان حسابات توليد">
-<span class="need">Keep my passwords safely</span>
+<a class="gh-card" href="/github-simple/keepassxc" data-need="devices" data-diff="easy-medium" data-devices="windows mac linux" data-cost="free" data-search="KeePassXC Keep my passwords safely Keeps all your passwords in one encrypted file on your device, opened by a single master password, with a strong password generator. My devices &amp; files password manager كلمات سر حماية أمان حسابات توليد">
+<span class="gh-need">Keep my passwords safely</span>
 <h3>KeePassXC</h3>
 <p>Keeps all your passwords in one encrypted file on your device, opened by a single master password, with a strong password generator.</p>
-<span class="meta"><span class="tag cat">My devices &amp; files</span><span class="tag">Easy–medium</span><span class="tag">Free</span><span class="tag">Windows / macOS / Linux (separate compatible mobile apps)</span></span>
-<span class="go">See details &amp; steps →</span>
+<span class="gh-meta">My devices &amp; files · Easy–medium · Free · Windows / macOS / Linux (separate compatible mobile apps)</span>
+<span class="gh-go">See details &amp; steps →</span>
 </a>
-<a class="card" href="/github-simple/sharex" data-need="devices" data-diff="easy" data-devices="windows" data-cost="free" data-search="ShareX Screenshot and annotate Screenshots and screen-region recording with one keystroke, plus annotation and quick sharing — for Windows. My devices &amp; files · Images &amp; design screenshot capture لقطة شاشة تصوير تعليق أسهم ويندوز">
-<span class="need">Screenshot and annotate</span>
+<a class="gh-card" href="/github-simple/sharex" data-need="devices" data-diff="easy" data-devices="windows" data-cost="free" data-search="ShareX Screenshot and annotate Screenshots and screen-region recording with one keystroke, plus annotation and quick sharing — for Windows. My devices &amp; files · Images &amp; design screenshot capture لقطة شاشة تصوير تعليق أسهم ويندوز">
+<span class="gh-need">Screenshot and annotate</span>
 <h3>ShareX</h3>
 <p>Screenshots and screen-region recording with one keystroke, plus annotation and quick sharing — for Windows.</p>
-<span class="meta"><span class="tag cat">My devices &amp; files · Images &amp; design</span><span class="tag">Easy (advanced settings optional)</span><span class="tag">Free</span><span class="tag">Windows only</span></span>
-<span class="go">See details &amp; steps →</span>
+<span class="gh-meta">My devices &amp; files · Images &amp; design · Easy (advanced settings optional) · Free · Windows only</span>
+<span class="gh-go">See details &amp; steps →</span>
 </a>
-<a class="card" href="/github-simple/openrefine" data-need="office" data-diff="medium" data-devices="windows mac linux browser" data-cost="free" data-search="OpenRefine Clean a messy spreadsheet Cleans messy spreadsheets — unifies differently-written names, finds duplicates, fixes thousands of rows at once — in your browser, on your computer. Spreadsheets &amp; office clean data spreadsheet تنظيف بيانات إكسل تكرار أسماء جدول">
-<span class="need">Clean a messy spreadsheet</span>
+<a class="gh-card" href="/github-simple/openrefine" data-need="office" data-diff="medium" data-devices="windows mac linux browser" data-cost="free" data-search="OpenRefine Clean a messy spreadsheet Cleans messy spreadsheets — unifies differently-written names, finds duplicates, fixes thousands of rows at once — in your browser, on your computer. Spreadsheets &amp; office clean data spreadsheet تنظيف بيانات إكسل تكرار أسماء جدول">
+<span class="gh-need">Clean a messy spreadsheet</span>
 <h3>OpenRefine</h3>
 <p>Cleans messy spreadsheets — unifies differently-written names, finds duplicates, fixes thousands of rows at once — in your browser, on your computer.</p>
-<span class="meta"><span class="tag cat">Spreadsheets &amp; office</span><span class="tag">Medium</span><span class="tag">Free</span><span class="tag">Windows / macOS / Linux (local browser interface)</span></span>
-<span class="go">See details &amp; steps →</span>
+<span class="gh-meta">Spreadsheets &amp; office · Medium · Free · Windows / macOS / Linux (local browser interface)</span>
+<span class="gh-go">See details &amp; steps →</span>
 </a>
 </div>
-<p class="noresult" id="noresult" hidden>No tool matches. Try a simpler word or clear the filters.</p>
+<p class="gh-noresult" id="noresult" hidden>No tool matches. Try a simpler word or clear the filters.</p>
 <section><h2>What is GitHub, actually?</h2><p>GitHub is where software makers publish their work in the open: the program itself, an explanation page, and ready-to-download versions called Releases. You don&#x27;t need to be a programmer, or even have an account, to download most of these tools.</p><p>The golden rule: always download from the official link (the project site or its official Releases page), and watch for fake copies with similar names on download sites. Every link here is official.</p></section>
-<div class="note"><h3>Our method: the 4-question card</h3><p>Every tool answers four questions in plain language: 1 What is it? 2 What is it for — how does it help you? 3 How do you set it up, step by step? 4 What does it need from you (device/account/file/time)? Basics on the card; details, safety and licensing inside the tool page.</p></div>
-<div class="note"><h3>Before you download anything</h3><p>“Free” usually means free for personal and commercial use; selling the program itself or redistributing it has license terms that vary per tool — explained on each page in plain language, not legal advice.</p><p>Command-line tools (no buttons) are honestly labelled “needs help” or “medium” — we never present them as easy.</p></div>
-<section class="faq"><h2>Questions you might have</h2><details><summary>Do I need to be a programmer to use these tools?</summary><p>No. Most tools here are normal programs with buttons that you download and run. The ones without an interface (command line) are honestly labelled “needs help” before you download.</p></details><details><summary>Are these programs really free?</summary><p>Most are completely free, even for commercial work. Some are “free + paid version” for teams or cloud, and the card says so. “Free to use” doesn&#x27;t mean you can sell the program itself.</p></details><details><summary>Where do I download safely?</summary><p>Only from the official link: the project website or the Releases page of the official repository. No mirrors or download middlemen, and watch for fake copies with similar names.</p></details><details><summary>What does “open source” mean?</summary><p>The program&#x27;s code is public; anyone can inspect and improve it under its license terms. Some tools here are fair-code or open-core — we name them as such and never present them as fully open.</p></details></section>
+<div class="gh-note"><h3>Our method: the 4-question card</h3><p>Every tool answers four questions in plain language: 1 What is it? 2 What is it for — how does it help you? 3 How do you set it up, step by step? 4 What does it need from you (device/account/file/time)? Basics on the card; details, safety and licensing inside the tool page.</p></div>
+<div class="gh-note"><h3>Before you download anything</h3><p>“Free” usually means free for personal and commercial use; selling the program itself or redistributing it has license terms that vary per tool — explained on each page in plain language, not legal advice.</p><p>Command-line tools (no buttons) are honestly labelled “needs help” or “medium” — we never present them as easy.</p></div>
+<section class="gh-faq"><h2>Questions you might have</h2><details><summary>Do I need to be a programmer to use these tools?</summary><p>No. Most tools here are normal programs with buttons that you download and run. The ones without an interface (command line) are honestly labelled “needs help” before you download.</p></details><details><summary>Are these programs really free?</summary><p>Most are completely free, even for commercial work. Some are “free + paid version” for teams or cloud, and the card says so. “Free to use” doesn&#x27;t mean you can sell the program itself.</p></details><details><summary>Where do I download safely?</summary><p>Only from the official link: the project website or the Releases page of the official repository. No mirrors or download middlemen, and watch for fake copies with similar names.</p></details><details><summary>What does “open source” mean?</summary><p>The program&#x27;s code is public; anyone can inspect and improve it under its license terms. Some tools here are fair-code or open-core — we name them as such and never present them as fully open.</p></details></section>
 </main>
 <footer><p>QuickTiny — simple free tools. Download links are official only; check each tool&#x27;s license before specific commercial use.</p>
 <p><a href="/">Home</a> · <a href="/github-simple">GitHub, Simply</a> · <a href="/categories/github-simple">Categories</a></p></footer>
@@ -249,7 +241,7 @@ footer a{color:var(--ink)}
 (function(){
 var norm=function(s){return (s||"").toLowerCase().replace(/[\u064B-\u0652\u0670]/g,"").replace(/إ|أ|آ/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").trim()};
 var q=document.getElementById("q"),grid=document.getElementById("grid"),count=document.getElementById("count"),none=document.getElementById("noresult");
-var cards=[].slice.call(grid.querySelectorAll(".card")),need="all";
+var cards=[].slice.call(grid.querySelectorAll(".gh-card")),need="all";
 var total=cards.length,unit=count.getAttribute("data-unit");
 function apply(){
  var term=norm(q.value),shown=0;
