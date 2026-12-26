@@ -24,62 +24,54 @@
 <style>
 :root{--bg:#F7F7F2;--ink:#17141F;--pear:#D8FF3E;--muted:#5C5866;--line:#E4E2D8;--card:#FFFFFF;--soft:#EFEEE4}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Space Grotesk","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.7}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Space Grotesk","IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.6}
 html[lang=ar] body{font-family:"IBM Plex Sans Arabic","Space Grotesk",system-ui,sans-serif}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px 64px}
-header.top{display:flex;align-items:center;gap:16px;padding:24px 0 8px}
-.logo{font-weight:800;font-size:24px;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
-.logo i{font-style:normal;background:var(--pear);border-radius:6px;padding:0 4px}
-.sp{flex:1}.pillbtn{min-height:48px;display:inline-flex;align-items:center;padding:8px 20px;border:1.5px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:700;background:transparent;cursor:pointer;font:inherit}
-.pillbtn:hover{background:var(--ink);color:var(--bg)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px 56px}
+header.top{display:flex;align-items:center;gap:16px;padding:20px 0 4px}
+.logo{font-weight:800;font-size:24px;color:var(--ink);text-decoration:none}.logo i{font-style:normal;background:var(--pear);border-radius:6px;padding:0 4px}
+.sp{flex:1}.pillbtn{min-height:48px;display:inline-flex;align-items:center;padding:8px 20px;border:1.5px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:700;background:transparent}
 .crumb{color:var(--muted);font-size:14px;padding:8px 0}.crumb a{color:var(--muted)}
-h1{font-size:clamp(38px,7vw,72px);line-height:1.12;letter-spacing:-.02em;margin:16px 0 8px;font-weight:800}
-h1 .hl{background:var(--pear);padding:0 14px;border-radius:16px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.sub{font-size:clamp(17px,2.4vw,21px);color:var(--muted);max-width:720px;margin:0 0 24px}
-h2{font-size:clamp(26px,4vw,38px);line-height:1.25;margin:48px 0 16px;letter-spacing:-.01em}
-h3{margin:0 0 8px;font-size:22px}
+h1{font-size:clamp(36px,6vw,64px);line-height:1.12;margin:12px 0 8px;font-weight:800}
+h1 .hl{background:var(--pear);padding:0 12px;border-radius:14px;box-decoration-break:clone}
+.sub{font-size:18px;color:var(--muted);max-width:720px;margin:0 0 20px}
+h2{font-size:clamp(24px,4vw,34px);line-height:1.25;margin:40px 0 14px}
+h3{margin:0;font-size:20px;line-height:1.3}
 .eyebrow{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:var(--muted)}
-.finder{background:var(--ink);color:var(--bg);border-radius:32px;padding:32px 24px;margin:24px 0}
-.finder h2{margin:0 0 8px;color:var(--bg)}.finder p{color:#CFCBD8;margin:0 0 16px}
-.search{width:100%;min-height:56px;border-radius:999px;border:2px solid transparent;padding:12px 24px;font:inherit;font-size:17px;background:var(--bg);color:var(--ink)}
-.search:focus{outline:3px solid var(--pear);outline-offset:2px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
-.chip{min-height:48px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--bg);background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
-.chip[aria-pressed=true]{background:var(--pear);border-color:var(--pear);color:var(--ink)}
-.filters{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px}
-.filters label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700}
-.filters select{min-height:48px;border-radius:999px;padding:8px 16px;font:inherit;border:1.5px solid var(--bg);background:transparent;color:inherit}
-.filters select option{color:var(--ink)}
-.count{font-weight:700;margin:24px 0 8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:8px;color:var(--ink);text-decoration:none;transition:transform .18s ease,border-color .18s ease}
-.card:hover{transform:translateY(-3px);border-color:var(--ink)}
-.card .need{font-size:14px;font-weight:700;color:var(--muted)}
-.card p{margin:0;color:#3A3644}
-.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
-.tag{background:var(--soft);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700}
-.tag.cat{background:var(--pear)}
-.go{font-weight:800;margin-top:8px}
-.note{background:var(--soft);border-radius:24px;padding:24px;margin:24px 0}
-.note p{margin:0 0 8px}.note p:last-child{margin:0}
-.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(440px,100%),1fr));gap:16px}
-.q{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
-.q .n{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:999px;background:var(--ink);color:var(--pear);font-weight:800;font-size:18px;margin-bottom:8px}
-.q ol{margin:8px 0;padding-inline-start:24px}.q li{margin:8px 0}
-.q p{margin:8px 0}
-code{background:var(--soft);border-radius:8px;padding:2px 8px;font-size:.92em;direction:ltr;unicode-bidi:embed;word-break:break-all}
-.btns{display:flex;flex-wrap:wrap;gap:16px;margin:24px 0}
-.btn{min-height:56px;display:inline-flex;align-items:center;padding:12px 32px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:800;text-decoration:none;border:1.5px solid var(--ink)}
-.btn.alt{background:transparent;color:var(--ink)}
-.btn:hover{background:var(--pear);color:var(--ink);border-color:var(--ink)}
-.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 24px;margin:8px 0}
-.faq summary{font-weight:800;cursor:pointer;min-height:32px}
-.faq p{margin:8px 0 0;color:#3A3644}
-footer{border-top:1px solid var(--line);margin-top:64px;padding-top:24px;color:var(--muted);font-size:14px}
+.gh-finder{background:#17141F!important;color:#F7F7F2!important;border-radius:24px;padding:24px;margin:20px 0}
+.gh-finder h2{margin:0 0 6px;color:#F7F7F2!important;font-size:28px}
+.gh-finder p{color:#D8D4E2!important;margin:0 0 14px}
+.gh-search{width:100%;min-height:52px;border-radius:999px;border:2px solid transparent;padding:10px 20px;font:inherit;font-size:16px;background:#F7F7F2!important;color:#17141F!important}
+.gh-search::placeholder{color:#5C5866;opacity:1}
+.gh-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.gh-chip{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid #F7F7F2;background:transparent;color:#F7F7F2!important;font:inherit;font-weight:600;cursor:pointer}
+.gh-chip[aria-pressed=true]{background:#D8FF3E;border-color:#D8FF3E;color:#17141F!important}
+.gh-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.gh-filters label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:#F7F7F2!important}
+.gh-filters select{min-height:48px;width:100%;border-radius:14px;padding:8px 12px;font:inherit;border:1.5px solid #8E8A9C;background:#241F31!important;color:#F7F7F2!important}
+.gh-filters select option{background:#fff;color:#17141F}
+.gh-count{font-weight:700;margin:18px 0 10px}
+.gh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:14px;align-items:stretch}
+.gh-card{background:#fff!important;border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:6px;color:#17141F!important;text-decoration:none;min-height:0!important;height:auto}
+.gh-card:hover{border-color:#17141F}.gh-card h3,.gh-q h3{color:#17141F!important}html[data-theme=dark] .gh-card,html[data-qt-theme=dark] .gh-card,html[data-theme=dark] .gh-q,html[data-qt-theme=dark] .gh-q,html[data-theme=dark] .gh-faq details{background:#1E1A29!important;color:#F7F7F2!important;border-color:#3A3548}html[data-theme=dark] .gh-card h3,html[data-qt-theme=dark] .gh-card h3,html[data-theme=dark] .gh-q h3{color:#F7F7F2!important}html[data-theme=dark] .gh-card p,html[data-qt-theme=dark] .gh-card p{color:#D8D4E2}html[data-theme=dark] .gh-need,html[data-theme=dark] .gh-meta{color:#B9B4C8}
+.gh-need{font-size:13px;font-weight:700;color:#5C5866}
+.gh-card p{margin:0;color:#3A3644;font-size:15px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.gh-meta{display:block;margin-top:auto;padding-top:10px;font-size:13px;font-weight:600;color:#5C5866;line-height:1.5}
+.gh-go{font-weight:800;margin-top:6px;font-size:15px}
+.gh-note{background:var(--soft);border-radius:20px;padding:20px;margin:20px 0}
+.gh-qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(420px,100%),1fr));gap:14px}
+.gh-q{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px}
+.gh-q .n{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:999px;background:var(--ink);color:var(--pear);font-weight:800;margin-bottom:8px}
+.gh-q ol{margin:8px 0;padding-inline-start:22px}.gh-q li,.gh-q p{margin:6px 0}
+code{background:var(--soft);border-radius:8px;padding:2px 8px;direction:ltr;unicode-bidi:embed;word-break:break-all}
+.gh-btns{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
+.gh-btn{min-height:52px;display:inline-flex;align-items:center;padding:10px 28px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:800;text-decoration:none;border:1.5px solid var(--ink)}
+.gh-btn.gh-alt{background:transparent;color:var(--ink)}
+.gh-faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 20px;margin:8px 0}
+.gh-faq summary{font-weight:800;cursor:pointer}
+footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;color:var(--muted);font-size:14px}
 footer a{color:var(--ink)}
-.noresult{font-weight:700;padding:24px 0}
-@media(max-width:560px){.wrap{padding:0 16px 48px}.finder{padding:24px 16px;border-radius:24px}h1{font-size:38px}.btn{width:100%;justify-content:center}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:640px){.wrap{padding:0 16px 44px}.gh-finder{padding:18px 16px}.gh-filters{grid-template-columns:1fr}.gh-grid{grid-template-columns:1fr}h1{font-size:36px}.gh-btn{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <link rel="stylesheet" href="/assets/qt-unify.css?v=identityc20261226">
 </head>
@@ -94,40 +86,40 @@ footer a{color:var(--ink)}
 <p class="eyebrow">جهازي وملفاتي · أنقل ملفات بين أجهزتي</p>
 <h1>LocalSend</h1>
 <p class="sub">ينقل ملفات وصور بين جوالك وكمبيوترك عبر نفس الشبكة بدون إنترنت وبدون حساب — مثل AirDrop لكن لكل الأجهزة.</p>
-<span class="meta"><span class="tag cat">جهازي وملفاتي</span><span class="tag">سهل</span><span class="tag">مجاني</span><span class="tag">Windows / macOS / Linux / Android / iOS</span></span>
-<div class="btns">
-<a class="btn" href="https://localsend.org" target="_blank" rel="noopener noreferrer">التنزيل / البدء من الرابط الرسمي</a>
-<a class="btn alt" href="https://github.com/localsend/localsend" target="_blank" rel="noopener noreferrer">صفحة المشروع على GitHub</a>
+<span class="gh-meta"><span class="gh-tag gh-cat">جهازي وملفاتي</span><span class="gh-tag">سهل</span><span class="gh-tag">مجاني</span><span class="gh-tag">Windows / macOS / Linux / Android / iOS</span></span>
+<div class="gh-btns">
+<a class="gh-btn" href="https://localsend.org" target="_blank" rel="noopener noreferrer">التنزيل / البدء من الرابط الرسمي</a>
+<a class="gh-btn gh-alt" href="https://github.com/localsend/localsend" target="_blank" rel="noopener noreferrer">صفحة المشروع على GitHub</a>
 </div>
-<div class="qgrid">
-<section class="q"><span class="n">1</span><h2 style="margin:0 0 8px;font-size:24px">١ · شو هي؟</h2><p>ينقل ملفات وصور بين جوالك وكمبيوترك عبر نفس الشبكة بدون إنترنت وبدون حساب — مثل AirDrop لكن لكل الأجهزة.</p><h3>شرح صاحب الأداة، مبسّط</h3><p>صاحب المشروع بيشرحه كمشاركة ملفات مفتوحة المصدر عبر الشبكة المحلية، بديل AirDrop لكل الأنظمة.</p></section>
-<section class="q"><span class="n">2</span><h2 style="margin:0 0 8px;font-size:24px">٢ · شو هدفها؟ شو بتفيدك؟</h2><p>تنقل صورًا وملفات كبيرة بسرعة بدون كابل وبدون واتساب يضغط الجودة.</p><h3>مثال عملي</h3><p>صور اليوم من الجوال للكمبيوتر بثوانٍ وبجودتها الأصلية.</p></section>
-<section class="q"><span class="n">3</span><h2 style="margin:0 0 8px;font-size:24px">٣ · كيف تزبّطها؟</h2><ol><li>ثبّته على الجهازين.</li><li>وصّلهما بنفس الواي فاي.</li><li>اختر الملف والجهاز الثاني ووافق على الاستلام.</li></ol></section>
-<section class="q"><span class="n">4</span><h2 style="margin:0 0 8px;font-size:24px">٤ · شو محتاجة منك؟</h2><p>تثبيت على الطرفين؛ بدون حساب.</p><p><strong>الجهاز:</strong> Windows / macOS / Linux / Android / iOS</p><p><strong>الصعوبة:</strong> سهل</p><p><strong>التكلفة:</strong> مجاني</p></section>
+<div class="gh-qgrid">
+<section class="gh-q"><span class="n">1</span><h2 style="margin:0 0 8px;font-size:24px">١ · شو هي؟</h2><p>ينقل ملفات وصور بين جوالك وكمبيوترك عبر نفس الشبكة بدون إنترنت وبدون حساب — مثل AirDrop لكن لكل الأجهزة.</p><h3>شرح صاحب الأداة، مبسّط</h3><p>صاحب المشروع بيشرحه كمشاركة ملفات مفتوحة المصدر عبر الشبكة المحلية، بديل AirDrop لكل الأنظمة.</p></section>
+<section class="gh-q"><span class="n">2</span><h2 style="margin:0 0 8px;font-size:24px">٢ · شو هدفها؟ شو بتفيدك؟</h2><p>تنقل صورًا وملفات كبيرة بسرعة بدون كابل وبدون واتساب يضغط الجودة.</p><h3>مثال عملي</h3><p>صور اليوم من الجوال للكمبيوتر بثوانٍ وبجودتها الأصلية.</p></section>
+<section class="gh-q"><span class="n">3</span><h2 style="margin:0 0 8px;font-size:24px">٣ · كيف تزبّطها؟</h2><ol><li>ثبّته على الجهازين.</li><li>وصّلهما بنفس الواي فاي.</li><li>اختر الملف والجهاز الثاني ووافق على الاستلام.</li></ol></section>
+<section class="gh-q"><span class="n">4</span><h2 style="margin:0 0 8px;font-size:24px">٤ · شو محتاجة منك؟</h2><p>تثبيت على الطرفين؛ بدون حساب.</p><p><strong>الجهاز:</strong> Windows / macOS / Linux / Android / iOS</p><p><strong>الصعوبة:</strong> سهل</p><p><strong>التكلفة:</strong> مجاني</p></section>
 </div>
-<div class="note"><h3>أمان وترخيص، بلغة بسيطة</h3><p>وافق فقط على طلبات تعرف مصدرها؛ على شبكات عامة (مقهى) انتبه لمن يظهر بقائمة الأجهزة.</p><p>مجاني، Apache-2.0.</p></div>
-<section class="faq"><h2>أسئلة بتخطر ببالك</h2><details><summary>هل LocalSend مجاني؟</summary><p>مجاني. مجاني، Apache-2.0.</p></details><details><summary>على شو بيشتغل LocalSend؟</summary><p>Windows / macOS / Linux / Android / iOS.</p></details><details><summary>شو بحتاج قبل ما أبدأ بـLocalSend؟</summary><p>تثبيت على الطرفين؛ بدون حساب.</p></details></section>
+<div class="gh-note"><h3>أمان وترخيص، بلغة بسيطة</h3><p>وافق فقط على طلبات تعرف مصدرها؛ على شبكات عامة (مقهى) انتبه لمن يظهر بقائمة الأجهزة.</p><p>مجاني، Apache-2.0.</p></div>
+<section class="gh-faq"><h2>أسئلة بتخطر ببالك</h2><details><summary>هل LocalSend مجاني؟</summary><p>مجاني. مجاني، Apache-2.0.</p></details><details><summary>على شو بيشتغل LocalSend؟</summary><p>Windows / macOS / Linux / Android / iOS.</p></details><details><summary>شو بحتاج قبل ما أبدأ بـLocalSend؟</summary><p>تثبيت على الطرفين؛ بدون حساب.</p></details></section>
 <h2>أدوات قريبة من حاجتك</h2>
-<div class="grid"><a class="card" href="/ar/github-simple/joplin" data-need="devices" data-diff="easy-medium" data-devices="windows mac linux android ios" data-cost="freemium" data-search="Joplin أنظّم ملاحظاتي ومهامي ملاحظات ومهام منظمة بدفاتر، تتزامن مشفرة بين أجهزتك، بديل مجاني لتطبيقات الملاحظات المدفوعة. جهازي وملفاتي · برامج بديلة notes todo ملاحظات مهام تنظيم دفتر بديل notion evernote">
-<span class="need">أنظّم ملاحظاتي ومهامي</span>
+<div class="gh-grid"><a class="gh-card" href="/ar/github-simple/joplin" data-need="devices" data-diff="easy-medium" data-devices="windows mac linux android ios" data-cost="freemium" data-search="Joplin أنظّم ملاحظاتي ومهامي ملاحظات ومهام منظمة بدفاتر، تتزامن مشفرة بين أجهزتك، بديل مجاني لتطبيقات الملاحظات المدفوعة. جهازي وملفاتي · برامج بديلة notes todo ملاحظات مهام تنظيم دفتر بديل notion evernote">
+<span class="gh-need">أنظّم ملاحظاتي ومهامي</span>
 <h3>Joplin</h3>
 <p>ملاحظات ومهام منظمة بدفاتر، تتزامن مشفرة بين أجهزتك، بديل مجاني لتطبيقات الملاحظات المدفوعة.</p>
-<span class="meta"><span class="tag cat">جهازي وملفاتي · برامج بديلة</span><span class="tag">سهل–متوسط (المزامنة إعداد مرة)</span><span class="tag">التطبيق مجاني + Joplin Cloud مدفوع اختياريًا</span><span class="tag">Windows / macOS / Linux / Android / iOS</span></span>
-<span class="go">شوف التفاصيل والخطوات ←</span>
+<span class="gh-meta">جهازي وملفاتي · برامج بديلة · سهل–متوسط (المزامنة إعداد مرة) · التطبيق مجاني + Joplin Cloud مدفوع اختياريًا · Windows / macOS / Linux / Android / iOS</span>
+<span class="gh-go">شوف التفاصيل والخطوات ←</span>
 </a>
-<a class="card" href="/ar/github-simple/keepassxc" data-need="devices" data-diff="easy-medium" data-devices="windows mac linux" data-cost="free" data-search="KeePassXC أحفظ كلمات سري بأمان يحفظ كل كلمات سرك بملف مشفر واحد على جهازك تفتحه بكلمة سر رئيسية واحدة، وبيولّد كلمات سر قوية. جهازي وملفاتي password manager كلمات سر حماية أمان حسابات توليد">
-<span class="need">أحفظ كلمات سري بأمان</span>
+<a class="gh-card" href="/ar/github-simple/keepassxc" data-need="devices" data-diff="easy-medium" data-devices="windows mac linux" data-cost="free" data-search="KeePassXC أحفظ كلمات سري بأمان يحفظ كل كلمات سرك بملف مشفر واحد على جهازك تفتحه بكلمة سر رئيسية واحدة، وبيولّد كلمات سر قوية. جهازي وملفاتي password manager كلمات سر حماية أمان حسابات توليد">
+<span class="gh-need">أحفظ كلمات سري بأمان</span>
 <h3>KeePassXC</h3>
 <p>يحفظ كل كلمات سرك بملف مشفر واحد على جهازك تفتحه بكلمة سر رئيسية واحدة، وبيولّد كلمات سر قوية.</p>
-<span class="meta"><span class="tag cat">جهازي وملفاتي</span><span class="tag">سهل–متوسط</span><span class="tag">مجاني</span><span class="tag">Windows / macOS / Linux (للجوال تطبيقات متوافقة منفصلة)</span></span>
-<span class="go">شوف التفاصيل والخطوات ←</span>
+<span class="gh-meta">جهازي وملفاتي · سهل–متوسط · مجاني · Windows / macOS / Linux (للجوال تطبيقات متوافقة منفصلة)</span>
+<span class="gh-go">شوف التفاصيل والخطوات ←</span>
 </a>
-<a class="card" href="/ar/github-simple/sharex" data-need="devices" data-diff="easy" data-devices="windows" data-cost="free" data-search="ShareX آخذ لقطة شاشة وأعلّق عليها لقطات شاشة وتسجيل منطقة من الشاشة بضغطة زر، مع تعليق وأسهم ومشاركة سريعة — لويندوز. جهازي وملفاتي · صور وتصميم screenshot capture لقطة شاشة تصوير تعليق أسهم ويندوز">
-<span class="need">آخذ لقطة شاشة وأعلّق عليها</span>
+<a class="gh-card" href="/ar/github-simple/sharex" data-need="devices" data-diff="easy" data-devices="windows" data-cost="free" data-search="ShareX آخذ لقطة شاشة وأعلّق عليها لقطات شاشة وتسجيل منطقة من الشاشة بضغطة زر، مع تعليق وأسهم ومشاركة سريعة — لويندوز. جهازي وملفاتي · صور وتصميم screenshot capture لقطة شاشة تصوير تعليق أسهم ويندوز">
+<span class="gh-need">آخذ لقطة شاشة وأعلّق عليها</span>
 <h3>ShareX</h3>
 <p>لقطات شاشة وتسجيل منطقة من الشاشة بضغطة زر، مع تعليق وأسهم ومشاركة سريعة — لويندوز.</p>
-<span class="meta"><span class="tag cat">جهازي وملفاتي · صور وتصميم</span><span class="tag">سهل (إعدادات متقدمة اختيارية)</span><span class="tag">مجاني</span><span class="tag">Windows فقط</span></span>
-<span class="go">شوف التفاصيل والخطوات ←</span>
+<span class="gh-meta">جهازي وملفاتي · صور وتصميم · سهل (إعدادات متقدمة اختيارية) · مجاني · Windows فقط</span>
+<span class="gh-go">شوف التفاصيل والخطوات ←</span>
 </a></div>
 <p style="margin-top:32px"><a class="pillbtn" href="/ar/github-simple">← كل أدوات GitHub ببساطة</a></p>
 </main>
