@@ -3,7 +3,7 @@
 <meta name="description" content="ارفع صورة منتجك: إزالة خلفية بالذكاء الاصطناعي داخل متصفحك، و١٦ مشهدًا فاخرًا، وثلاثة محركات فصل AI، وتكبير Real-ESRGAN، وعمق ثلاثي الأبعاد بفيديو بارالاكس، وكاروسيل، ونصوص بلهجتك، وفيديو MP4 بموسيقى — كلها مفتوحة المصدر وتعمل على جهازك. معاينة مجانية، والحزمة الكاملة بـ4.99 دولار.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="QuickTiny"><meta property="og:title" content="AI Ad Pack Studio — صورة منتج واحدة، حملة إعلانية كاملة"><meta property="og:description" content="إزالة خلفية AI ومشاهد فاخرة وتصاميم ونصوص وفيديو لمنتجك، من المتصفح وبدون رفع صورتك لأي خادم."><meta property="og:image" content="https://quicktinyv2.vercel.app/assets/og.svg"><meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/ad-pack-studio"><link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/tools/ad-pack-studio"><link rel="canonical" href="https://quicktinyv2.vercel.app/ar/tools/ad-pack-studio"><meta name="theme-color" content="#F7F7F2"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/quicktiny-app-icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/ar/tools/assets/style.css">
+<link rel="stylesheet" href="/ar/tools/assets/style.css?v=p0fix20261226">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"هل تُرفع صورة منتجي إلى خادم؟","acceptedAnswer":{"@type":"Answer","text":"لا. إزالة الخلفية بالذكاء الاصطناعي تتم داخل متصفحك بنموذج يُنزَّل مرة واحدة (~55 ميغابايت) ثم يُحفظ في ذاكرة المتصفح. صورتك لا تغادر جهازك."}},{"@type":"Question","name":"ما الذي أحصل عليه مجانًا؟","acceptedAnswer":{"@type":"Answer","text":"معاينة بعلامة مائية لثلاثة مقاسات على مشاهد احترافية، ونصوص إعلانية وهوگات وكابشن. الحزمة الكاملة بدون علامة مائية مع الفيديو بـ4.99 دولار."}},{"@type":"Question","name":"ما صيغة الفيديو؟","acceptedAnswer":{"@type":"Answer","text":"يُصدَّر الفيديو بصيغة WebM من المتصفح. معظم المنصات تقبله، وإذا طلبت منصتك MP4 حوّله بأي محول مجاني."}}]}</script>
 <style>
 .ap-grid{display:grid;gap:1rem}.ap-scenes{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.6rem}
@@ -16,7 +16,7 @@ html[data-theme=dark] .ap-scene[aria-pressed="true"]{background:#17141F;border-c
 #apPort{cursor:grab;touch-action:none}#apPort:active{cursor:grabbing}
 .ap-previews figcaption{font-weight:700;margin:.4rem 0}
 .ap-out{white-space:pre-wrap;background:#f8fafc;color:#0f172a;border:1px solid #cbd5e1;border-radius:14px;padding:1rem;line-height:1.9}
-html[data-theme=dark] .ap-out{background:#0f172a;color:#f8fafc;border-color:#334155}
+html[data-theme=dark] .ap-out{background:#0f172a;color:#f8fafc;border-color:#2A2536}
 .ap-note{background:#fff7ed;color:#7c2d12;border:1px solid #fdba74;padding:.8rem 1rem;border-radius:14px}
 .ap-good{background:#F7F7F2;color:#17141F;padding:.8rem 1rem;border-radius:14px}
 html[data-theme=dark] .ap-good{background:#17141F;color:#E9E9E0}
@@ -56,11 +56,11 @@ html[data-theme=dark] .qtc-anchor b{color:#E9FF9E}
 html[data-theme=dark] .qtc-guarantee{background:#17141F;color:#E9E9E0}
 .qtc-ba{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1rem 0}
 .qtc-ba figure{margin:0;border-radius:18px;padding:16px;min-height:150px}
-.qtc-before{background:#f1f5f9;color:#334155;border:1.5px dashed #94a3b8}
+.qtc-before{background:#f1f5f9;color:#2A2536;border:1.5px dashed #8A8694}
 .qtc-after{background:linear-gradient(150deg,#17141F,#2A2536);color:#F7F7F2}
 .qtc-ba figcaption{font-weight:800;margin-bottom:.5rem}.qtc-after figcaption{color:#F2FFC4}
 .qtc-ba ul{margin:0;padding-inline-start:1.1rem}
-html[data-theme=dark] .qtc-before{background:#1e293b;color:#e2e8f0;border-color:#64748b}
+html[data-theme=dark] .qtc-before{background:#1e293b;color:#e2e8f0;border-color:#5C5866}
 .qtc-share{display:flex;gap:.6rem;flex-wrap:wrap;margin:.8rem 0}
 .qtc-share a,.qtc-share button{flex:1;min-width:160px;text-align:center;font:inherit;font-weight:800;padding:.8rem 1rem;border-radius:999px;border:2px solid #17141F;background:#17141F;color:#fff;text-decoration:none;cursor:pointer}
 .qtc-coupon{display:none;border:2px dashed #b45309;background:#fffbeb;color:#78350f;border-radius:14px;padding:.9rem 1rem;margin:.6rem 0}
@@ -87,7 +87,7 @@ details.ap-adv summary{cursor:pointer;font-weight:800;min-height:44px;display:fl
 #apVideo{display:block;width:min(280px,100%);height:auto;margin:16px auto}
 #apGenerate{width:100%;min-height:52px;font-weight:800;margin-top:16px}
 @media(max-width:640px){main .card{padding:16px}.ap-scenes{grid-template-columns:repeat(3,1fr)}}
-</style><link rel="stylesheet" href="/assets/qt-unify.css?v=fix20261226"></head><body>
+</style><link rel="stylesheet" href="/assets/qt-unify.css?v=p0fix20261226"></head><body>
 <header class="qt-topbar"><div class="wrap qt-topbar-in"><a class="brand" href="/ar/tools">Quick<span>Tiny</span></a><nav class="qt-topnav" aria-label="التنقل"><a href="/ar">الرئيسية العربية</a><a href="/ar/tools">كل الأدوات</a><a href="/" lang="en">English</a></nav></div></header>
 <main class="wrap">
 <section class="hero"><div class="eyebrow">تسويق · معاينة مجانية بدون تسجيل</div><h1>إعلان يبيع، مو بس تصميم حلو</h1>
@@ -210,13 +210,13 @@ var scenes={
  marble:{ar:"رخام أبيض",photo:"marble",ground:.80,accent:"#b45309",ink:"#3f2a12",dark:false,warm:"rgba(255,210,150,"},
  desert:{ar:"صحراء ذهبية",photo:"desert",ground:.88,accent:"#D8FF3E",ink:"#FBFBF7",dark:true,warm:"rgba(255,180,90,"},
  majlis:{ar:"مجلس خليجي",photo:"majlis",ground:.84,accent:"#D8FF3E",ink:"#FBFBF7",dark:true,warm:"rgba(255,190,110,"},
- beach:{ar:"شاطئ صيفي",photo:"beach",ground:.83,accent:"#0369a1",ink:"#082f49",dark:false,warm:"rgba(140,220,255,"},
+ beach:{ar:"شاطئ صيفي",photo:"beach",ground:.83,accent:"#17141F",ink:"#17141F",dark:false,warm:"rgba(140,220,255,"},
  eid:{ar:"عيد",photo:"eid",ground:.80,accent:"#D8FF3E",ink:"#F7F7F2",dark:true,warm:"rgba(245,200,100,"},
  national:{ar:"اليوم الوطني",photo:"national",ground:.82,accent:"#D8FF3E",ink:"#ffffff",dark:true,warm:"rgba(255,210,120,"},
  coffee:{ar:"قهوة عربية",photo:"coffee",ground:.80,accent:"#D8FF3E",ink:"#FBFBF7",dark:true,warm:"rgba(255,180,100,"},
  skincare:{ar:"عناية وبشرة",photo:"skincare",ground:.80,accent:"#17141F",ink:"#17141F",dark:false,warm:"rgba(160,230,200,"},
  watches:{ar:"ساعات ومجوهرات",photo:"watches",ground:.80,accent:"#D8FF3E",ink:"#FBFBF7",dark:true,warm:"rgba(245,200,110,"},
- electronics:{ar:"إلكترونيات نيون",photo:"electronics",ground:.84,accent:"#22d3ee",ink:"#ecfeff",dark:true,warm:"rgba(80,220,255,"},
+ electronics:{ar:"إلكترونيات نيون",photo:"electronics",ground:.84,accent:"#D8FF3E",ink:"#ecfeff",dark:true,warm:"rgba(80,220,255,"},
  kids:{ar:"أطفال",photo:"kids",ground:.80,accent:"#db2777",ink:"#500724",dark:false,warm:"rgba(255,190,220,"},
  fashion:{ar:"أزياء وعبايات",photo:"fashion",ground:.786,accent:"#b45309",ink:"#431407",dark:false,warm:"rgba(255,190,150,"},
  food:{ar:"تمر وأغذية",photo:"food",ground:.665,accent:"#D8FF3E",ink:"#FBFBF7",dark:true,warm:"rgba(255,170,80,"},
