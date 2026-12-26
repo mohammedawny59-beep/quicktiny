@@ -72,6 +72,118 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;color:v
 footer a{color:var(--ink)}
 @media(max-width:640px){.wrap{padding:0 16px 44px}.gh-finder{padding:18px 16px}.gh-filters{grid-template-columns:1fr}.gh-grid{grid-template-columns:1fr}h1{font-size:36px}.gh-btn{width:100%;justify-content:center}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* GitHub Simply cards v2 — clear icon/need/benefit/example/chips/CTA (Identity C) */
+.gh-grid{gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}
+.gh-card{gap:0!important;padding:24px!important;border-radius:24px!important;border:1.5px solid #E0DDCF!important;box-shadow:0 2px 10px rgba(23,20,31,.05);transition:transform .2s ease-out,box-shadow .2s ease-out,border-color .2s ease-out}
+.gh-card:hover{transform:translateY(-3px);border-color:#17141F!important;box-shadow:0 16px 32px -18px rgba(23,20,31,.35)}
+.gh-card:focus-visible{outline:3px solid #17141F;outline-offset:3px}
+.gh-top{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.gh-ico{flex:0 0 auto;width:56px;height:56px;border-radius:16px;background:#17141F;color:#D8FF3E;display:flex;align-items:center;justify-content:center}
+.gh-ico svg{width:30px;height:30px}
+.gh-need{font-size:16px;font-weight:800;line-height:1.35;color:#17141F!important;flex:1;min-width:0}
+.gh-cat{flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#5C5866;background:#EFEEE4;border-radius:999px;padding:4px 10px;max-width:38%;text-align:center;line-height:1.3}
+.gh-card h3{font-size:24px;font-weight:800;letter-spacing:-.01em;margin-bottom:8px}
+.gh-benefit{font-size:15.5px!important;line-height:1.55!important;color:#3A3644!important;-webkit-line-clamp:2!important;margin-bottom:16px!important}
+.gh-ex{display:flex;gap:8px;align-items:flex-start;background:#F7F7F2;border:1px solid #E7E4D6;border-radius:16px;padding:12px 16px;font-size:14px;line-height:1.5;color:#3A3644;margin-bottom:16px}
+.gh-ex b{flex:0 0 auto;background:#17141F;color:#D8FF3E;border-radius:8px;padding:1px 8px;font-size:12px;font-weight:800;margin-top:1px}
+.gh-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;margin-bottom:16px}
+.gh-mchip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;line-height:1.25;background:#EFEEE4;color:#17141F;border:1.5px solid #DDD9C8}
+.gh-mchip svg{width:16px;height:16px;flex:0 0 auto}
+.gh-mchip.gh-diff{background:#17141F;color:#F7F7F2;border-color:#17141F}
+.gh-mchip.gh-diff svg{color:#D8FF3E}
+.gh-go{display:flex!important;align-items:center;justify-content:center;gap:8px;min-height:48px;margin-top:0!important;padding:12px 24px;border-radius:999px;background:#17141F;color:#F7F7F2!important;font-size:15px;font-weight:800;transition:background .2s ease-out,color .2s ease-out}
+.gh-go svg{width:18px;height:18px;flex:0 0 auto}
+html[dir=rtl] .gh-go svg{transform:scaleX(-1)}
+.gh-card:hover .gh-go{background:#D8FF3E;color:#17141F!important}
+.gh-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.gh-meta{display:flex;flex-wrap:wrap;gap:8px;padding-top:0}
+.gh-tag{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border-radius:999px;background:#EFEEE4;color:#17141F;border:1.5px solid #DDD9C8;font-size:13.5px;font-weight:700}
+.gh-tag.gh-cat2{background:#17141F;color:#D8FF3E;border-color:#17141F}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-card{background:#1E1A29!important;border-color:#3A3548!important;box-shadow:none}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-card:hover{border-color:#D8FF3E!important}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-card:focus-visible{outline-color:#D8FF3E}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-ico{background:#D8FF3E;color:#17141F}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-need{color:#F7F7F2!important}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-cat{background:#2A2438;color:#D8D4E2}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-benefit{color:#D8D4E2!important}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-ex{background:#17141F;border-color:#3A3548;color:#E6E2F0}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-ex b{background:#D8FF3E;color:#17141F}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-mchip{background:#2A2438;color:#F7F7F2;border-color:#453E5C}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-mchip.gh-diff{background:#D8FF3E;color:#17141F;border-color:#D8FF3E}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-mchip.gh-diff svg{color:#17141F}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-go{background:#F7F7F2;color:#17141F!important}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-card:hover .gh-go{background:#D8FF3E;color:#17141F!important}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-tag{background:#2A2438;color:#F7F7F2;border-color:#453E5C}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-tag.gh-cat2{background:#D8FF3E;color:#17141F;border-color:#D8FF3E}
+html:is([data-theme=dark],[data-qt-theme=dark]) body{background:#121017!important;color:#F7F7F2!important}
+html:is([data-theme=dark],[data-qt-theme=dark]) h1,html:is([data-theme=dark],[data-qt-theme=dark]) h2,html:is([data-theme=dark],[data-qt-theme=dark]) .gh-count,html:is([data-theme=dark],[data-qt-theme=dark]) .logo{color:#F7F7F2!important}
+html:is([data-theme=dark],[data-qt-theme=dark]) h1 .hl{color:#17141F}
+html:is([data-theme=dark],[data-qt-theme=dark]) .sub,html:is([data-theme=dark],[data-qt-theme=dark]) .crumb,html:is([data-theme=dark],[data-qt-theme=dark]) .crumb a,html:is([data-theme=dark],[data-qt-theme=dark]) .eyebrow,html:is([data-theme=dark],[data-qt-theme=dark]) footer,html:is([data-theme=dark],[data-qt-theme=dark]) footer a{color:#C9C4D6!important}
+html:is([data-theme=dark],[data-qt-theme=dark]) .pillbtn{color:#F7F7F2;border-color:#F7F7F2}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-note,html:is([data-theme=dark],[data-qt-theme=dark]) .gh-q{background:#1E1A29;color:#E6E2F0;border:1px solid #3A3548}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-q h2,html:is([data-theme=dark],[data-qt-theme=dark]) .gh-q h3,html:is([data-theme=dark],[data-qt-theme=dark]) .gh-note h3,html:is([data-theme=dark],[data-qt-theme=dark]) .gh-faq summary{color:#F7F7F2!important}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-btn{background:#D8FF3E;color:#17141F;border-color:#D8FF3E}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-btn.gh-alt{background:transparent;color:#F7F7F2;border-color:#F7F7F2}
+html:is([data-theme=dark],[data-qt-theme=dark]) code{background:#2A2438;color:#F7F7F2}
+@media(max-width:640px){.gh-grid{gap:16px}.gh-card{padding:16px!important}.gh-top{gap:12px;margin-bottom:12px}.gh-ico{width:48px;height:48px;border-radius:14px}.gh-ico svg{width:26px;height:26px}.gh-need{font-size:15px}.gh-card h3{font-size:22px}.gh-cat{display:none}}
+@media(prefers-reduced-motion:reduce){.gh-card,.gh-go{transition:none!important}.gh-card:hover{transform:none}}
+
+/* GitHub Simply cards v2 — clear icon/need/benefit/example/chips/CTA (Identity C) */
+.alt-grid{gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}
+.alt-card{gap:0!important;padding:24px!important;border-radius:24px!important;border:1.5px solid #E0DDCF!important;box-shadow:0 2px 10px rgba(23,20,31,.05);transition:transform .2s ease-out,box-shadow .2s ease-out,border-color .2s ease-out}
+.alt-card:hover{transform:translateY(-3px);border-color:#17141F!important;box-shadow:0 16px 32px -18px rgba(23,20,31,.35)}
+.alt-card:focus-visible{outline:3px solid #17141F;outline-offset:3px}
+.gh-top{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.gh-ico{flex:0 0 auto;width:56px;height:56px;border-radius:16px;background:#17141F;color:#D8FF3E;display:flex;align-items:center;justify-content:center}
+.gh-ico svg{width:30px;height:30px}
+.gh-need{font-size:16px;font-weight:800;line-height:1.35;color:#17141F!important;flex:1;min-width:0}
+.gh-cat{flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#5C5866;background:#EFEEE4;border-radius:999px;padding:4px 10px;max-width:38%;text-align:center;line-height:1.3}
+.alt-card h3{font-size:24px;font-weight:800;letter-spacing:-.01em;margin-bottom:8px}
+.gh-benefit{font-size:15.5px!important;line-height:1.55!important;color:#3A3644!important;-webkit-line-clamp:2!important;margin-bottom:16px!important}
+.gh-ex{display:flex;gap:8px;align-items:flex-start;background:#F7F7F2;border:1px solid #E7E4D6;border-radius:16px;padding:12px 16px;font-size:14px;line-height:1.5;color:#3A3644;margin-bottom:16px}
+.gh-ex b{flex:0 0 auto;background:#17141F;color:#D8FF3E;border-radius:8px;padding:1px 8px;font-size:12px;font-weight:800;margin-top:1px}
+.gh-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;margin-bottom:16px}
+.gh-mchip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;line-height:1.25;background:#EFEEE4;color:#17141F;border:1.5px solid #DDD9C8}
+.gh-mchip svg{width:16px;height:16px;flex:0 0 auto}
+.gh-mchip.gh-diff{background:#17141F;color:#F7F7F2;border-color:#17141F}
+.gh-mchip.gh-diff svg{color:#D8FF3E}
+.gh-go{display:flex!important;align-items:center;justify-content:center;gap:8px;min-height:48px;margin-top:0!important;padding:12px 24px;border-radius:999px;background:#17141F;color:#F7F7F2!important;font-size:15px;font-weight:800;transition:background .2s ease-out,color .2s ease-out}
+.gh-go svg{width:18px;height:18px;flex:0 0 auto}
+html[dir=rtl] .gh-go svg{transform:scaleX(-1)}
+.alt-card:hover .gh-go{background:#D8FF3E;color:#17141F!important}
+.gh-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.gh-meta{display:flex;flex-wrap:wrap;gap:8px;padding-top:0}
+.gh-tag{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border-radius:999px;background:#EFEEE4;color:#17141F;border:1.5px solid #DDD9C8;font-size:13.5px;font-weight:700}
+.gh-tag.gh-cat2{background:#17141F;color:#D8FF3E;border-color:#17141F}
+html:is([data-theme=dark],[data-qt-theme=dark]) .alt-card{background:#1E1A29!important;border-color:#3A3548!important;box-shadow:none}
+html:is([data-theme=dark],[data-qt-theme=dark]) .alt-card:hover{border-color:#D8FF3E!important}
+html:is([data-theme=dark],[data-qt-theme=dark]) .alt-card:focus-visible{outline-color:#D8FF3E}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-ico{background:#D8FF3E;color:#17141F}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-need{color:#F7F7F2!important}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-cat{background:#2A2438;color:#D8D4E2}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-benefit{color:#D8D4E2!important}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-ex{background:#17141F;border-color:#3A3548;color:#E6E2F0}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-ex b{background:#D8FF3E;color:#17141F}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-mchip{background:#2A2438;color:#F7F7F2;border-color:#453E5C}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-mchip.gh-diff{background:#D8FF3E;color:#17141F;border-color:#D8FF3E}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-mchip.gh-diff svg{color:#17141F}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-go{background:#F7F7F2;color:#17141F!important}
+html:is([data-theme=dark],[data-qt-theme=dark]) .alt-card:hover .gh-go{background:#D8FF3E;color:#17141F!important}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-tag{background:#2A2438;color:#F7F7F2;border-color:#453E5C}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-tag.gh-cat2{background:#D8FF3E;color:#17141F;border-color:#D8FF3E}
+html:is([data-theme=dark],[data-qt-theme=dark]) body{background:#121017!important;color:#F7F7F2!important}
+html:is([data-theme=dark],[data-qt-theme=dark]) h1,html:is([data-theme=dark],[data-qt-theme=dark]) h2,html:is([data-theme=dark],[data-qt-theme=dark]) .gh-count,html:is([data-theme=dark],[data-qt-theme=dark]) .logo{color:#F7F7F2!important}
+html:is([data-theme=dark],[data-qt-theme=dark]) h1 .hl{color:#17141F}
+html:is([data-theme=dark],[data-qt-theme=dark]) .sub,html:is([data-theme=dark],[data-qt-theme=dark]) .crumb,html:is([data-theme=dark],[data-qt-theme=dark]) .crumb a,html:is([data-theme=dark],[data-qt-theme=dark]) .eyebrow,html:is([data-theme=dark],[data-qt-theme=dark]) footer,html:is([data-theme=dark],[data-qt-theme=dark]) footer a{color:#C9C4D6!important}
+html:is([data-theme=dark],[data-qt-theme=dark]) .pillbtn{color:#F7F7F2;border-color:#F7F7F2}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-note,html:is([data-theme=dark],[data-qt-theme=dark]) .gh-q{background:#1E1A29;color:#E6E2F0;border:1px solid #3A3548}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-q h2,html:is([data-theme=dark],[data-qt-theme=dark]) .gh-q h3,html:is([data-theme=dark],[data-qt-theme=dark]) .gh-note h3,html:is([data-theme=dark],[data-qt-theme=dark]) .gh-faq summary{color:#F7F7F2!important}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-btn{background:#D8FF3E;color:#17141F;border-color:#D8FF3E}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-btn.gh-alt{background:transparent;color:#F7F7F2;border-color:#F7F7F2}
+html:is([data-theme=dark],[data-qt-theme=dark]) code{background:#2A2438;color:#F7F7F2}
+@media(max-width:640px){.alt-grid{gap:16px}.alt-card{padding:16px!important}.gh-top{gap:12px;margin-bottom:12px}.gh-ico{width:48px;height:48px;border-radius:14px}.gh-ico svg{width:26px;height:26px}.gh-need{font-size:15px}.alt-card h3{font-size:22px}.gh-cat{display:none}}
+@media(prefers-reduced-motion:reduce){.alt-card,.gh-go{transition:none!important}.alt-card:hover{transform:none}}
 </style>
 <link rel="stylesheet" href="/assets/qt-unify.css?v=identityc20261226">
 </head>
@@ -86,7 +198,7 @@ footer a{color:var(--ink)}
 <p class="eyebrow">Video · Record my screen or stream</p>
 <h1>OBS Studio</h1>
 <p class="sub">Records your screen and streams live, mixing screen, camera and audio into scenes.</p>
-<span class="gh-meta"><span class="gh-tag gh-cat">Video</span><span class="gh-tag">Medium</span><span class="gh-tag">Free</span><span class="gh-tag">Windows / macOS / Linux</span></span>
+<span class="gh-meta"><span class="gh-tag gh-cat2">Video</span><span class="gh-tag">Medium</span><span class="gh-tag">Free</span><span class="gh-tag">Windows / macOS / Linux</span></span>
 <div class="gh-btns">
 <a class="gh-btn" href="https://obsproject.com/download" target="_blank" rel="noopener noreferrer">Download / start from the official link</a>
 <a class="gh-btn gh-alt" href="https://github.com/obsproject/obs-studio" target="_blank" rel="noopener noreferrer">Project page on GitHub</a>
@@ -101,25 +213,28 @@ footer a{color:var(--ink)}
 <section class="gh-faq"><h2>Questions you might have</h2><details><summary>Is OBS Studio free?</summary><p>Free. Free, GPL-2.0.</p></details><details><summary>What does OBS Studio run on?</summary><p>Windows / macOS / Linux.</p></details><details><summary>What do I need before starting with OBS Studio?</summary><p>An install plus screen/mic permission; a streaming account only if you stream (YouTube/Twitch).</p></details></section>
 <h2>Tools close to your need</h2>
 <div class="gh-grid"><a class="gh-card" href="/github-simple/shotcut" data-need="video" data-diff="easy-medium" data-devices="windows mac linux" data-cost="free" data-search="Shotcut Edit a video A full video editor — cut, arrange clips, add text and filters, then export. Video video editor montage مونتاج قص فيديو ريلز premiere بديل مجاني">
-<span class="gh-need">Edit a video</span>
+<span class="gh-top"><span class="gh-ico" role="img" aria-label="Edit a video"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v14M16 5v14M3 10h5M3 14h5M16 10h5M16 14h5"/></svg></span><span class="gh-need">Edit a video</span><span class="gh-cat">Video</span></span>
 <h3>Shotcut</h3>
-<p>A full video editor — cut, arrange clips, add text and filters, then export.</p>
-<span class="gh-meta">Video · Easy–medium · Completely free · Windows / macOS / Linux</span>
-<span class="gh-go">See details &amp; steps →</span>
+<p class="gh-benefit">A full video editor: cut, add text and filters, export.</p>
+<span class="gh-ex"><b>Example</b><span>Film a product, trim the ends, add name + price, export for Reels.</span></span>
+<span class="gh-chips"><span class="gh-mchip gh-diff"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 15a8 8 0 1 1 15 0"/><path d="M12 15l3.8-4.2"/><circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none"/></svg><span class="gh-sr">Difficulty: </span>Easy–medium</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none"/></svg><span class="gh-sr">Cost: </span>Free</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6M12 17v4"/></svg><span class="gh-sr">Device: </span>Win · Mac · Linux</span></span>
+<span class="gh-go">See steps &amp; official link<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
 </a>
 <a class="gh-card" href="/github-simple/handbrake" data-need="video" data-diff="easy" data-devices="windows mac linux" data-cost="free" data-search="HandBrake Shrink or convert a video Shrinks big videos and converts them to formats that play on phones and TVs, with ready presets. Video compress convert video ضغط تحويل فيديو حجم mp4 تصغير">
-<span class="gh-need">Shrink or convert a video</span>
+<span class="gh-top"><span class="gh-ico" role="img" aria-label="Shrink or convert a video"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></span><span class="gh-need">Shrink or convert a video</span><span class="gh-cat">Video</span></span>
 <h3>HandBrake</h3>
-<p>Shrinks big videos and converts them to formats that play on phones and TVs, with ready presets.</p>
-<span class="gh-meta">Video · Easy · Free · Windows / macOS / Linux</span>
-<span class="gh-go">See details &amp; steps →</span>
+<p class="gh-benefit">Make big videos small, in formats phones and TVs play.</p>
+<span class="gh-ex"><b>Example</b><span>An 800 MB camera video becomes a light phone copy in one click.</span></span>
+<span class="gh-chips"><span class="gh-mchip gh-diff"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 15a8 8 0 1 1 15 0"/><path d="M12 15l3.8-4.2"/><circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none"/></svg><span class="gh-sr">Difficulty: </span>Easy</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none"/></svg><span class="gh-sr">Cost: </span>Free</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6M12 17v4"/></svg><span class="gh-sr">Device: </span>Win · Mac · Linux</span></span>
+<span class="gh-go">See steps &amp; official link<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
 </a>
 <a class="gh-card" href="/github-simple/yt-dlp" data-need="video" data-diff="medium" data-devices="windows mac linux" data-cost="free" data-search="yt-dlp Save a video for offline viewing Saves video or audio from many sites to your device for offline viewing, with one command. Video download video offline تنزيل حفظ فيديو صوت دون اتصال">
-<span class="gh-need">Save a video for offline viewing</span>
+<span class="gh-top"><span class="gh-ico" role="img" aria-label="Save a video for offline viewing"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5v11M7 10l5 5 5-5M4 20.5h16"/></svg></span><span class="gh-need">Save a video for offline viewing</span><span class="gh-cat">Video</span></span>
 <h3>yt-dlp</h3>
-<p>Saves video or audio from many sites to your device for offline viewing, with one command.</p>
-<span class="gh-meta">Video · Medium (simple command line) · Free · Windows / macOS / Linux</span>
-<span class="gh-go">See details &amp; steps →</span>
+<p class="gh-benefit">Save video or audio to your device with one command.</p>
+<span class="gh-ex"><b>Example</b><span>Save a lecture from your own channel as a local backup.</span></span>
+<span class="gh-chips"><span class="gh-mchip gh-diff"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 15a8 8 0 1 1 15 0"/><path d="M12 15l3.8-4.2"/><circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none"/></svg><span class="gh-sr">Difficulty: </span>Medium</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none"/></svg><span class="gh-sr">Cost: </span>Free</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6M12 17v4"/></svg><span class="gh-sr">Device: </span>Win · Mac · Linux</span></span>
+<span class="gh-go">See steps &amp; official link<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
 </a></div>
 <p style="margin-top:32px"><a class="pillbtn" href="/github-simple">← All GitHub, Simply tools</a></p>
 </main>

@@ -72,6 +72,118 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;color:v
 footer a{color:var(--ink)}
 @media(max-width:640px){.wrap{padding:0 16px 44px}.gh-finder{padding:18px 16px}.gh-filters{grid-template-columns:1fr}.gh-grid{grid-template-columns:1fr}h1{font-size:36px}.gh-btn{width:100%;justify-content:center}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* GitHub Simply cards v2 — clear icon/need/benefit/example/chips/CTA (Identity C) */
+.gh-grid{gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}
+.gh-card{gap:0!important;padding:24px!important;border-radius:24px!important;border:1.5px solid #E0DDCF!important;box-shadow:0 2px 10px rgba(23,20,31,.05);transition:transform .2s ease-out,box-shadow .2s ease-out,border-color .2s ease-out}
+.gh-card:hover{transform:translateY(-3px);border-color:#17141F!important;box-shadow:0 16px 32px -18px rgba(23,20,31,.35)}
+.gh-card:focus-visible{outline:3px solid #17141F;outline-offset:3px}
+.gh-top{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.gh-ico{flex:0 0 auto;width:56px;height:56px;border-radius:16px;background:#17141F;color:#D8FF3E;display:flex;align-items:center;justify-content:center}
+.gh-ico svg{width:30px;height:30px}
+.gh-need{font-size:16px;font-weight:800;line-height:1.35;color:#17141F!important;flex:1;min-width:0}
+.gh-cat{flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#5C5866;background:#EFEEE4;border-radius:999px;padding:4px 10px;max-width:38%;text-align:center;line-height:1.3}
+.gh-card h3{font-size:24px;font-weight:800;letter-spacing:-.01em;margin-bottom:8px}
+.gh-benefit{font-size:15.5px!important;line-height:1.55!important;color:#3A3644!important;-webkit-line-clamp:2!important;margin-bottom:16px!important}
+.gh-ex{display:flex;gap:8px;align-items:flex-start;background:#F7F7F2;border:1px solid #E7E4D6;border-radius:16px;padding:12px 16px;font-size:14px;line-height:1.5;color:#3A3644;margin-bottom:16px}
+.gh-ex b{flex:0 0 auto;background:#17141F;color:#D8FF3E;border-radius:8px;padding:1px 8px;font-size:12px;font-weight:800;margin-top:1px}
+.gh-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;margin-bottom:16px}
+.gh-mchip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;line-height:1.25;background:#EFEEE4;color:#17141F;border:1.5px solid #DDD9C8}
+.gh-mchip svg{width:16px;height:16px;flex:0 0 auto}
+.gh-mchip.gh-diff{background:#17141F;color:#F7F7F2;border-color:#17141F}
+.gh-mchip.gh-diff svg{color:#D8FF3E}
+.gh-go{display:flex!important;align-items:center;justify-content:center;gap:8px;min-height:48px;margin-top:0!important;padding:12px 24px;border-radius:999px;background:#17141F;color:#F7F7F2!important;font-size:15px;font-weight:800;transition:background .2s ease-out,color .2s ease-out}
+.gh-go svg{width:18px;height:18px;flex:0 0 auto}
+html[dir=rtl] .gh-go svg{transform:scaleX(-1)}
+.gh-card:hover .gh-go{background:#D8FF3E;color:#17141F!important}
+.gh-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.gh-meta{display:flex;flex-wrap:wrap;gap:8px;padding-top:0}
+.gh-tag{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border-radius:999px;background:#EFEEE4;color:#17141F;border:1.5px solid #DDD9C8;font-size:13.5px;font-weight:700}
+.gh-tag.gh-cat2{background:#17141F;color:#D8FF3E;border-color:#17141F}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-card{background:#1E1A29!important;border-color:#3A3548!important;box-shadow:none}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-card:hover{border-color:#D8FF3E!important}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-card:focus-visible{outline-color:#D8FF3E}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-ico{background:#D8FF3E;color:#17141F}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-need{color:#F7F7F2!important}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-cat{background:#2A2438;color:#D8D4E2}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-benefit{color:#D8D4E2!important}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-ex{background:#17141F;border-color:#3A3548;color:#E6E2F0}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-ex b{background:#D8FF3E;color:#17141F}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-mchip{background:#2A2438;color:#F7F7F2;border-color:#453E5C}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-mchip.gh-diff{background:#D8FF3E;color:#17141F;border-color:#D8FF3E}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-mchip.gh-diff svg{color:#17141F}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-go{background:#F7F7F2;color:#17141F!important}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-card:hover .gh-go{background:#D8FF3E;color:#17141F!important}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-tag{background:#2A2438;color:#F7F7F2;border-color:#453E5C}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-tag.gh-cat2{background:#D8FF3E;color:#17141F;border-color:#D8FF3E}
+html:is([data-theme=dark],[data-qt-theme=dark]) body{background:#121017!important;color:#F7F7F2!important}
+html:is([data-theme=dark],[data-qt-theme=dark]) h1,html:is([data-theme=dark],[data-qt-theme=dark]) h2,html:is([data-theme=dark],[data-qt-theme=dark]) .gh-count,html:is([data-theme=dark],[data-qt-theme=dark]) .logo{color:#F7F7F2!important}
+html:is([data-theme=dark],[data-qt-theme=dark]) h1 .hl{color:#17141F}
+html:is([data-theme=dark],[data-qt-theme=dark]) .sub,html:is([data-theme=dark],[data-qt-theme=dark]) .crumb,html:is([data-theme=dark],[data-qt-theme=dark]) .crumb a,html:is([data-theme=dark],[data-qt-theme=dark]) .eyebrow,html:is([data-theme=dark],[data-qt-theme=dark]) footer,html:is([data-theme=dark],[data-qt-theme=dark]) footer a{color:#C9C4D6!important}
+html:is([data-theme=dark],[data-qt-theme=dark]) .pillbtn{color:#F7F7F2;border-color:#F7F7F2}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-note,html:is([data-theme=dark],[data-qt-theme=dark]) .gh-q{background:#1E1A29;color:#E6E2F0;border:1px solid #3A3548}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-q h2,html:is([data-theme=dark],[data-qt-theme=dark]) .gh-q h3,html:is([data-theme=dark],[data-qt-theme=dark]) .gh-note h3,html:is([data-theme=dark],[data-qt-theme=dark]) .gh-faq summary{color:#F7F7F2!important}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-btn{background:#D8FF3E;color:#17141F;border-color:#D8FF3E}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-btn.gh-alt{background:transparent;color:#F7F7F2;border-color:#F7F7F2}
+html:is([data-theme=dark],[data-qt-theme=dark]) code{background:#2A2438;color:#F7F7F2}
+@media(max-width:640px){.gh-grid{gap:16px}.gh-card{padding:16px!important}.gh-top{gap:12px;margin-bottom:12px}.gh-ico{width:48px;height:48px;border-radius:14px}.gh-ico svg{width:26px;height:26px}.gh-need{font-size:15px}.gh-card h3{font-size:22px}.gh-cat{display:none}}
+@media(prefers-reduced-motion:reduce){.gh-card,.gh-go{transition:none!important}.gh-card:hover{transform:none}}
+
+/* GitHub Simply cards v2 — clear icon/need/benefit/example/chips/CTA (Identity C) */
+.alt-grid{gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}
+.alt-card{gap:0!important;padding:24px!important;border-radius:24px!important;border:1.5px solid #E0DDCF!important;box-shadow:0 2px 10px rgba(23,20,31,.05);transition:transform .2s ease-out,box-shadow .2s ease-out,border-color .2s ease-out}
+.alt-card:hover{transform:translateY(-3px);border-color:#17141F!important;box-shadow:0 16px 32px -18px rgba(23,20,31,.35)}
+.alt-card:focus-visible{outline:3px solid #17141F;outline-offset:3px}
+.gh-top{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.gh-ico{flex:0 0 auto;width:56px;height:56px;border-radius:16px;background:#17141F;color:#D8FF3E;display:flex;align-items:center;justify-content:center}
+.gh-ico svg{width:30px;height:30px}
+.gh-need{font-size:16px;font-weight:800;line-height:1.35;color:#17141F!important;flex:1;min-width:0}
+.gh-cat{flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#5C5866;background:#EFEEE4;border-radius:999px;padding:4px 10px;max-width:38%;text-align:center;line-height:1.3}
+.alt-card h3{font-size:24px;font-weight:800;letter-spacing:-.01em;margin-bottom:8px}
+.gh-benefit{font-size:15.5px!important;line-height:1.55!important;color:#3A3644!important;-webkit-line-clamp:2!important;margin-bottom:16px!important}
+.gh-ex{display:flex;gap:8px;align-items:flex-start;background:#F7F7F2;border:1px solid #E7E4D6;border-radius:16px;padding:12px 16px;font-size:14px;line-height:1.5;color:#3A3644;margin-bottom:16px}
+.gh-ex b{flex:0 0 auto;background:#17141F;color:#D8FF3E;border-radius:8px;padding:1px 8px;font-size:12px;font-weight:800;margin-top:1px}
+.gh-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;margin-bottom:16px}
+.gh-mchip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;line-height:1.25;background:#EFEEE4;color:#17141F;border:1.5px solid #DDD9C8}
+.gh-mchip svg{width:16px;height:16px;flex:0 0 auto}
+.gh-mchip.gh-diff{background:#17141F;color:#F7F7F2;border-color:#17141F}
+.gh-mchip.gh-diff svg{color:#D8FF3E}
+.gh-go{display:flex!important;align-items:center;justify-content:center;gap:8px;min-height:48px;margin-top:0!important;padding:12px 24px;border-radius:999px;background:#17141F;color:#F7F7F2!important;font-size:15px;font-weight:800;transition:background .2s ease-out,color .2s ease-out}
+.gh-go svg{width:18px;height:18px;flex:0 0 auto}
+html[dir=rtl] .gh-go svg{transform:scaleX(-1)}
+.alt-card:hover .gh-go{background:#D8FF3E;color:#17141F!important}
+.gh-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.gh-meta{display:flex;flex-wrap:wrap;gap:8px;padding-top:0}
+.gh-tag{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border-radius:999px;background:#EFEEE4;color:#17141F;border:1.5px solid #DDD9C8;font-size:13.5px;font-weight:700}
+.gh-tag.gh-cat2{background:#17141F;color:#D8FF3E;border-color:#17141F}
+html:is([data-theme=dark],[data-qt-theme=dark]) .alt-card{background:#1E1A29!important;border-color:#3A3548!important;box-shadow:none}
+html:is([data-theme=dark],[data-qt-theme=dark]) .alt-card:hover{border-color:#D8FF3E!important}
+html:is([data-theme=dark],[data-qt-theme=dark]) .alt-card:focus-visible{outline-color:#D8FF3E}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-ico{background:#D8FF3E;color:#17141F}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-need{color:#F7F7F2!important}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-cat{background:#2A2438;color:#D8D4E2}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-benefit{color:#D8D4E2!important}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-ex{background:#17141F;border-color:#3A3548;color:#E6E2F0}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-ex b{background:#D8FF3E;color:#17141F}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-mchip{background:#2A2438;color:#F7F7F2;border-color:#453E5C}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-mchip.gh-diff{background:#D8FF3E;color:#17141F;border-color:#D8FF3E}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-mchip.gh-diff svg{color:#17141F}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-go{background:#F7F7F2;color:#17141F!important}
+html:is([data-theme=dark],[data-qt-theme=dark]) .alt-card:hover .gh-go{background:#D8FF3E;color:#17141F!important}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-tag{background:#2A2438;color:#F7F7F2;border-color:#453E5C}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-tag.gh-cat2{background:#D8FF3E;color:#17141F;border-color:#D8FF3E}
+html:is([data-theme=dark],[data-qt-theme=dark]) body{background:#121017!important;color:#F7F7F2!important}
+html:is([data-theme=dark],[data-qt-theme=dark]) h1,html:is([data-theme=dark],[data-qt-theme=dark]) h2,html:is([data-theme=dark],[data-qt-theme=dark]) .gh-count,html:is([data-theme=dark],[data-qt-theme=dark]) .logo{color:#F7F7F2!important}
+html:is([data-theme=dark],[data-qt-theme=dark]) h1 .hl{color:#17141F}
+html:is([data-theme=dark],[data-qt-theme=dark]) .sub,html:is([data-theme=dark],[data-qt-theme=dark]) .crumb,html:is([data-theme=dark],[data-qt-theme=dark]) .crumb a,html:is([data-theme=dark],[data-qt-theme=dark]) .eyebrow,html:is([data-theme=dark],[data-qt-theme=dark]) footer,html:is([data-theme=dark],[data-qt-theme=dark]) footer a{color:#C9C4D6!important}
+html:is([data-theme=dark],[data-qt-theme=dark]) .pillbtn{color:#F7F7F2;border-color:#F7F7F2}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-note,html:is([data-theme=dark],[data-qt-theme=dark]) .gh-q{background:#1E1A29;color:#E6E2F0;border:1px solid #3A3548}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-q h2,html:is([data-theme=dark],[data-qt-theme=dark]) .gh-q h3,html:is([data-theme=dark],[data-qt-theme=dark]) .gh-note h3,html:is([data-theme=dark],[data-qt-theme=dark]) .gh-faq summary{color:#F7F7F2!important}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-btn{background:#D8FF3E;color:#17141F;border-color:#D8FF3E}
+html:is([data-theme=dark],[data-qt-theme=dark]) .gh-btn.gh-alt{background:transparent;color:#F7F7F2;border-color:#F7F7F2}
+html:is([data-theme=dark],[data-qt-theme=dark]) code{background:#2A2438;color:#F7F7F2}
+@media(max-width:640px){.alt-grid{gap:16px}.alt-card{padding:16px!important}.gh-top{gap:12px;margin-bottom:12px}.gh-ico{width:48px;height:48px;border-radius:14px}.gh-ico svg{width:26px;height:26px}.gh-need{font-size:15px}.alt-card h3{font-size:22px}.gh-cat{display:none}}
+@media(prefers-reduced-motion:reduce){.alt-card,.gh-go{transition:none!important}.alt-card:hover{transform:none}}
 </style>
 <link rel="stylesheet" href="/assets/qt-unify.css?v=identityc20261226">
 </head>
@@ -95,137 +207,156 @@ footer a{color:var(--ink)}
 <p class="gh-count" id="count" data-unit="أداة">19 / 19 أداة</p>
 <div class="gh-grid" id="grid">
 <a class="gh-card" href="/ar/github-simple/n8n" data-need="automation" data-diff="medium" data-devices="browser" data-cost="freemium" data-search="n8n أؤتمت شغل متكرر توصّل تطبيقاتك ببعضها بخطوات مرسومة: «لما يوصل طلب جديد، ابعث إيميل وسجّله بجدول» بدون ما تكرر الشغل يدويًا. أتمتة automation workflow أتمتة ربط تطبيقات متجر طلبات إيميل جدول zapier بديل">
-<span class="gh-need">أؤتمت شغل متكرر</span>
+<span class="gh-top"><span class="gh-ico" role="img" aria-label="أؤتمت شغل متكرر"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2.6"/><circle cx="12" cy="5" r="2.6"/><circle cx="19" cy="12" r="2.6"/><circle cx="12" cy="19" r="2.6"/><path d="M7 10.4 10 7M14 7l3 3.4M17 13.6 14 17M10 17l-3-3.4"/></svg></span><span class="gh-need">أؤتمت شغل متكرر</span><span class="gh-cat">أتمتة</span></span>
 <h3>n8n</h3>
-<p>توصّل تطبيقاتك ببعضها بخطوات مرسومة: «لما يوصل طلب جديد، ابعث إيميل وسجّله بجدول» بدون ما تكرر الشغل يدويًا.</p>
-<span class="gh-meta">أتمتة · متوسط (سحابي) / يحتاج مساعدة (ذاتي) · نسخة ذاتية مجانية + سحابي مدفوع · متصفح (سحابي أو خادمك)</span>
-<span class="gh-go">شوف التفاصيل والخطوات ←</span>
+<p class="gh-benefit">وصّل تطبيقاتك مرة، والشغل المتكرر بيشتغل لحاله.</p>
+<span class="gh-ex"><b>مثال</b><span>طلب جديد بالمتجر ← إيميل للزبون + صف بالجدول، تلقائيًا.</span></span>
+<span class="gh-chips"><span class="gh-mchip gh-diff"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 15a8 8 0 1 1 15 0"/><path d="M12 15l3.8-4.2"/><circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none"/></svg><span class="gh-sr">الصعوبة: </span>متوسط</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none"/></svg><span class="gh-sr">التكلفة: </span>مجاني + سحابي مدفوع</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6M12 17v4"/></svg><span class="gh-sr">الجهاز: </span>متصفح</span></span>
+<span class="gh-go">شوف الخطوات والرابط الرسمي<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
 </a>
 <a class="gh-card" href="/ar/github-simple/shotcut" data-need="video" data-diff="easy-medium" data-devices="windows mac linux" data-cost="free" data-search="Shotcut أمنتج فيديو برنامج مونتاج فيديو كامل: قص، ترتيب مقاطع، نصوص، فلاتر، وتصدير — بديل مجاني لبرامج المونتاج المدفوعة. فيديو video editor montage مونتاج قص فيديو ريلز premiere بديل مجاني">
-<span class="gh-need">أمنتج فيديو</span>
+<span class="gh-top"><span class="gh-ico" role="img" aria-label="أمنتج فيديو"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v14M16 5v14M3 10h5M3 14h5M16 10h5M16 14h5"/></svg></span><span class="gh-need">أمنتج فيديو</span><span class="gh-cat">فيديو</span></span>
 <h3>Shotcut</h3>
-<p>برنامج مونتاج فيديو كامل: قص، ترتيب مقاطع، نصوص، فلاتر، وتصدير — بديل مجاني لبرامج المونتاج المدفوعة.</p>
-<span class="gh-meta">فيديو · سهل–متوسط · مجاني بالكامل · Windows / macOS / Linux</span>
-<span class="gh-go">شوف التفاصيل والخطوات ←</span>
+<p class="gh-benefit">برنامج مونتاج كامل: قص ونصوص وفلاتر وتصدير.</p>
+<span class="gh-ex"><b>مثال</b><span>صوّر منتجك، قصّ البداية والنهاية، ضيف الاسم والسعر، وصدّر لريلز.</span></span>
+<span class="gh-chips"><span class="gh-mchip gh-diff"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 15a8 8 0 1 1 15 0"/><path d="M12 15l3.8-4.2"/><circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none"/></svg><span class="gh-sr">الصعوبة: </span>سهل–متوسط</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none"/></svg><span class="gh-sr">التكلفة: </span>مجاني</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6M12 17v4"/></svg><span class="gh-sr">الجهاز: </span>Win · Mac · Linux</span></span>
+<span class="gh-go">شوف الخطوات والرابط الرسمي<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
 </a>
 <a class="gh-card" href="/ar/github-simple/handbrake" data-need="video" data-diff="easy" data-devices="windows mac linux" data-cost="free" data-search="HandBrake أضغط أو أحوّل فيديو يضغط الفيديو الكبير لحجم أصغر ويحوّله لصيغة تشتغل على الجوال والتلفزيون، بإعدادات جاهزة. فيديو compress convert video ضغط تحويل فيديو حجم mp4 تصغير">
-<span class="gh-need">أضغط أو أحوّل فيديو</span>
+<span class="gh-top"><span class="gh-ico" role="img" aria-label="أضغط أو أحوّل فيديو"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></span><span class="gh-need">أضغط أو أحوّل فيديو</span><span class="gh-cat">فيديو</span></span>
 <h3>HandBrake</h3>
-<p>يضغط الفيديو الكبير لحجم أصغر ويحوّله لصيغة تشتغل على الجوال والتلفزيون، بإعدادات جاهزة.</p>
-<span class="gh-meta">فيديو · سهل · مجاني · Windows / macOS / Linux</span>
-<span class="gh-go">شوف التفاصيل والخطوات ←</span>
+<p class="gh-benefit">صغّر الفيديو الكبير لصيغة تشتغل على الجوال والتلفزيون.</p>
+<span class="gh-ex"><b>مثال</b><span>فيديو كاميرا 800 ميجا بيصير نسخة خفيفة للجوال بضغطة واحدة.</span></span>
+<span class="gh-chips"><span class="gh-mchip gh-diff"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 15a8 8 0 1 1 15 0"/><path d="M12 15l3.8-4.2"/><circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none"/></svg><span class="gh-sr">الصعوبة: </span>سهل</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none"/></svg><span class="gh-sr">التكلفة: </span>مجاني</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6M12 17v4"/></svg><span class="gh-sr">الجهاز: </span>Win · Mac · Linux</span></span>
+<span class="gh-go">شوف الخطوات والرابط الرسمي<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
 </a>
 <a class="gh-card" href="/ar/github-simple/obs-studio" data-need="video" data-diff="medium" data-devices="windows mac linux" data-cost="free" data-search="OBS Studio أسجّل شاشتي أو أبث يسجّل شاشتك ويبث مباشرة، مع ترتيب مشاهد (شاشة + كاميرا + صوت) مثل صانعي المحتوى. فيديو screen record stream تسجيل شاشة بث مباشر يوتيوب شرح">
-<span class="gh-need">أسجّل شاشتي أو أبث</span>
+<span class="gh-top"><span class="gh-ico" role="img" aria-label="أسجّل شاشتي أو أبث"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/></svg></span><span class="gh-need">أسجّل شاشتي أو أبث</span><span class="gh-cat">فيديو</span></span>
 <h3>OBS Studio</h3>
-<p>يسجّل شاشتك ويبث مباشرة، مع ترتيب مشاهد (شاشة + كاميرا + صوت) مثل صانعي المحتوى.</p>
-<span class="gh-meta">فيديو · متوسط · مجاني · Windows / macOS / Linux</span>
-<span class="gh-go">شوف التفاصيل والخطوات ←</span>
+<p class="gh-benefit">سجّل شاشتك أو ابث مباشرة، مع كاميرا وصوت.</p>
+<span class="gh-ex"><b>مثال</b><span>اشرح جدول إكسل بالفيديو ووجهك بزاوية الشاشة.</span></span>
+<span class="gh-chips"><span class="gh-mchip gh-diff"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 15a8 8 0 1 1 15 0"/><path d="M12 15l3.8-4.2"/><circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none"/></svg><span class="gh-sr">الصعوبة: </span>متوسط</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none"/></svg><span class="gh-sr">التكلفة: </span>مجاني</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6M12 17v4"/></svg><span class="gh-sr">الجهاز: </span>Win · Mac · Linux</span></span>
+<span class="gh-go">شوف الخطوات والرابط الرسمي<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
 </a>
 <a class="gh-card" href="/ar/github-simple/libreoffice" data-need="office" data-diff="easy" data-devices="windows mac linux" data-cost="free" data-search="LibreOffice أفتح إكسل ووورد مجانًا حزمة مكتب كاملة مجانية: كتابة (بديل Word) وجداول (بديل Excel) وعروض، وتفتح ملفات مايكروسوفت. إكسل ومكتب · برامج بديلة excel word office إكسل وورد بديل مجاني جداول عروض">
-<span class="gh-need">أفتح إكسل ووورد مجانًا</span>
+<span class="gh-top"><span class="gh-ico" role="img" aria-label="أفتح إكسل ووورد مجانًا"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15.5h16M10 10v10M15.5 10v10"/></svg></span><span class="gh-need">أفتح إكسل ووورد مجانًا</span><span class="gh-cat">إكسل ومكتب</span></span>
 <h3>LibreOffice</h3>
-<p>حزمة مكتب كاملة مجانية: كتابة (بديل Word) وجداول (بديل Excel) وعروض، وتفتح ملفات مايكروسوفت.</p>
-<span class="gh-meta">إكسل ومكتب · برامج بديلة · سهل · مجاني · Windows / macOS / Linux</span>
-<span class="gh-go">شوف التفاصيل والخطوات ←</span>
+<p class="gh-benefit">وورد وإكسل وعروض مجانًا، ويفتح ملفات مايكروسوفت.</p>
+<span class="gh-ex"><b>مثال</b><span>يوصلك ملف إكسل من الشغل: عدّله وارجعه بدون أوفيس.</span></span>
+<span class="gh-chips"><span class="gh-mchip gh-diff"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 15a8 8 0 1 1 15 0"/><path d="M12 15l3.8-4.2"/><circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none"/></svg><span class="gh-sr">الصعوبة: </span>سهل</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none"/></svg><span class="gh-sr">التكلفة: </span>مجاني</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6M12 17v4"/></svg><span class="gh-sr">الجهاز: </span>Win · Mac · Linux</span></span>
+<span class="gh-go">شوف الخطوات والرابط الرسمي<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
 </a>
 <a class="gh-card" href="/ar/github-simple/markitdown" data-need="office" data-diff="help" data-devices="windows mac linux" data-cost="free" data-search="MarkItDown أحوّل ملفاتي لنص يفهمه الذكاء يحوّل ملفاتك (PDF، Excel، Word، PowerPoint) لنص نظيف بصيغة Markdown يفهمه الذكاء الاصطناعي بسهولة. من مايكروسوفت. إكسل ومكتب · PDF وملفات pdf excel markdown تحويل نص ذكاء اصطناعي ملفات مايكروسوفت">
-<span class="gh-need">أحوّل ملفاتي لنص يفهمه الذكاء</span>
+<span class="gh-top"><span class="gh-ico" role="img" aria-label="أحوّل ملفاتي لنص يفهمه الذكاء"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span><span class="gh-need">أحوّل ملفاتي لنص يفهمه الذكاء</span><span class="gh-cat">إكسل ومكتب</span></span>
 <h3>MarkItDown</h3>
-<p>يحوّل ملفاتك (PDF، Excel، Word، PowerPoint) لنص نظيف بصيغة Markdown يفهمه الذكاء الاصطناعي بسهولة. من مايكروسوفت.</p>
-<span class="gh-meta">إكسل ومكتب · PDF وملفات · يحتاج مساعدة (سطر أوامر) · مجاني · حيث يعمل Python</span>
-<span class="gh-go">شوف التفاصيل والخطوات ←</span>
+<p class="gh-benefit">حوّل ملفات PDF وإكسل ووورد لنص نظيف يفهمه الذكاء. من مايكروسوفت.</p>
+<span class="gh-ex"><b>مثال</b><span>تقرير PDF طويل بيصير نصًا مرتبًا لتلخيص دقيق بالذكاء.</span></span>
+<span class="gh-chips"><span class="gh-mchip gh-diff"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 15a8 8 0 1 1 15 0"/><path d="M12 15l3.8-4.2"/><circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none"/></svg><span class="gh-sr">الصعوبة: </span>يحتاج مساعدة</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none"/></svg><span class="gh-sr">التكلفة: </span>مجاني</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6M12 17v4"/></svg><span class="gh-sr">الجهاز: </span>كمبيوتر (Python)</span></span>
+<span class="gh-go">شوف الخطوات والرابط الرسمي<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
 </a>
 <a class="gh-card" href="/ar/github-simple/stirling-pdf" data-need="pdf" data-diff="easy-medium" data-devices="windows mac linux browser" data-cost="freemium" data-search="Stirling PDF أدمج أو أوقّع PDF صندوق أدوات PDF واحد: دمج، تقسيم، ضغط، توقيع، تحويل، وإخفاء معلومات حساسة — على جهازك بدل رفع ملفاتك لمواقع. PDF وملفات pdf merge split sign compress دمج تقسيم توقيع ضغط تحويل">
-<span class="gh-need">أدمج أو أوقّع PDF</span>
+<span class="gh-top"><span class="gh-ico" role="img" aria-label="أدمج أو أوقّع PDF"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9.5 17c1.6-2.6 3.2.8 5-1.8"/></svg></span><span class="gh-need">أدمج أو أوقّع PDF</span><span class="gh-cat">PDF وملفات</span></span>
 <h3>Stirling PDF</h3>
-<p>صندوق أدوات PDF واحد: دمج، تقسيم، ضغط، توقيع، تحويل، وإخفاء معلومات حساسة — على جهازك بدل رفع ملفاتك لمواقع.</p>
-<span class="gh-meta">PDF وملفات · سهل–متوسط (تطبيق) / متوسط (خادم) · مجاني للأفراد + خطط مدفوعة للفرق · Windows / macOS / Linux + متصفح</span>
-<span class="gh-go">شوف التفاصيل والخطوات ←</span>
+<p class="gh-benefit">ادمج وقسّم ووقّع واضغط PDF على جهازك نفسه.</p>
+<span class="gh-ex"><b>مثال</b><span>ادمج عقدًا من 3 ملفات ووقّعه واضغطه — بدون رفع ملفاتك.</span></span>
+<span class="gh-chips"><span class="gh-mchip gh-diff"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 15a8 8 0 1 1 15 0"/><path d="M12 15l3.8-4.2"/><circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none"/></svg><span class="gh-sr">الصعوبة: </span>سهل–متوسط</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none"/></svg><span class="gh-sr">التكلفة: </span>مجاني + فرق مدفوعة</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6M12 17v4"/></svg><span class="gh-sr">الجهاز: </span>كمبيوتر + متصفح</span></span>
+<span class="gh-go">شوف الخطوات والرابط الرسمي<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
 </a>
 <a class="gh-card" href="/ar/github-simple/upscayl" data-need="images" data-diff="easy" data-devices="windows mac linux" data-cost="free" data-search="Upscayl أكبّر صورة ضبابية يكبّر الصورة الصغيرة/الضبابية بالذكاء الاصطناعي ويحسّن حدّتها على جهازك. صور وتصميم upscale image ai تكبير صورة ضبابية تحسين جودة ذكاء">
-<span class="gh-need">أكبّر صورة ضبابية</span>
+<span class="gh-top"><span class="gh-ico" role="img" aria-label="أكبّر صورة ضبابية"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="6" width="14" height="14" rx="2"/><path d="m6 17 3.5-3.5 2.5 2.5L15 13l2.5 2.5M18 3v4M16 5h4"/></svg></span><span class="gh-need">أكبّر صورة ضبابية</span><span class="gh-cat">صور وتصميم</span></span>
 <h3>Upscayl</h3>
-<p>يكبّر الصورة الصغيرة/الضبابية بالذكاء الاصطناعي ويحسّن حدّتها على جهازك.</p>
-<span class="gh-meta">صور وتصميم · سهل (إذا جهازك مناسب) · مجاني · Windows / macOS / Linux — يحتاج كرت شاشة Vulkan</span>
-<span class="gh-go">شوف التفاصيل والخطوات ←</span>
+<p class="gh-benefit">كبّر الصورة الصغيرة أو الضبابية بالذكاء على جهازك.</p>
+<span class="gh-ex"><b>مثال</b><span>صورة منتج قديمة صغيرة بتصير أوضح لصفحة المتجر.</span></span>
+<span class="gh-chips"><span class="gh-mchip gh-diff"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 15a8 8 0 1 1 15 0"/><path d="M12 15l3.8-4.2"/><circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none"/></svg><span class="gh-sr">الصعوبة: </span>سهل · يحتاج كرت شاشة</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none"/></svg><span class="gh-sr">التكلفة: </span>مجاني</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6M12 17v4"/></svg><span class="gh-sr">الجهاز: </span>Win · Mac · Linux</span></span>
+<span class="gh-go">شوف الخطوات والرابط الرسمي<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
 </a>
 <a class="gh-card" href="/ar/github-simple/rembg" data-need="images" data-diff="medium" data-devices="windows mac linux" data-cost="free" data-search="rembg أشيل خلفية صورة يشيل خلفية الصورة تلقائيًا على جهازك، لصورة واحدة أو مجلد كامل — مفيد لصور المنتجات. صور وتصميم remove background خلفية صورة منتجات شفافة قص">
-<span class="gh-need">أشيل خلفية صورة</span>
+<span class="gh-top"><span class="gh-ico" role="img" aria-label="أشيل خلفية صورة"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3" stroke-dasharray="3.5 3"/><circle cx="12" cy="9" r="3"/><path d="M6.5 19c1-3.2 3-4.8 5.5-4.8s4.5 1.6 5.5 4.8"/></svg></span><span class="gh-need">أشيل خلفية صورة</span><span class="gh-cat">صور وتصميم</span></span>
 <h3>rembg</h3>
-<p>يشيل خلفية الصورة تلقائيًا على جهازك، لصورة واحدة أو مجلد كامل — مفيد لصور المنتجات.</p>
-<span class="gh-meta">صور وتصميم · متوسط (سطر أوامر) · مجاني (انتبه لترخيص النموذج) · Windows / macOS / Linux (Python)</span>
-<span class="gh-go">شوف التفاصيل والخطوات ←</span>
+<p class="gh-benefit">شيل خلفية الصورة تلقائيًا — صورة واحدة أو مجلد كامل.</p>
+<span class="gh-ex"><b>مثال</b><span>مجلد صور منتجات كامل بخلفية شفافة دفعة واحدة.</span></span>
+<span class="gh-chips"><span class="gh-mchip gh-diff"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 15a8 8 0 1 1 15 0"/><path d="M12 15l3.8-4.2"/><circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none"/></svg><span class="gh-sr">الصعوبة: </span>متوسط · سطر أوامر</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none"/></svg><span class="gh-sr">التكلفة: </span>مجاني</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6M12 17v4"/></svg><span class="gh-sr">الجهاز: </span>Win · Mac · Linux</span></span>
+<span class="gh-go">شوف الخطوات والرابط الرسمي<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
 </a>
 <a class="gh-card" href="/ar/github-simple/localsend" data-need="devices" data-diff="easy" data-devices="windows mac linux android ios" data-cost="free" data-search="LocalSend أنقل ملفات بين أجهزتي ينقل ملفات وصور بين جوالك وكمبيوترك عبر نفس الشبكة بدون إنترنت وبدون حساب — مثل AirDrop لكن لكل الأجهزة. جهازي وملفاتي airdrop transfer نقل ملفات جوال كمبيوتر واي فاي صور">
-<span class="gh-need">أنقل ملفات بين أجهزتي</span>
+<span class="gh-top"><span class="gh-ico" role="img" aria-label="أنقل ملفات بين أجهزتي"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8z"/></svg></span><span class="gh-need">أنقل ملفات بين أجهزتي</span><span class="gh-cat">جهازي وملفاتي</span></span>
 <h3>LocalSend</h3>
-<p>ينقل ملفات وصور بين جوالك وكمبيوترك عبر نفس الشبكة بدون إنترنت وبدون حساب — مثل AirDrop لكن لكل الأجهزة.</p>
-<span class="gh-meta">جهازي وملفاتي · سهل · مجاني · Windows / macOS / Linux / Android / iOS</span>
-<span class="gh-go">شوف التفاصيل والخطوات ←</span>
+<p class="gh-benefit">انقل ملفات بين الجوال والكمبيوتر بنفس الشبكة، بدون إنترنت أو حساب.</p>
+<span class="gh-ex"><b>مثال</b><span>صور اليوم من الجوال للكمبيوتر بثوانٍ وبجودتها الأصلية.</span></span>
+<span class="gh-chips"><span class="gh-mchip gh-diff"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 15a8 8 0 1 1 15 0"/><path d="M12 15l3.8-4.2"/><circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none"/></svg><span class="gh-sr">الصعوبة: </span>سهل</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none"/></svg><span class="gh-sr">التكلفة: </span>مجاني</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6M12 17v4"/></svg><span class="gh-sr">الجهاز: </span>جوال + كمبيوتر</span></span>
+<span class="gh-go">شوف الخطوات والرابط الرسمي<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
 </a>
 <a class="gh-card" href="/ar/github-simple/whisper" data-need="audio" data-diff="help" data-devices="windows mac linux" data-cost="free" data-search="Whisper أفرّغ صوت لنص يحوّل الكلام المسجل لنص مكتوب بلغات كثيرة (منها العربية) على جهازك، وينفع لعمل ترجمة/كابشن للفيديو. من OpenAI. صوت ونص transcribe speech text تفريغ صوت نص كابشن ترجمة عربي">
-<span class="gh-need">أفرّغ صوت لنص</span>
+<span class="gh-top"><span class="gh-ico" role="img" aria-label="أفرّغ صوت لنص"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/></svg></span><span class="gh-need">أفرّغ صوت لنص</span><span class="gh-cat">صوت ونص</span></span>
 <h3>Whisper</h3>
-<p>يحوّل الكلام المسجل لنص مكتوب بلغات كثيرة (منها العربية) على جهازك، وينفع لعمل ترجمة/كابشن للفيديو. من OpenAI.</p>
-<span class="gh-meta">صوت ونص · يحتاج مساعدة (سطر أوامر) · مجاني · Windows / macOS / Linux (Python)</span>
-<span class="gh-go">شوف التفاصيل والخطوات ←</span>
+<p class="gh-benefit">حوّل الكلام المسجل لنص مكتوب، والعربي منه. من OpenAI.</p>
+<span class="gh-ex"><b>مثال</b><span>تسجيل اجتماع ساعة بيصير نصًا تراجع فيه القرارات بسرعة.</span></span>
+<span class="gh-chips"><span class="gh-mchip gh-diff"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 15a8 8 0 1 1 15 0"/><path d="M12 15l3.8-4.2"/><circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none"/></svg><span class="gh-sr">الصعوبة: </span>يحتاج مساعدة</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none"/></svg><span class="gh-sr">التكلفة: </span>مجاني</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6M12 17v4"/></svg><span class="gh-sr">الجهاز: </span>Win · Mac · Linux</span></span>
+<span class="gh-go">شوف الخطوات والرابط الرسمي<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
 </a>
 <a class="gh-card" href="/ar/github-simple/yt-dlp" data-need="video" data-diff="medium" data-devices="windows mac linux" data-cost="free" data-search="yt-dlp أحفظ فيديو للمشاهدة دون اتصال يحفظ فيديو أو صوت من مواقع كثيرة على جهازك للمشاهدة دون اتصال، بأمر واحد. فيديو download video offline تنزيل حفظ فيديو صوت دون اتصال">
-<span class="gh-need">أحفظ فيديو للمشاهدة دون اتصال</span>
+<span class="gh-top"><span class="gh-ico" role="img" aria-label="أحفظ فيديو للمشاهدة دون اتصال"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5v11M7 10l5 5 5-5M4 20.5h16"/></svg></span><span class="gh-need">أحفظ فيديو للمشاهدة دون اتصال</span><span class="gh-cat">فيديو</span></span>
 <h3>yt-dlp</h3>
-<p>يحفظ فيديو أو صوت من مواقع كثيرة على جهازك للمشاهدة دون اتصال، بأمر واحد.</p>
-<span class="gh-meta">فيديو · متوسط (سطر أوامر بسيط) · مجاني · Windows / macOS / Linux</span>
-<span class="gh-go">شوف التفاصيل والخطوات ←</span>
+<p class="gh-benefit">احفظ فيديو أو صوت على جهازك بأمر واحد.</p>
+<span class="gh-ex"><b>مثال</b><span>احفظ محاضرتك من قناتك كنسخة احتياطية عندك.</span></span>
+<span class="gh-chips"><span class="gh-mchip gh-diff"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 15a8 8 0 1 1 15 0"/><path d="M12 15l3.8-4.2"/><circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none"/></svg><span class="gh-sr">الصعوبة: </span>متوسط</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none"/></svg><span class="gh-sr">التكلفة: </span>مجاني</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6M12 17v4"/></svg><span class="gh-sr">الجهاز: </span>Win · Mac · Linux</span></span>
+<span class="gh-go">شوف الخطوات والرابط الرسمي<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
 </a>
 <a class="gh-card" href="/ar/github-simple/losslesscut" data-need="video" data-diff="easy" data-devices="windows mac linux" data-cost="free" data-search="LosslessCut أقص فيديو بسرعة بدون خسارة يقص أجزاء من فيديو أو صوت بسرعة خاطفة وبدون أي خسارة جودة وبدون إعادة ترميز طويلة. فيديو trim cut video قص تقطيع فيديو سريع بدون خسارة">
-<span class="gh-need">أقص فيديو بسرعة بدون خسارة</span>
+<span class="gh-top"><span class="gh-ico" role="img" aria-label="أقص فيديو بسرعة بدون خسارة"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M8.2 7.6 20 19M8.2 16.4 20 5"/></svg></span><span class="gh-need">أقص فيديو بسرعة بدون خسارة</span><span class="gh-cat">فيديو</span></span>
 <h3>LosslessCut</h3>
-<p>يقص أجزاء من فيديو أو صوت بسرعة خاطفة وبدون أي خسارة جودة وبدون إعادة ترميز طويلة.</p>
-<span class="gh-meta">فيديو · سهل · مجاني من GitHub (نسخ المتاجر مدفوعة اختياريًا) · Windows / macOS / Linux</span>
-<span class="gh-go">شوف التفاصيل والخطوات ←</span>
+<p class="gh-benefit">قصّ الفيديو بثوانٍ — بدون خسارة جودة وبدون إعادة ترميز طويلة.</p>
+<span class="gh-ex"><b>مثال</b><span>اقتطع لقطة دقيقة من تسجيل بث ساعتين، فورًا.</span></span>
+<span class="gh-chips"><span class="gh-mchip gh-diff"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 15a8 8 0 1 1 15 0"/><path d="M12 15l3.8-4.2"/><circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none"/></svg><span class="gh-sr">الصعوبة: </span>سهل</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none"/></svg><span class="gh-sr">التكلفة: </span>مجاني</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6M12 17v4"/></svg><span class="gh-sr">الجهاز: </span>Win · Mac · Linux</span></span>
+<span class="gh-go">شوف الخطوات والرابط الرسمي<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
 </a>
 <a class="gh-card" href="/ar/github-simple/audacity" data-need="audio" data-diff="easy-medium" data-devices="windows mac linux" data-cost="free" data-search="Audacity أسجّل وأحرّر صوت يسجّل صوتك ويحرّره: قص، تنظيف ضجيج، رفع مستوى، وتصدير MP3 — أساسي للبودكاست والتعليق الصوتي. صوت ونص audio record edit podcast تسجيل صوت بودكاست تعليق mp3 ضجيج">
-<span class="gh-need">أسجّل وأحرّر صوت</span>
+<span class="gh-top"><span class="gh-ico" role="img" aria-label="أسجّل وأحرّر صوت"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></svg></span><span class="gh-need">أسجّل وأحرّر صوت</span><span class="gh-cat">صوت ونص</span></span>
 <h3>Audacity</h3>
-<p>يسجّل صوتك ويحرّره: قص، تنظيف ضجيج، رفع مستوى، وتصدير MP3 — أساسي للبودكاست والتعليق الصوتي.</p>
-<span class="gh-meta">صوت ونص · سهل–متوسط · مجاني · Windows / macOS / Linux (لا تطبيق جوال رسمي)</span>
-<span class="gh-go">شوف التفاصيل والخطوات ←</span>
+<p class="gh-benefit">سجّل ونظّف الصوت: قص وإزالة ضجيج وتصدير MP3.</p>
+<span class="gh-ex"><b>مثال</b><span>تعليق إعلان: سجّل، شيل السكتات والضجيج، وصدّر ملفًا جاهزًا.</span></span>
+<span class="gh-chips"><span class="gh-mchip gh-diff"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 15a8 8 0 1 1 15 0"/><path d="M12 15l3.8-4.2"/><circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none"/></svg><span class="gh-sr">الصعوبة: </span>سهل–متوسط</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none"/></svg><span class="gh-sr">التكلفة: </span>مجاني</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6M12 17v4"/></svg><span class="gh-sr">الجهاز: </span>Win · Mac · Linux</span></span>
+<span class="gh-go">شوف الخطوات والرابط الرسمي<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
 </a>
 <a class="gh-card" href="/ar/github-simple/excalidraw" data-need="images" data-diff="easy" data-devices="browser android ios" data-cost="freemium" data-search="Excalidraw أرسم مخططًا أو فكرة سبورة بيضاء بالمتصفح ترسم عليها مخططات وأفكار بشكل يدوي لطيف، وتشاركها برابط، بدون تثبيت. صور وتصميم whiteboard diagram sketch سبورة مخطط رسم أفكار شرح">
-<span class="gh-need">أرسم مخططًا أو فكرة</span>
+<span class="gh-top"><span class="gh-ico" role="img" aria-label="أرسم مخططًا أو فكرة"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20l1.2-4.2L16.6 4.4a2.1 2.1 0 0 1 3 3L8.2 18.8z"/><path d="m14.6 6.4 3 3"/></svg></span><span class="gh-need">أرسم مخططًا أو فكرة</span><span class="gh-cat">صور وتصميم</span></span>
 <h3>Excalidraw</h3>
-<p>سبورة بيضاء بالمتصفح ترسم عليها مخططات وأفكار بشكل يدوي لطيف، وتشاركها برابط، بدون تثبيت.</p>
-<span class="gh-meta">صور وتصميم · سهل · مجاني + Excalidraw+ مدفوع للفرق · متصفح (كمبيوتر وجوال)</span>
-<span class="gh-go">شوف التفاصيل والخطوات ←</span>
+<p class="gh-benefit">سبورة رسم بالمتصفح بشكل يدوي لطيف، بدون تثبيت.</p>
+<span class="gh-ex"><b>مثال</b><span>ارسم خطة صفحة هبوط وابعثها صورة واضحة.</span></span>
+<span class="gh-chips"><span class="gh-mchip gh-diff"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 15a8 8 0 1 1 15 0"/><path d="M12 15l3.8-4.2"/><circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none"/></svg><span class="gh-sr">الصعوبة: </span>سهل</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none"/></svg><span class="gh-sr">التكلفة: </span>مجاني + فرق مدفوعة</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6M12 17v4"/></svg><span class="gh-sr">الجهاز: </span>متصفح + جوال</span></span>
+<span class="gh-go">شوف الخطوات والرابط الرسمي<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
 </a>
 <a class="gh-card" href="/ar/github-simple/joplin" data-need="devices" data-diff="easy-medium" data-devices="windows mac linux android ios" data-cost="freemium" data-search="Joplin أنظّم ملاحظاتي ومهامي ملاحظات ومهام منظمة بدفاتر، تتزامن مشفرة بين أجهزتك، بديل مجاني لتطبيقات الملاحظات المدفوعة. جهازي وملفاتي · برامج بديلة notes todo ملاحظات مهام تنظيم دفتر بديل notion evernote">
-<span class="gh-need">أنظّم ملاحظاتي ومهامي</span>
+<span class="gh-top"><span class="gh-ico" role="img" aria-label="أنظّم ملاحظاتي ومهامي"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="3" width="13" height="18" rx="2"/><path d="M9.5 3v18M12 13.5l2 2 3.5-4"/></svg></span><span class="gh-need">أنظّم ملاحظاتي ومهامي</span><span class="gh-cat">جهازي وملفاتي</span></span>
 <h3>Joplin</h3>
-<p>ملاحظات ومهام منظمة بدفاتر، تتزامن مشفرة بين أجهزتك، بديل مجاني لتطبيقات الملاحظات المدفوعة.</p>
-<span class="gh-meta">جهازي وملفاتي · برامج بديلة · سهل–متوسط (المزامنة إعداد مرة) · التطبيق مجاني + Joplin Cloud مدفوع اختياريًا · Windows / macOS / Linux / Android / iOS</span>
-<span class="gh-go">شوف التفاصيل والخطوات ←</span>
+<p class="gh-benefit">ملاحظات ومهام بدفاتر، تتزامن مشفرة بين أجهزتك.</p>
+<span class="gh-ex"><b>مثال</b><span>أفكار محتوى ومهام أسبوعك، على الجوال والكمبيوتر.</span></span>
+<span class="gh-chips"><span class="gh-mchip gh-diff"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 15a8 8 0 1 1 15 0"/><path d="M12 15l3.8-4.2"/><circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none"/></svg><span class="gh-sr">الصعوبة: </span>سهل–متوسط</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none"/></svg><span class="gh-sr">التكلفة: </span>مجاني + مزامنة مدفوعة</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6M12 17v4"/></svg><span class="gh-sr">الجهاز: </span>جوال + كمبيوتر</span></span>
+<span class="gh-go">شوف الخطوات والرابط الرسمي<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
 </a>
 <a class="gh-card" href="/ar/github-simple/keepassxc" data-need="devices" data-diff="easy-medium" data-devices="windows mac linux" data-cost="free" data-search="KeePassXC أحفظ كلمات سري بأمان يحفظ كل كلمات سرك بملف مشفر واحد على جهازك تفتحه بكلمة سر رئيسية واحدة، وبيولّد كلمات سر قوية. جهازي وملفاتي password manager كلمات سر حماية أمان حسابات توليد">
-<span class="gh-need">أحفظ كلمات سري بأمان</span>
+<span class="gh-top"><span class="gh-ico" role="img" aria-label="أحفظ كلمات سري بأمان"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.7" r="1.6" fill="currentColor" stroke="none"/></svg></span><span class="gh-need">أحفظ كلمات سري بأمان</span><span class="gh-cat">جهازي وملفاتي</span></span>
 <h3>KeePassXC</h3>
-<p>يحفظ كل كلمات سرك بملف مشفر واحد على جهازك تفتحه بكلمة سر رئيسية واحدة، وبيولّد كلمات سر قوية.</p>
-<span class="gh-meta">جهازي وملفاتي · سهل–متوسط · مجاني · Windows / macOS / Linux (للجوال تطبيقات متوافقة منفصلة)</span>
-<span class="gh-go">شوف التفاصيل والخطوات ←</span>
+<p class="gh-benefit">كل كلمات سرك بملف مشفر واحد تفتحه بكلمة سر رئيسية.</p>
+<span class="gh-ex"><b>مثال</b><span>كل حساب بكلمة سر مختلفة طويلة، وأنت حافظ وحدة بس.</span></span>
+<span class="gh-chips"><span class="gh-mchip gh-diff"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 15a8 8 0 1 1 15 0"/><path d="M12 15l3.8-4.2"/><circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none"/></svg><span class="gh-sr">الصعوبة: </span>سهل–متوسط</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none"/></svg><span class="gh-sr">التكلفة: </span>مجاني</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6M12 17v4"/></svg><span class="gh-sr">الجهاز: </span>Win · Mac · Linux</span></span>
+<span class="gh-go">شوف الخطوات والرابط الرسمي<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
 </a>
 <a class="gh-card" href="/ar/github-simple/sharex" data-need="devices" data-diff="easy" data-devices="windows" data-cost="free" data-search="ShareX آخذ لقطة شاشة وأعلّق عليها لقطات شاشة وتسجيل منطقة من الشاشة بضغطة زر، مع تعليق وأسهم ومشاركة سريعة — لويندوز. جهازي وملفاتي · صور وتصميم screenshot capture لقطة شاشة تصوير تعليق أسهم ويندوز">
-<span class="gh-need">آخذ لقطة شاشة وأعلّق عليها</span>
+<span class="gh-top"><span class="gh-ico" role="img" aria-label="آخذ لقطة شاشة وأعلّق عليها"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3.4"/></svg></span><span class="gh-need">آخذ لقطة شاشة وأعلّق عليها</span><span class="gh-cat">جهازي وملفاتي</span></span>
 <h3>ShareX</h3>
-<p>لقطات شاشة وتسجيل منطقة من الشاشة بضغطة زر، مع تعليق وأسهم ومشاركة سريعة — لويندوز.</p>
-<span class="gh-meta">جهازي وملفاتي · صور وتصميم · سهل (إعدادات متقدمة اختيارية) · مجاني · Windows فقط</span>
-<span class="gh-go">شوف التفاصيل والخطوات ←</span>
+<p class="gh-benefit">لقطة شاشة أو تسجيل منطقة، مع تعليق وأسهم ومشاركة سريعة.</p>
+<span class="gh-ex"><b>مثال</b><span>لقطة فاتورة مع سهم على الرقم الغلط، للدعم فورًا.</span></span>
+<span class="gh-chips"><span class="gh-mchip gh-diff"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 15a8 8 0 1 1 15 0"/><path d="M12 15l3.8-4.2"/><circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none"/></svg><span class="gh-sr">الصعوبة: </span>سهل</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none"/></svg><span class="gh-sr">التكلفة: </span>مجاني</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6M12 17v4"/></svg><span class="gh-sr">الجهاز: </span>Windows فقط</span></span>
+<span class="gh-go">شوف الخطوات والرابط الرسمي<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
 </a>
 <a class="gh-card" href="/ar/github-simple/openrefine" data-need="office" data-diff="medium" data-devices="windows mac linux browser" data-cost="free" data-search="OpenRefine أنظّف جدول بيانات فوضوي ينظّف جداول البيانات الفوضوية: يوحّد الأسماء المكتوبة بطرق مختلفة، يكشف التكرار، ويصلّح آلاف الصفوف دفعة واحدة — يشتغل بالمتصفح على جهازك. إكسل ومكتب clean data spreadsheet تنظيف بيانات إكسل تكرار أسماء جدول">
-<span class="gh-need">أنظّف جدول بيانات فوضوي</span>
+<span class="gh-top"><span class="gh-ico" role="img" aria-label="أنظّف جدول بيانات فوضوي"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16l-6.2 7.2V19l-3.6 1.8v-8.6z"/></svg></span><span class="gh-need">أنظّف جدول بيانات فوضوي</span><span class="gh-cat">إكسل ومكتب</span></span>
 <h3>OpenRefine</h3>
-<p>ينظّف جداول البيانات الفوضوية: يوحّد الأسماء المكتوبة بطرق مختلفة، يكشف التكرار، ويصلّح آلاف الصفوف دفعة واحدة — يشتغل بالمتصفح على جهازك.</p>
-<span class="gh-meta">إكسل ومكتب · متوسط · مجاني · Windows / macOS / Linux (واجهته بالمتصفح محليًا)</span>
-<span class="gh-go">شوف التفاصيل والخطوات ←</span>
+<p class="gh-benefit">نظّف الجداول الفوضوية: وحّد الأسماء واكشف التكرار دفعة واحدة.</p>
+<span class="gh-ex"><b>مثال</b><span>قائمة زبائن فيها «أحمد» بثلاث طرق بتصير اسمًا واحدًا.</span></span>
+<span class="gh-chips"><span class="gh-mchip gh-diff"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 15a8 8 0 1 1 15 0"/><path d="M12 15l3.8-4.2"/><circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none"/></svg><span class="gh-sr">الصعوبة: </span>متوسط</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none"/></svg><span class="gh-sr">التكلفة: </span>مجاني</span><span class="gh-mchip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6M12 17v4"/></svg><span class="gh-sr">الجهاز: </span>Win · Mac · Linux</span></span>
+<span class="gh-go">شوف الخطوات والرابط الرسمي<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
 </a>
 </div>
 <p class="gh-noresult" id="noresult" hidden>ما لقينا أداة تطابق بحثك. جرّب كلمة أبسط أو امسح الفلاتر.</p>
