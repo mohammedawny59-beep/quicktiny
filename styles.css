@@ -12,3 +12,11 @@ input[type="checkbox"],input[type="radio"]{appearance:auto;-webkit-appearance:au
 .tool-card .qt-country-badge{position:static!important;align-self:flex-start;margin-top:8px;background:#D8FF3E!important;color:#17141F!important;border-radius:999px;padding:4px 12px;font-size:.8rem;font-weight:900;line-height:1.4}
 .tool-card{gap:8px}
 html:is([data-theme="dark"],[data-qt-theme="dark"]) input[type="checkbox"],html:is([data-theme="dark"],[data-qt-theme="dark"]) input[type="radio"]{accent-color:#D8FF3E}
+
+/* Contrast fix 2026-12-26: share/what-if/history buttons readable, no white-on-white */
+.qt-share-btn,.result .qt-share-btn,.card.result .qt-share-btn{color:#17141F!important;background:#F7F7F2!important;border:1.5px solid rgba(23,20,31,.35)!important}
+.qt-share-btn[data-channel="whatsapp"],.result .qt-share-btn[data-channel="whatsapp"]{background:#D8FF3E!important;color:#17141F!important;border-color:#17141F!important}
+.result input,.result select,.result textarea,.card.result input,.card.result select,.card.result textarea{color:#17141F!important;background:#FFFFFF!important}
+.result .qt-history-list li,.result .qt-whatif-out,.result .qt-share-status{color:#F7F7F2!important}
+button:disabled{opacity:.55}
+html:is([data-theme="dark"],[data-qt-theme="dark"]) .result,html:is([data-theme="dark"],[data-qt-theme="dark"]) .card.result,html:is([data-theme="dark"],[data-qt-theme="dark"]) .result-panel,html:is([data-theme="dark"],[data-qt-theme="dark"]) .vc2-out,html:is([data-theme="dark"],[data-qt-theme="dark"]) .ap-out{background:linear-gradient(155deg,#1E1A29,#121017)!important;color:#F7F7F2!important;border:1px solid rgba(247,247,242,.3)!important}
