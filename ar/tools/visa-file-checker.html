@@ -50,7 +50,13 @@ html[data-theme=dark] .qtc-coupon{background:#2a1d05;color:#F2FFC4;border-color:
 .qtc-sticky a{background:#D8FF3E;color:#3a2703;font-weight:800;padding:.65rem 1.1rem;border-radius:999px;text-decoration:none;white-space:nowrap}
 body{padding-bottom:150px}.qtc-ba{grid-template-columns:1fr}}
 @media print{.qtc-sticky,.qtc-share{display:none!important}}
-</style><link rel="stylesheet" href="/assets/qt-unify.css"></head><body>
+
+/* Visa canvas/checkbox fix 2026-12-26 */
+#vcPhotoCanvas{display:block;width:min(100%,400px);height:auto;margin:16px auto}
+#vcDocCanvas{display:block;width:min(100%,620px);height:auto;margin:16px auto}
+.vc2-check label{display:flex;gap:10px;align-items:center;margin:10px 0;min-height:44px;cursor:pointer}
+.vc2-check input[type="checkbox"]{width:22px;height:22px;min-height:0;padding:0;margin:0;flex:0 0 22px;border:0;background:transparent;box-shadow:none;accent-color:#17141F}
+</style><link rel="stylesheet" href="/assets/qt-unify.css?v=fix20261226"></head><body>
 <header class="qt-topbar"><div class="wrap qt-topbar-in"><a class="brand" href="/ar/tools">Quick<span>Tiny</span></a><nav class="qt-topnav" aria-label="التنقل"><a href="/ar">الرئيسية العربية</a><a href="/ar/tools">كل الأدوات</a><a href="/" lang="en">English</a></nav></div></header>
 <main class="wrap">
 <section class="hero"><div class="eyebrow">السفر · فحص مجاني بدون تسجيل</div><h1>ملفك جاهز قبل ما تدفع للمكتب؟</h1>
