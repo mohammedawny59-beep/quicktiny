@@ -97,6 +97,17 @@
       if (kind === 'old') img.src = '/assets/icons/' + name + '.webp';
       else loadNew(name).then(function (src) { if (src) img.src = src; });
     });
+    document.querySelectorAll('.gh-ico, .alt-ico').forEach(function (holder) {
+      if (holder.classList.contains('qt-has-glass')) return;
+      var parts = location.pathname.replace(/\/$/, '').split('/').filter(Boolean);
+      var slug = parts.length ? parts[parts.length - 1] : '';
+      var spec = pickIcon(slug), kind = spec.split(':')[0], name = spec.split(':')[1];
+      var img = document.createElement('img');
+      img.className = 'qt-glass-icon'; img.alt = ''; img.width = 56; img.height = 56;
+      holder.classList.add('qt-has-glass'); holder.innerHTML = ''; holder.appendChild(img);
+      if (kind === 'old') img.src = '/assets/icons/' + name + '.webp';
+      else loadNew(name).then(function (src) { if (src) img.src = src; });
+    });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply);
   else apply();
