@@ -167,3 +167,12 @@ a.rb-card:hover{transform:translateY(-5px) rotate(-.5deg);border-color:var(--rb-
 @keyframes rwx-rise{from{transform:translateY(16px) scale(.985)}to{transform:translateY(0) scale(1)}}
 @media(max-width:560px){.rwx-b1{inset-inline-start:2px}.rwx-b2{inset-inline-end:2px}.rwx-path{padding:16px}.rwx-path strong{font-size:18px}.rwx-hero .rb-h1{font-size:38px}}
 @media(prefers-reduced-motion:reduce){.rwx-stage .rw-hero-img,.rwx-badge,.rwx-cube,.rwx-star,.rwx-trust li::before,.rwx-track,.rwx-path i,.rb-chip[aria-pressed=true],.rwx-in{animation:none!important}*{transition:none!important}}
+
+/* ===== Tiko branding layer 2026-12-27: mascot speech bubble + sign-off stamp ===== */
+.rwx-tiko-bubble{position:absolute;top:14px;inset-inline-end:14px;z-index:3;max-width:68%;margin:0;padding:10px 16px;background:var(--rb-pear);color:#17141F;border:2px solid #17141F;border-radius:18px 18px 18px 4px;font-weight:800;font-size:16px;line-height:1.35;box-shadow:0 14px 30px rgba(23,20,31,.20);transform:rotate(-2deg);animation:rwx-float 4.2s ease-in-out .6s infinite}
+html[dir=rtl] .rwx-tiko-bubble{border-radius:18px 18px 4px 18px;transform:rotate(2deg)}
+.rwx-tiko-bubble::after{content:"";position:absolute;bottom:-9px;inset-inline-start:26px;width:14px;height:14px;background:var(--rb-pear);border-inline-end:2px solid #17141F;border-bottom:2px solid #17141F;transform:rotate(45deg)}
+.rwx-signoff{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 20px;border-radius:999px;background:var(--rb-card);border:1.5px solid var(--rb-ink);color:var(--rb-ink);font-weight:800;font-size:16px}
+.rwx-signoff span{color:var(--rb-muted);font-weight:700;font-size:14px}
+@media(max-width:560px){.rwx-tiko-bubble{font-size:14.5px;padding:8px 13px;top:10px;inset-inline-end:10px}}
+@media(prefers-reduced-motion:reduce){.rwx-tiko-bubble{animation:none!important}}
