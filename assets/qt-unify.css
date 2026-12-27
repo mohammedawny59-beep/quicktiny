@@ -263,3 +263,13 @@ body .tool-card .tc-icon.tc-3d{width:58px;height:58px;display:flex;align-items:c
 body .tool-card .tc-icon.tc-3d img{width:46px;height:46px;object-fit:contain;clip-path:none}
 body .qt-tool-svg{width:36px;height:36px;display:block}
 html:is([data-theme="dark"],[data-qt-theme="dark"]) body .tool-card .tc-icon,html:is([data-theme="dark"],[data-qt-theme="dark"]) body .qt-ico,html:is([data-theme="dark"],[data-qt-theme="dark"]) body .tool-ico,html:is([data-theme="dark"],[data-qt-theme="dark"]) body .qt-tool-ico{background:rgba(247,247,242,.08)!important;color:#F7F7F2!important;border-color:rgba(247,247,242,.18)}
+
+/* Glass tool icons (2026-12-27): same frosted pale-blue style everywhere,
+   no harsh green/black tile behind the icon. */
+.qt-has-glass{background:transparent!important;border-color:transparent!important;box-shadow:none!important;color:inherit!important}
+.qt-glass-icon{width:56px;height:56px;object-fit:contain;display:block}
+.tc-icon.qt-has-glass{display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;flex:0 0 auto}
+.gh-ico.qt-has-glass,.alt-ico.qt-has-glass{width:56px;height:56px}
+a.card .qt-icon-added{display:flex;margin-bottom:10px}
+article.tool-card .qt-icon-added,article.rb-card .qt-icon-added{margin-bottom:12px}
+@media (max-width:640px){.qt-glass-icon{width:48px;height:48px}.tc-icon.qt-has-glass{width:50px;height:50px}}
