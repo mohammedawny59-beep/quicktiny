@@ -256,3 +256,10 @@ html:is([data-theme="dark"],[data-qt-theme="dark"]) body main .vc2-note,html:is(
 html:is([data-theme="dark"],[data-qt-theme="dark"]) body .qt-crumb{background:#121017!important}
 /* P0 v8: footer links never default-blue */
 body footer a{color:inherit!important}
+
+/* Tool-card icons: calm Editorial Calm tiles, scarce pear accent (2026-12-27) */
+body .tool-card .tc-icon,body .qt-ico,body .tool-ico,body .qt-tool-ico{background:rgba(23,20,31,.06)!important;color:#17141F!important;border:1px solid rgba(23,20,31,.14);border-radius:16px;box-shadow:none!important}
+body .tool-card .tc-icon.tc-3d{width:58px;height:58px;display:flex;align-items:center;justify-content:center;margin:0;padding:6px;overflow:hidden}
+body .tool-card .tc-icon.tc-3d img{width:46px;height:46px;object-fit:contain;clip-path:none}
+body .qt-tool-svg{width:36px;height:36px;display:block}
+html:is([data-theme="dark"],[data-qt-theme="dark"]) body .tool-card .tc-icon,html:is([data-theme="dark"],[data-qt-theme="dark"]) body .qt-ico,html:is([data-theme="dark"],[data-qt-theme="dark"]) body .tool-ico,html:is([data-theme="dark"],[data-qt-theme="dark"]) body .qt-tool-ico{background:rgba(247,247,242,.08)!important;color:#F7F7F2!important;border-color:rgba(247,247,242,.18)}
