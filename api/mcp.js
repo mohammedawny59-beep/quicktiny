@@ -32,7 +32,7 @@ export const TOOLS = [
       },
       required: ["monthly_salary_kwd", "years_of_service"],
     },
-    annotations: { readOnlyHint: true },
+    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false, idempotentHint: true },
   },
   {
     name: "zakat_calculator",
@@ -47,7 +47,7 @@ export const TOOLS = [
       },
       required: ["zakatable_wealth", "nisab"],
     },
-    annotations: { readOnlyHint: true },
+    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false, idempotentHint: true },
   },
   {
     name: "loan_installment",
@@ -63,7 +63,7 @@ export const TOOLS = [
       },
       required: ["principal", "annual_rate_percent", "months"],
     },
-    annotations: { readOnlyHint: true },
+    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false, idempotentHint: true },
   },
   {
     name: "visa_file_checklist",
@@ -77,7 +77,7 @@ export const TOOLS = [
       },
       required: ["destination"],
     },
-    annotations: { readOnlyHint: true },
+    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false, idempotentHint: true },
   },
   {
     name: "find_free_alternative",
@@ -89,7 +89,7 @@ export const TOOLS = [
       properties: { paid_program: { type: "string" } },
       required: ["paid_program"],
     },
-    annotations: { readOnlyHint: true },
+    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false, idempotentHint: true },
   },
 ];
 
