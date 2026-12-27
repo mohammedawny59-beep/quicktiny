@@ -1,99 +1,603 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-<url><loc>https://quicktinyv2.vercel.app</loc><lastmod>2026-12-27</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app"/><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar"/><xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app"/></url>
-<url><loc>https://quicktinyv2.vercel.app/about-quicktiny</loc><lastmod>2026-12-27</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/about-quicktiny"/><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/about-quicktiny"/><xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/about-quicktiny"/></url>
-<url><loc>https://quicktinyv2.vercel.app/privacy</loc><lastmod>2026-08-29</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/privacy"/><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/privacy"/><xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/privacy"/></url>
-<url><loc>https://quicktinyv2.vercel.app/terms</loc><lastmod>2026-08-29</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/terms"/><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/terms"/><xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/terms"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/word-counter</loc><lastmod>2026-11-09</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/word-counter"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/compress-image</loc><lastmod>2026-11-09</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/compress-image"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/qr-code-generator</loc><lastmod>2026-11-09</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/qr-code-generator"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar</loc><lastmod>2026-12-27</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app"/><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar"/><xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/tafqeet</loc><lastmod>2026-11-09</lastmod></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/hijri-converter</loc><lastmod>2026-11-09</lastmod></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/merge-pdf</loc><lastmod>2026-11-09</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/merge-pdf"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/jpg-to-pdf</loc><lastmod>2026-11-09</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/jpg-to-pdf"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/whatsapp-qr-code</loc><lastmod>2026-11-09</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/whatsapp-qr-code"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/heic-to-jpg</loc><lastmod>2026-11-10</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/heic-to-jpg"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/tax-invoice-generator</loc><lastmod>2026-11-10</lastmod></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/zatca-qr-reader</loc><lastmod>2026-11-10</lastmod></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/percentage-calculator</loc><lastmod>2026-11-10</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/percentage-calculator"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/age-calculator</loc><lastmod>2026-11-10</lastmod></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/prayer-times</loc><lastmod>2026-11-10</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/prayer-times"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/ramadan-imsakiya</loc><lastmod>2026-11-10</lastmod></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/qibla-direction</loc><lastmod>2026-11-10</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/qibla-direction"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/guides/gold-zakat-calculation</loc><lastmod>2026-11-10</lastmod></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/guides/saudi-end-of-service-calculation</loc><lastmod>2026-11-10</lastmod></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/guides/vat-15-calculation</loc><lastmod>2026-11-10</lastmod></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/guides/simplified-tax-invoice-qr</loc><lastmod>2026-11-10</lastmod></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/gpa-calculator</loc><lastmod>2026-11-10</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/gpa-calculator"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/ramadan-countdown</loc><lastmod>2026-11-10</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/ramadan-countdown"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/zakat-al-fitr-calculator</loc><lastmod>2026-11-10</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/zakat-al-fitr-calculator"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/cv-builder</loc><lastmod>2026-11-10</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/cv-builder"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/image-to-text</loc><lastmod>2026-11-10</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/image-to-text"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/tools</loc><lastmod>2026-12-27</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/tools/annual-leave-payout</loc><lastmod>2026-12-23</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/annual-leave-payout"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/tools/bahrain-end-of-service</loc><lastmod>2026-12-27</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/bahrain-end-of-service"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/tools/car-finance</loc><lastmod>2026-12-23</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/car-finance"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/tools/debt-burden-ratio</loc><lastmod>2026-12-23</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/debt-burden-ratio"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/tools/gold-value</loc><lastmod>2026-12-23</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/gold-value"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/tools/kuwait-end-of-service</loc><lastmod>2026-12-27</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/tools/kuwait-end-of-service"/><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/kuwait-end-of-service"/><xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/tools/kuwait-end-of-service"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/tools/loan-installment</loc><lastmod>2026-12-27</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/loan-installment"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/tools/mortgage</loc><lastmod>2026-12-23</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/mortgage"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/tools/net-salary</loc><lastmod>2026-12-27</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/net-salary"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/tools/notice-period-last-day</loc><lastmod>2026-12-23</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/notice-period-last-day"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/tools/oman-end-of-service</loc><lastmod>2026-12-27</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/oman-end-of-service"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/tools/qatar-end-of-service</loc><lastmod>2026-12-27</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/qatar-end-of-service"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/tools/rent-affordability</loc><lastmod>2026-12-23</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/rent-affordability"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/tools/salary-converter</loc><lastmod>2026-12-23</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/salary-converter"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/tools/saudi-end-of-service</loc><lastmod>2026-12-27</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/tools/saudi-end-of-service"/><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/saudi-end-of-service"/><xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/tools/saudi-end-of-service"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/tools/saudi-gosi-net-salary</loc><lastmod>2026-12-23</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/saudi-gosi-net-salary"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/tools/saudi-overtime</loc><lastmod>2026-12-23</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/saudi-overtime"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/tools/uae-end-of-service</loc><lastmod>2026-12-27</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/tools/uae-end-of-service"/><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/uae-end-of-service"/><xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/tools/uae-end-of-service"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/tools/vat-gulf</loc><lastmod>2026-12-27</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/vat-gulf"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/tools/zakat-gold</loc><lastmod>2026-12-23</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/zakat-gold"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/tools/zakat-money</loc><lastmod>2026-12-27</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/zakat-money"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/privacy</loc><lastmod>2026-12-23</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/privacy"/><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/privacy"/><xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/privacy"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/tools/kuwait-overtime</loc><lastmod>2026-12-23</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/kuwait-overtime"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/tools/uae-overtime</loc><lastmod>2026-12-23</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/uae-overtime"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/tools/annual-leave-accrual</loc><lastmod>2026-12-23</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/annual-leave-accrual"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/tools/sick-leave-pay</loc><lastmod>2026-12-23</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/sick-leave-pay"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/tools/probation-end-date</loc><lastmod>2026-12-23</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/probation-end-date"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/tools/employee-total-cost</loc><lastmod>2026-12-23</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/employee-total-cost"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/tools/visa-file-checker</loc><lastmod>2026-12-26</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/visa-file-checker"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/tools/ad-pack-studio</loc><lastmod>2026-12-26</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/ad-pack-studio"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/tools/guides/end-of-service-kuwait-guide</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/tools/guides/end-of-service-saudi-guide</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/tools/guides/end-of-service-uae-guide</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/about-quicktiny</loc><lastmod>2026-12-27</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/about-quicktiny"/><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/about-quicktiny"/><xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/about-quicktiny"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/categories/finance-debt</loc><lastmod>2026-12-26</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/categories/finance-debt"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/categories/work-salary</loc><lastmod>2026-12-27</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/categories/work-salary"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/terms</loc><lastmod>2026-12-26</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/terms"/><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/terms"/><xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/terms"/></url>
-<url><loc>https://quicktinyv2.vercel.app/tools/kuwait-end-of-service</loc><lastmod>2026-12-26</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/tools/kuwait-end-of-service"/><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/kuwait-end-of-service"/><xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/tools/kuwait-end-of-service"/></url>
-<url><loc>https://quicktinyv2.vercel.app/tools/saudi-end-of-service</loc><lastmod>2026-12-26</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/tools/saudi-end-of-service"/><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/saudi-end-of-service"/><xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/tools/saudi-end-of-service"/></url>
-<url><loc>https://quicktinyv2.vercel.app/tools/uae-end-of-service</loc><lastmod>2026-12-26</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/tools/uae-end-of-service"/><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/uae-end-of-service"/><xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/tools/uae-end-of-service"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/github-simple</loc><lastmod>2026-12-26</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/github-simple"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/alternatives</loc><lastmod>2026-12-26</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/alternatives"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/roblox</loc><lastmod>2026-12-27</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/roblox"/><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox"/><xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/roblox"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/roblox/robux-prices</loc><lastmod>2026-12-27</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/roblox/robux-prices"/><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox/robux-prices"/><xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/roblox/robux-prices"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/roblox/games</loc><lastmod>2026-12-27</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox/games"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/roblox/codes</loc><lastmod>2026-12-27</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/roblox/codes"/><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox/codes"/><xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/roblox/codes"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/roblox/parents</loc><lastmod>2026-12-27</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox/parents"/></url>
-<url><loc>https://quicktinyv2.vercel.app/roblox</loc><lastmod>2026-12-27</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/roblox"/><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox"/><xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/roblox"/></url>
-<url><loc>https://quicktinyv2.vercel.app/roblox/robux-prices</loc><lastmod>2026-12-27</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/roblox/robux-prices"/><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox/robux-prices"/><xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/roblox/robux-prices"/></url>
-<url><loc>https://quicktinyv2.vercel.app/roblox/codes</loc><lastmod>2026-12-27</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/roblox/codes"/><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox/codes"/><xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/roblox/codes"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/categories/roblox</loc><lastmod>2026-12-27</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/categories/roblox"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/roblox/brookhaven-outfit-codes</loc><lastmod>2026-12-27</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/roblox/brookhaven-outfit-codes"/><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox/brookhaven-outfit-codes"/><xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/roblox/brookhaven-outfit-codes"/></url>
-<url><loc>https://quicktinyv2.vercel.app/roblox/brookhaven-outfit-codes</loc><lastmod>2026-12-27</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/roblox/brookhaven-outfit-codes"/><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox/brookhaven-outfit-codes"/><xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/roblox/brookhaven-outfit-codes"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/roblox/gift-cards</loc><lastmod>2026-12-27</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox/gift-cards"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/roblox/game-finder</loc><lastmod>2026-12-27</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox/game-finder"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/roblox/guides/brookhaven</loc><lastmod>2026-12-27</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox/guides/brookhaven"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/roblox/guides/blox-fruits</loc><lastmod>2026-12-27</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox/guides/blox-fruits"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/roblox/guides/grow-a-garden</loc><lastmod>2026-12-27</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox/guides/grow-a-garden"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/roblox/guides/99-nights-in-the-forest</loc><lastmod>2026-12-27</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox/guides/99-nights-in-the-forest"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/roblox/guides/steal-a-brainrot</loc><lastmod>2026-12-27</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox/guides/steal-a-brainrot"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/roblox/guides/murder-mystery-2</loc><lastmod>2026-12-27</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox/guides/murder-mystery-2"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/roblox/guides/rivals</loc><lastmod>2026-12-27</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox/guides/rivals"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/roblox/guides</loc><lastmod>2026-12-27</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox/guides"/></url>
-<url><loc>https://quicktinyv2.vercel.app/support</loc><lastmod>2026-12-27</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/support"/><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/support"/><xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/support"/></url>
-<url><loc>https://quicktinyv2.vercel.app/ar/support</loc><lastmod>2026-12-27</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/support"/><xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/support"/><xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/support"/></url>
+<url>
+<loc>https://quicktinyv2.vercel.app/</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/"/>
+<lastmod>2026-12-27</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/about-quicktiny</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/about-quicktiny"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/about-quicktiny"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/about-quicktiny"/>
+<lastmod>2026-12-27</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/privacy</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/privacy"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/privacy"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/privacy"/>
+<lastmod>2026-08-29</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/terms</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/terms"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/terms"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/terms"/>
+<lastmod>2026-08-29</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/word-counter</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/word-counter"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/word-counter"/>
+<lastmod>2026-11-09</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/compress-image</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/compress-image"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/compress-image"/>
+<lastmod>2026-11-09</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/qr-code-generator</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/qr-code-generator"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/qr-code-generator"/>
+<lastmod>2026-11-09</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/"/>
+<lastmod>2026-12-27</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/tafqeet</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tafqeet"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/tafqeet"/>
+<lastmod>2026-11-09</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/hijri-converter</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/hijri-converter"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/hijri-converter"/>
+<lastmod>2026-11-09</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/merge-pdf</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/merge-pdf"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/merge-pdf"/>
+<lastmod>2026-11-09</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/jpg-to-pdf</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/jpg-to-pdf"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/jpg-to-pdf"/>
+<lastmod>2026-11-09</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/whatsapp-qr-code</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/whatsapp-qr-code"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/whatsapp-qr-code"/>
+<lastmod>2026-11-09</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/heic-to-jpg</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/heic-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/heic-to-jpg"/>
+<lastmod>2026-11-10</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/tax-invoice-generator</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tax-invoice-generator"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/tax-invoice-generator"/>
+<lastmod>2026-11-10</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/zatca-qr-reader</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/zatca-qr-reader"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/zatca-qr-reader"/>
+<lastmod>2026-11-10</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/percentage-calculator</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/percentage-calculator"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/percentage-calculator"/>
+<lastmod>2026-11-10</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/age-calculator</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/age-calculator"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/age-calculator"/>
+<lastmod>2026-11-10</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/prayer-times</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/prayer-times"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/prayer-times"/>
+<lastmod>2026-11-10</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/ramadan-imsakiya</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/ramadan-imsakiya"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/ramadan-imsakiya"/>
+<lastmod>2026-11-10</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/qibla-direction</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/qibla-direction"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/qibla-direction"/>
+<lastmod>2026-11-10</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/guides/gold-zakat-calculation</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/guides/gold-zakat-calculation"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/guides/gold-zakat-calculation"/>
+<lastmod>2026-11-10</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/guides/saudi-end-of-service-calculation</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/guides/saudi-end-of-service-calculation"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/guides/saudi-end-of-service-calculation"/>
+<lastmod>2026-11-10</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/guides/vat-15-calculation</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/guides/vat-15-calculation"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/guides/vat-15-calculation"/>
+<lastmod>2026-11-10</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/guides/simplified-tax-invoice-qr</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/guides/simplified-tax-invoice-qr"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/guides/simplified-tax-invoice-qr"/>
+<lastmod>2026-11-10</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/gpa-calculator</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/gpa-calculator"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/gpa-calculator"/>
+<lastmod>2026-11-10</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/ramadan-countdown</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/ramadan-countdown"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/ramadan-countdown"/>
+<lastmod>2026-11-10</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/zakat-al-fitr-calculator</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/zakat-al-fitr-calculator"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/zakat-al-fitr-calculator"/>
+<lastmod>2026-11-10</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/cv-builder</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/cv-builder"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/cv-builder"/>
+<lastmod>2026-11-10</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/image-to-text</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/image-to-text"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/image-to-text"/>
+<lastmod>2026-11-10</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/tools</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/tools"/>
+<lastmod>2026-12-27</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/tools/annual-leave-payout</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/annual-leave-payout"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/tools/annual-leave-payout"/>
+<lastmod>2026-12-23</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/tools/bahrain-end-of-service</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/bahrain-end-of-service"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/tools/bahrain-end-of-service"/>
+<lastmod>2026-12-27</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/tools/car-finance</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/car-finance"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/tools/car-finance"/>
+<lastmod>2026-12-23</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/tools/debt-burden-ratio</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/debt-burden-ratio"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/tools/debt-burden-ratio"/>
+<lastmod>2026-12-23</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/tools/gold-value</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/gold-value"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/tools/gold-value"/>
+<lastmod>2026-12-23</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/tools/kuwait-end-of-service</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/tools/kuwait-end-of-service"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/kuwait-end-of-service"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/tools/kuwait-end-of-service"/>
+<lastmod>2026-12-27</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/tools/loan-installment</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/loan-installment"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/tools/loan-installment"/>
+<lastmod>2026-12-27</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/tools/mortgage</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/mortgage"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/tools/mortgage"/>
+<lastmod>2026-12-23</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/tools/net-salary</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/net-salary"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/tools/net-salary"/>
+<lastmod>2026-12-27</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/tools/notice-period-last-day</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/notice-period-last-day"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/tools/notice-period-last-day"/>
+<lastmod>2026-12-23</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/tools/oman-end-of-service</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/oman-end-of-service"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/tools/oman-end-of-service"/>
+<lastmod>2026-12-27</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/tools/qatar-end-of-service</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/qatar-end-of-service"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/tools/qatar-end-of-service"/>
+<lastmod>2026-12-27</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/tools/rent-affordability</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/rent-affordability"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/tools/rent-affordability"/>
+<lastmod>2026-12-23</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/tools/salary-converter</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/salary-converter"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/tools/salary-converter"/>
+<lastmod>2026-12-23</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/tools/saudi-end-of-service</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/tools/saudi-end-of-service"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/saudi-end-of-service"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/tools/saudi-end-of-service"/>
+<lastmod>2026-12-27</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/tools/saudi-gosi-net-salary</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/saudi-gosi-net-salary"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/tools/saudi-gosi-net-salary"/>
+<lastmod>2026-12-23</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/tools/saudi-overtime</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/saudi-overtime"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/tools/saudi-overtime"/>
+<lastmod>2026-12-23</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/tools/uae-end-of-service</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/tools/uae-end-of-service"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/uae-end-of-service"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/tools/uae-end-of-service"/>
+<lastmod>2026-12-27</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/tools/vat-gulf</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/vat-gulf"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/tools/vat-gulf"/>
+<lastmod>2026-12-27</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/tools/zakat-gold</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/zakat-gold"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/tools/zakat-gold"/>
+<lastmod>2026-12-23</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/tools/zakat-money</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/zakat-money"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/tools/zakat-money"/>
+<lastmod>2026-12-27</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/privacy</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/privacy"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/privacy"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/privacy"/>
+<lastmod>2026-12-23</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/tools/kuwait-overtime</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/kuwait-overtime"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/tools/kuwait-overtime"/>
+<lastmod>2026-12-23</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/tools/uae-overtime</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/uae-overtime"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/tools/uae-overtime"/>
+<lastmod>2026-12-23</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/tools/annual-leave-accrual</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/annual-leave-accrual"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/tools/annual-leave-accrual"/>
+<lastmod>2026-12-23</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/tools/sick-leave-pay</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/sick-leave-pay"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/tools/sick-leave-pay"/>
+<lastmod>2026-12-23</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/tools/probation-end-date</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/probation-end-date"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/tools/probation-end-date"/>
+<lastmod>2026-12-23</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/tools/employee-total-cost</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/employee-total-cost"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/tools/employee-total-cost"/>
+<lastmod>2026-12-23</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/tools/visa-file-checker</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/visa-file-checker"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/tools/visa-file-checker"/>
+<lastmod>2026-12-26</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/tools/ad-pack-studio</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/ad-pack-studio"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/tools/ad-pack-studio"/>
+<lastmod>2026-12-26</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/tools/guides/end-of-service-kuwait-guide</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/guides/end-of-service-kuwait-guide"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/tools/guides/end-of-service-kuwait-guide"/>
+<lastmod>2026-12-24</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/tools/guides/end-of-service-saudi-guide</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/guides/end-of-service-saudi-guide"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/tools/guides/end-of-service-saudi-guide"/>
+<lastmod>2026-12-24</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/tools/guides/end-of-service-uae-guide</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/guides/end-of-service-uae-guide"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/tools/guides/end-of-service-uae-guide"/>
+<lastmod>2026-12-24</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/about-quicktiny</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/about-quicktiny"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/about-quicktiny"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/about-quicktiny"/>
+<lastmod>2026-12-27</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/categories/finance-debt</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/categories/finance-debt"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/categories/finance-debt"/>
+<lastmod>2026-12-26</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/categories/work-salary</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/categories/work-salary"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/categories/work-salary"/>
+<lastmod>2026-12-27</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/terms</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/terms"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/terms"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/terms"/>
+<lastmod>2026-12-26</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/tools/kuwait-end-of-service</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/tools/kuwait-end-of-service"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/kuwait-end-of-service"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/tools/kuwait-end-of-service"/>
+<lastmod>2026-12-26</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/tools/saudi-end-of-service</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/tools/saudi-end-of-service"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/saudi-end-of-service"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/tools/saudi-end-of-service"/>
+<lastmod>2026-12-26</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/tools/uae-end-of-service</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/tools/uae-end-of-service"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/uae-end-of-service"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/tools/uae-end-of-service"/>
+<lastmod>2026-12-26</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/github-simple</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/github-simple"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/github-simple"/>
+<lastmod>2026-12-26</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/alternatives</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/alternatives"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/alternatives"/>
+<lastmod>2026-12-26</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/roblox</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/roblox"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/roblox"/>
+<lastmod>2026-12-27</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/roblox/robux-prices</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/roblox/robux-prices"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox/robux-prices"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/roblox/robux-prices"/>
+<lastmod>2026-12-27</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/roblox/games</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox/games"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/roblox/games"/>
+<lastmod>2026-12-27</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/roblox/codes</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/roblox/codes"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox/codes"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/roblox/codes"/>
+<lastmod>2026-12-27</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/roblox/parents</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox/parents"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/roblox/parents"/>
+<lastmod>2026-12-27</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/roblox</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/roblox"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/roblox"/>
+<lastmod>2026-12-27</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/roblox/robux-prices</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/roblox/robux-prices"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox/robux-prices"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/roblox/robux-prices"/>
+<lastmod>2026-12-27</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/roblox/codes</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/roblox/codes"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox/codes"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/roblox/codes"/>
+<lastmod>2026-12-27</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/categories/roblox</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/categories/roblox"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/categories/roblox"/>
+<lastmod>2026-12-27</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/roblox/brookhaven-outfit-codes</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/roblox/brookhaven-outfit-codes"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox/brookhaven-outfit-codes"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/roblox/brookhaven-outfit-codes"/>
+<lastmod>2026-12-27</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/roblox/brookhaven-outfit-codes</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/roblox/brookhaven-outfit-codes"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox/brookhaven-outfit-codes"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/roblox/brookhaven-outfit-codes"/>
+<lastmod>2026-12-27</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/roblox/gift-cards</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox/gift-cards"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/roblox/gift-cards"/>
+<lastmod>2026-12-27</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/roblox/game-finder</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox/game-finder"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/roblox/game-finder"/>
+<lastmod>2026-12-27</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/roblox/guides/brookhaven</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox/guides/brookhaven"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/roblox/guides/brookhaven"/>
+<lastmod>2026-12-27</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/roblox/guides/blox-fruits</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox/guides/blox-fruits"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/roblox/guides/blox-fruits"/>
+<lastmod>2026-12-27</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/roblox/guides/grow-a-garden</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox/guides/grow-a-garden"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/roblox/guides/grow-a-garden"/>
+<lastmod>2026-12-27</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/roblox/guides/99-nights-in-the-forest</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox/guides/99-nights-in-the-forest"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/roblox/guides/99-nights-in-the-forest"/>
+<lastmod>2026-12-27</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/roblox/guides/steal-a-brainrot</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox/guides/steal-a-brainrot"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/roblox/guides/steal-a-brainrot"/>
+<lastmod>2026-12-27</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/roblox/guides/murder-mystery-2</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox/guides/murder-mystery-2"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/roblox/guides/murder-mystery-2"/>
+<lastmod>2026-12-27</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/roblox/guides/rivals</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox/guides/rivals"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/roblox/guides/rivals"/>
+<lastmod>2026-12-27</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/roblox/guides</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox/guides"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/roblox/guides"/>
+<lastmod>2026-12-27</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/support</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/support"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/support"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/support"/>
+<lastmod>2026-12-27</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/ar/support</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/support"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/support"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/support"/>
+<lastmod>2026-12-27</lastmod>
+</url>
 </urlset>
