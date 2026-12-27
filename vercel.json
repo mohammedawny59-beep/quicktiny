@@ -884,5 +884,11 @@
       "destination": "/ar/guides",
       "permanent": true
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/mcp",
+      "destination": "/api/mcp"
+    }
   ]
 }
