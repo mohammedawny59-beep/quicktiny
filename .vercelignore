@@ -2,3 +2,8 @@
 tests/
 .github/
 .claude/
+# SEO: authoring templates/fragments and dev generators are not public pages
+tools/specs/
+tools/templates/
+tools/previews.html
+tools/promo.html
