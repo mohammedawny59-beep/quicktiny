@@ -1,0 +1,144 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learn Roblox: Studio, Luau and Publishing | QuickTiny</title><meta name="description" content="Learn Roblox: Studio, Luau and Publishing — QuickTiny Roblox World, checked 2026-12-27.">
+<link rel="canonical" href="https://quicktinyv2.vercel.app/roblox/learn"><link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox/learn"><link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/roblox/learn"><link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/roblox/learn">
+<meta property="og:title" content="Learn Roblox: Studio, Luau and Publishing | QuickTiny"><meta property="og:type" content="website"><meta property="og:url" content="https://quicktinyv2.vercel.app/roblox/learn"><meta property="og:image" content="https://quicktinyv2.vercel.app/og-image.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/qt-unify.css?v=iconsglass20261227"><link rel="stylesheet" href="/assets/roblox-world.css?v=rw20261227"><link rel="stylesheet" href="/assets/roblox-world-images.css?v=rw2-20261227">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is QuickTiny affiliated with Roblox?", "acceptedAnswer": {"@type": "Answer", "text": "No. QuickTiny is independent and not affiliated with Roblox Corporation."}}, {"@type": "Question", "name": "When was this checked?", "acceptedAnswer": {"@type": "Answer", "text": "27 December 2026."}}]}</script></head>
+<body class="rw"><div class="rb-wrap"><header class="rb-top"><a class="rb-logo" href="/">QuickTiny<i>.</i></a><span class="rb-sp"></span><a class="rb-pill" href="/ar/roblox/learn">العربية</a></header>
+<nav class="rb-crumb"><a href="/">Home</a> › <a href="/roblox">Roblox World</a> › <span>Learn Roblox: Studio, Luau and Publishing</span></nav>
+<main><p class="rb-eyebrow">Roblox World · Last checked 2026-12-27</p><h1 class="rb-h1">Learn Roblox: Studio, Luau and Publishing</h1>
+<img class="rw-img-phase2" src="" width="720" height="720" loading="lazy" style="width:100%;height:auto;border-radius:28px" alt="QuickTiny blocky mascot with glass icons">
+<h3 class="rb-h2">1.1 EN — Install Roblox Studio and make your first game</h3>
+<p><strong>Need:</strong> “I want to make a Roblox game but don&#x27;t know where to start.”</p>
+<p><strong>Benefit:</strong> A working first game saved to your account in one session — no Robux, no coding experience.</p>
+<p><strong>Example:</strong> Baseplate template + a platform that disappears when touched + a private (Playtest) publish nobody else can enter.</p>
+<h4 class="rb-h2">What you need</h4>
+<p>• A Roblox account (the same one you play with).</p>
+<p>• A Windows or Mac computer — Studio is not a full building tool on phone/tablet. Documented minimum: Windows 10 or macOS 10.14 and 3 GB RAM; recommended Windows 11 or macOS 14+, 8 GB RAM, 1600×900 or larger screen.</p>
+<p>• No Robux needed to start, build, test, or publish privately.</p>
+<h4 class="rb-h2">Install (official source only)</h4>
+<p>1. Go to <strong>create.roblox.com</strong>, choose <strong>Start Creating / Download Studio</strong>, then <strong>Download Studio</strong> in the pop-up.</p>
+<p>2. Run the installer from your downloads: <code>RobloxStudio.exe</code> (Windows) or <code>RobloxStudio.dmg</code> (Mac).</p>
+<p>3. Click <strong>Launch Studio</strong> and sign in with your Roblox account.</p>
+<p>4. Never download Studio from another site, a video link, or a “modded” version — that is how accounts get stolen. Studio updates itself; save and close your work before updating.</p>
+<h4 class="rb-h2">Your first game in 20 minutes</h4>
+<p>1. Pick a template: <strong>Baseplate</strong> (empty floor + SpawnLocation) or a small working template such as Platformer/Racing to change piece by piece.</p>
+<p>2. Learn four panels: <strong>Explorer</strong> (object tree), <strong>Properties</strong> (selected object&#x27;s settings), <strong>Toolbox</strong> (ready assets — do not insert random free models with scripts you don&#x27;t understand), <strong>Output</strong> (errors and <code>print</code> messages).</p>
+<p>3. Add a Part from the Home tab, move/resize/recolor it in Properties (Anchored = fixed, won&#x27;t fall).</p>
+<p>4. Press <strong>Play</strong> (F5) to test as your avatar, <strong>Stop</strong> (Shift+F5) to build again.</p>
+<p>5. Save by publishing: <strong>File → Publish</strong>, fill in name, description, icon/thumbnail, then <strong>Save</strong>. A first publish saves privately to your account — the public cannot join — and you can continue from any computer. Publish/save regularly (about every 10 minutes) so a crash doesn&#x27;t lose work.</p>
+<p><strong>Beginner mistakes:</strong> building before saving · inserting Toolbox models with unknown scripts · forgetting Anchored so parts fall · testing only as one avatar (also test phone/small-screen simulation from the Test tab).</p>
+<p><strong>Sources / المصادر (§1.1):</strong> Roblox Creator Documentation — Studio setup &amp; beginner tutorials via <a href="https://create.roblox.com/docs" rel="noopener">https://create.roblox.com/docs</a> · Roblox Creator Hub <a href="https://create.roblox.com" rel="noopener">https://create.roblox.com</a></p>
+<h3 class="rb-h2">1.2 EN — Luau basics with safe snippets</h3>
+<p><strong>Need:</strong> “Understand code instead of pasting it scared.”</p>
+<p><strong>Benefit:</strong> Six ideas cover most beginner games: variable, condition, loop, function, event, table.</p>
+<p><strong>Example:</strong> A door that opens on touch, points for collecting a coin, a platform that vanishes and returns.</p>
+<p>Luau is Roblox&#x27;s language (derived from Lua 5.1, with optional gradual typing). Golden rules: almost always declare with <code>local</code>, comments start with <code>--</code>, arrays are 1-based not 0-based, and <code>nil</code> means “nothing.” Server Scripts usually live in <strong>ServerScriptService</strong> or inside the object itself. Never trust Toolbox code you cannot read, and never use executor/exploit code — it breaks the rules and steals accounts.</p>
+<pre dir="ltr"><code>-- 1) Variables and printing: Script in ServerScriptService, press Play, open Output
+local coins = 0
+local playerName = &quot;Player&quot;
+coins += 10
+print(playerName .. &quot; has &quot; .. coins .. &quot; coins&quot;) -- Player has 10 coins</code></pre>
+<pre dir="ltr"><code>-- 2) Condition and function
+local function reward(score)
+	if score &gt;= 100 then
+		return &quot;Gold&quot;
+	elseif score &gt;= 50 then
+		return &quot;Silver&quot;
+	else
+		return &quot;Keep going&quot;
+	end
+end
+print(reward(75)) -- Silver</code></pre>
+<pre dir="ltr"><code>-- 3) Loop and table (arrays start at 1)
+local levels = {&quot;Forest&quot;, &quot;Desert&quot;, &quot;Snow&quot;}
+for index, name in levels do
+	print(index, name)
+end</code></pre>
+<pre dir="ltr"><code>-- 4) Safe touch event: platform disappears for 3 seconds (Script inside the Part)
+local platform = script.Parent
+local busy = false
+platform.Touched:Connect(function(hit)
+	if busy then return end
+	if not hit.Parent:FindFirstChild(&quot;Humanoid&quot;) then return end
+	busy = true
+	platform.Transparency = 1
+	platform.CanCollide = false
+	task.wait(3)
+	platform.Transparency = 0
+	platform.CanCollide = true
+	busy = false
+end)</code></pre>
+<pre dir="ltr"><code>-- 5) Simple score when a player joins (Script in ServerScriptService)
+local Players = game:GetService(&quot;Players&quot;)
+Players.PlayerAdded:Connect(function(player)
+	local leaderstats = Instance.new(&quot;Folder&quot;)
+	leaderstats.Name = &quot;leaderstats&quot;
+	leaderstats.Parent = player
+	local coins = Instance.new(&quot;IntValue&quot;)
+	coins.Name = &quot;Coins&quot;
+	coins.Value = 0
+	coins.Parent = leaderstats
+end)</code></pre>
+<p><strong>Code safety:</strong> calculate rewards/currency/purchases on the server, never trust the player&#x27;s device; validate player, distance and timing before granting anything; never put passwords or keys inside a game; read every ready-made script line by line or delete it.</p>
+<p><strong>Sources / المصادر (§1.2):</strong> Roblox Creator Documentation — Scripting / Luau: <a href="https://github.com/Roblox/creator-docs/blob/main/content/en-us/scripting/index.md" rel="noopener">https://github.com/Roblox/creator-docs/blob/main/content/en-us/scripting/index.md</a> · Coding Fundamentals via <a href="https://create.roblox.com/docs" rel="noopener">https://create.roblox.com/docs</a></p>
+<h3 class="rb-h2">1.3 EN — Publishing: from “saved to me” to “people can play”</h3>
+<p><strong>Need:</strong> “I published my game but nobody can join.”</p>
+<p><strong>Benefit:</strong> Understand private saving vs releasing, and each audience&#x27;s requirements, before you&#x27;re surprised.</p>
+<p><strong>Example:</strong> Playtest with friends first, then a 16+ release, then — only if you want younger players — the extra requirements.</p>
+<p>1. <strong>Publish = save to your account.</strong> File → Publish, then Save. The game is private (Playtest): only you, people with Edit access, and invited testers.</p>
+<p>2. <strong>Invite early testers</strong> before release (up to about 10 friends in the current flow) and watch where they get stuck or quit.</p>
+<p>3. <strong>Release = open to players.</strong> File → Publish, then Continue, answer the content-ratings question(s), then Publish. The publish flow changed in late 2026 (Playtest replacing Private/Limited, plus a Manage Audience page) — follow what your Creator Dashboard shows, not an old video.</p>
+<p>4. <strong>Audience requirements (summary as of 2026-12-27; verify officially):</strong></p>
+<p>• Private/testers: an account in good standing.</p>
+<p>• Age-checked 16+ players + trusted friends: account at least 2 days old + age check (facial estimation or ID) + the age-restricted-content question.</p>
+<p>• All ages including Roblox Kids (5–8) and Select (9–15): all of the above + stronger verification (ID for adults) + 2-Step Verification + full ratings questionnaire + Roblox evaluation + either two consecutive months of Roblox Plus/Premium or a refundable 1,000 Robux fee per game.</p>
+<p>5. After release: watch Analytics (D1 retention, playtime, where players quit) and ship small frequent updates. Never buy fake visits or promise free Robux in your title/description.</p>
+<p><strong>Sources / المصادر (§1.3):</strong> Roblox Creator Documentation — publishing/audience via <a href="https://create.roblox.com/docs" rel="noopener">https://create.roblox.com/docs</a> · Creator Hub <a href="https://create.roblox.com" rel="noopener">https://create.roblox.com</a></p>
+<h3 class="rb-h2">1.4 EN — Monetization and DevEx without illusions</h3>
+<p><strong>Need:</strong> “How do I actually earn from my game, and how much reaches me?”</p>
+<p><strong>Benefit:</strong> Honest math before you build a whole shop.</p>
+<p><strong>Example:</strong> A 100 Robux pass → you receive 70 Earned Robux → worth ≈ $0.266 at the standard DevEx rate.</p>
+<p>• <strong>Game Pass:</strong> one-time purchase for a permanent perk (VIP, special tool). You check ownership in a script and grant the perk yourself.</p>
+<p>• <strong>Developer Product:</strong> repeat purchase (currency, boosts, extra lives). Every purchase must be handled correctly once on the server with <code>ProcessReceipt</code>, or players pay and receive nothing.</p>
+<p>• <strong>Subscriptions / private servers / paid access / Creator Rewards / ads:</strong> extra channels with their own rules; check the official monetization page before relying on them.</p>
+<p>• <strong>Your share:</strong> on sales in your own game (passes/products) you receive <strong>70%</strong> of Robux spent; 30% is Roblox&#x27;s Marketplace Fee.</p>
+<p>• <strong>Only Earned Robux</strong> qualifies for DevEx: real creation earnings (in-game sales, Marketplace, Creator Store, Creator Rewards…). Not eligible: purchased Robux, monthly subscription grants, gift cards, trading/resale, received transfers, violative content.</p>
+<p>• <strong>DevEx (as of 2026-12-27):</strong> standard rate <strong>$0.0038</strong> per Earned Robux ($114 per 30,000) for earnings since 5 Sep 2025, 10:00 PT; older balances cash out first at $0.0035; a higher $0.0054 rate applies to certain eligible earnings from age-verified U.S. 18+ players in eligible games. Requirements: age 13+, minimum <strong>30,000 Earned Robux</strong>, verified email, DevEx portal account, tax form W-9 (U.S.) or W-8 (non-U.S.), full compliance with Roblox terms. One completed request per calendar month, cannot be cancelled after submission, review roughly 10 business days first time and 5 after, plus bank time. Legal name only on the form.</p>
+<p>• <strong>Practical/ethical rule:</strong> no pay-to-win that ruins free play, no opaque boxes aimed at kids, and state exactly what a purchase gives. Money follows a fun game players return to — not the other way round.</p>
+<p><strong>Sources / المصادر (§1.4):</strong> Roblox Creator Documentation — How do I make money? <a href="https://raw.githubusercontent.com/Roblox/creator-docs/refs/heads/main/content/en-us/get-started/monetization.md" rel="noopener">https://raw.githubusercontent.com/Roblox/creator-docs/refs/heads/main/content/en-us/get-started/monetization.md</a> · Developer Exchange <a href="https://github.com/Roblox/creator-docs/blob/main/content/en-us/production/monetization/developer-exchange.md" rel="noopener">https://github.com/Roblox/creator-docs/blob/main/content/en-us/production/monetization/developer-exchange.md</a></p>
+<h3 class="rb-h2">1.5 EN — UGC: avatar items you create</h3>
+<p><strong>Need:</strong> “Design a hat/hair and sell it on the Marketplace.”</p>
+<p><strong>Benefit:</strong> Know requirements and fees before spending any Robux.</p>
+<p><strong>Example:</strong> Model a hat in Blender → import to Studio → Accessory Fitting Tool → upload for review → price and publish.</p>
+<p>• UGC here means avatar items (accessories, clothing, hair…) sold on the Marketplace — different from Creator Store assets for developers.</p>
+<p>• <strong>Upload for review:</strong> government ID verification, or a linked verified parent account, + an upload fee of <strong>80–500 Robux</strong> (standard 80; emissive-mask items higher). Uploading is not publishing.</p>
+<p>• <strong>Publish for sale and stay on sale:</strong> the above + 2-Step Verification + <strong>Roblox Plus or Premium 1000/2200</strong> membership (individual or group owner) + a publishing advance of <strong>10–2,500 Robux</strong> by category (recouped from sales under Roblox&#x27;s rules). Let membership lapse and items may come off sale.</p>
+<p>• <strong>Technically:</strong> start with something rigid (hat/horns), one mesh, category triangle/size limits (check your category spec), no holes/open edges, export .fbx/.gltf, then in Studio: Home → Import, Avatar → Accessory to fit, right-click → Save to Roblox → Submit As: Avatar Asset.</p>
+<p>• <strong>Rights and rules:</strong> only sell what you have the right to sell; no other people&#x27;s logos/characters/brands, no official Roblox assets/branding, no near-copies of valuable existing items, follow Community Standards. Rejection is common and fees may not be refunded — start with one item and learn.</p>
+<p>• <strong>Marketplace share</strong> is not flat like in-game sales; it rises progressively as price rises above the category floor, and in-game sales split creator/seller differently. Read the current fees page before pricing; don&#x27;t trust a video&#x27;s number.</p>
+<p><strong>Sources / المصادر (§1.5):</strong> Roblox Creator Documentation — Marketplace policy <a href="https://github.com/Roblox/creator-docs/blob/main/content/en-us/marketplace/marketplace-policy.md" rel="noopener">https://github.com/Roblox/creator-docs/blob/main/content/en-us/marketplace/marketplace-policy.md</a> · Marketplace fees/publishing via <a href="https://create.roblox.com/docs" rel="noopener">https://create.roblox.com/docs</a></p>
+<h3 class="rb-h2">1.6 EN — Icon and thumbnails</h3>
+<p><strong>Need:</strong> “My game is good but nobody clicks it.”</p>
+<p><strong>Benefit:</strong> An image readable in one second on a phone that honestly promises what&#x27;s inside.</p>
+<p><strong>Example:</strong> One big face/action + 2–3 words + high contrast, tested at small size.</p>
+<p>• <strong>Icon:</strong> square, <strong>512×512</strong> template or larger, one per locale; it can shrink to about 150×150, so test it small.</p>
+<p>• <strong>Thumbnail:</strong> <strong>16:9</strong>, ideally <strong>1920×1080</strong>; other shapes get stretched. Formats .jpg/.gif/.png/.tga/.bmp; Home-page uploads under 3 MB. Up to 10 images/videos on the game page.</p>
+<p>• <strong>Upload:</strong> Creator Dashboard → your game → Configurations → Places → start place (star) → Icon / Thumbnails. Every image is moderated before players see it.</p>
+<p>• <strong>Honest design that earns clicks:</strong> one clear hero/action, no wall of text, no free-Robux or fake-reward promises, no copying a famous game, keep the bottom edge relatively clear (game metadata can cover it), and test two versions comparing click-through and retention — not just your taste.</p>
+<p><strong>Sources / المصادر (§1.6):</strong> Roblox Creator Documentation — Icons &amp; Thumbnails via <a href="https://create.roblox.com/docs" rel="noopener">https://create.roblox.com/docs</a></p>
+<h3 class="rb-h2">1.7 EN — Game design players return to</h3>
+<p><strong>Need:</strong> “Players join and leave after a minute.”</p>
+<p><strong>Benefit:</strong> Fix the first five minutes before adding new content.</p>
+<p><strong>Example:</strong> Clear goal in 10 seconds, first reward within a minute, next goal always visible.</p>
+<p>1. <strong>Core loop:</strong> a fun repeatable action that progresses (collect → upgrade → collect more / run → die → retry). If you can&#x27;t explain it in one sentence, simplify it.</p>
+<p>2. <strong>First-time experience:</strong> fun within the first five minutes; short contextual hints, not a long locked tutorial; a fast first reward/level-up; show what comes later.</p>
+<p>3. <strong>Short, medium and long-term goals</strong>, with progression that doesn&#x27;t gate fun away from newcomers. Difficulty rises gradually and rewards mastery.</p>
+<p>4. <strong>Social without barriers:</strong> easy play with friends, invites and group returns, without forcing stranger chat.</p>
+<p>5. <strong>Performance is design:</strong> test on a weak phone; limit heavy textures/meshes; stable frame rate beats decoration. Crashes and lag quietly kill retention.</p>
+<p>6. <strong>Measure, then change one thing:</strong> D1/D7 retention, session time, where new players quit, purchase conversion. Roblox publishes no universal target percentages — compare against your own history and dashboard benchmarks over time.</p>
+<p><strong>Sources / المصادر (§1.7):</strong> Roblox Creator Documentation — Engagement/Retention/Onboarding via <a href="https://create.roblox.com/docs" rel="noopener">https://create.roblox.com/docs</a></p>
+<section class="rw-faq"><h2 class="rb-h2">FAQ</h2><details><summary>Is QuickTiny affiliated with Roblox?</summary><p>No. QuickTiny is independent and not affiliated with Roblox Corporation.</p></details><details><summary>When was this checked?</summary><p>27 December 2026.</p></details></section>
+<nav class="rw-related"><a href="/roblox">Roblox World</a><a href="/roblox/codes">Codes Center</a><a href="/roblox/parents">Parents</a></nav></main>
+<footer class="rb-foot"><p>QuickTiny is not affiliated with Roblox Corporation. Last checked: 2026-12-27.</p></footer></div>
+<script src="/assets/roblox-world.js?v=rw20261227" defer></script><script src="/assets/qt-unify.js?v=identityc20261226" defer></script><script src="/assets/qt-icons.js?v=iconsglass20261227" defer></script></body></html>
