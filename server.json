@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "description": "Arabic-first Gulf tools: Kuwait end-of-service, zakat, loans, visa checklists, free alternatives.",
+  "description": "Arabic-first Gulf tools plus Roblox help: Kuwait end-of-service, zakat, loans, visa checklists, free alternatives, Roblox codes/prices/parents routing.",
   "name": "io.github.mohammedawny59-beep/quicktiny-gulf",
   "remotes": [
     {
@@ -13,6 +13,6 @@
     "url": "https://github.com/mohammedawny59-beep/quicktiny"
   },
   "title": "QuickTiny Gulf — حاسبات الخليج وملف الفيزا",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "websiteUrl": "https://quicktinyv2.vercel.app/ar/tools"
 }

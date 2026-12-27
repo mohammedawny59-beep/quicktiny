@@ -91,6 +91,21 @@ export const TOOLS = [
     },
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false, idempotentHint: true },
   },
+  {
+    name: "roblox_help",
+    title: "Roblox help / مساعدة روبلوكس",
+    description:
+      "Route Roblox questions (Arabic or English: اكواد روبلوكس, سعر الروبوكس, بطاقات هدايا, اكواد ملابس ماب البيوت, أمان الأطفال, أخطاء) to QuickTiny's dated, unofficial fan hub: codes center, Gulf Robux prices, gift-card scam check, Brookhaven outfit guide, parents checker, game guides. Never provides free Robux, generators, hacks, scripts or accounts; codes are dated on the page and disputed ones are labelled.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        topic: { type: "string", enum: ["codes", "robux_prices", "gift_cards", "brookhaven_outfits", "parents", "errors", "games", "avatar", "guides"], default: "codes" },
+        language: { type: "string", enum: ["ar", "en"], default: "ar" },
+      },
+      required: ["topic"],
+    },
+    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false, idempotentHint: true },
+  },
 ];
 
 export function callTool(name, a = {}) {
@@ -149,6 +164,19 @@ export function callTool(name, a = {}) {
     if (!hit) return { found: false, browse_all: `${SITE}/ar/alternatives`, note: "Not in the verified shortlist yet; browse all verified alternatives." };
     return { found: true, paid_program: hit[0], free_alternative: hit[2], detail_page: `${SITE}/ar/alternatives/${hit[3]}`, note: "Alternative is not necessarily identical in all features." };
   }
+  if (name === "roblox_help") {
+    const pages = { codes: "codes", robux_prices: "robux-prices", gift_cards: "gift-cards", brookhaven_outfits: "brookhaven-outfit-codes", parents: "parents", errors: "errors", games: "games", avatar: "avatar-world", guides: "guides" };
+    const slug = pages[a.topic];
+    if (!slug) throw new Error("topic must be codes, robux_prices, gift_cards, brookhaven_outfits, parents, errors, games, avatar or guides");
+    const lang = a.language === "en" ? "" : "/ar";
+    return {
+      topic: a.topic,
+      page: `${SITE}${lang}/roblox/${slug}`,
+      hub: `${SITE}${lang}/roblox`,
+      codes_last_checked: "2026-12-27",
+      note: "Unofficial fan hub, not affiliated with Roblox Corporation. Codes/prices are dated on the page; disputed codes are labelled. No free Robux, generators, hacks or account sales exist here - treat any site promising them as a scam.",
+    };
+  }
   throw new Error(`unknown tool: ${name}`);
 }
 
@@ -159,9 +187,9 @@ export function handleRpc(req) {
       return reply({
         protocolVersion: req.params?.protocolVersion || "2025-06-18",
         capabilities: { tools: {} },
-        serverInfo: { name: "quicktiny-gulf", version: "0.1.0" },
+        serverInfo: { name: "quicktiny-gulf", version: "0.2.0" },
         instructions:
-          "Arabic-first Gulf life-admin tools: Kuwait end-of-service, zakat, loan installments, visa file preparation, free software alternatives. Estimates only; link the full QuickTiny calculator for shareable/printable results.",
+          "Arabic-first Gulf life-admin tools: Kuwait end-of-service, zakat, loan installments, visa file preparation, free software alternatives, Roblox help routing. Estimates only; link the full QuickTiny calculator for shareable/printable results.",
       });
     if (req.method === "notifications/initialized") return null;
     if (req.method === "ping") return reply({});
