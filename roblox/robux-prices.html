@@ -14,6 +14,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F7F2"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17141F">
 <script>(function(){try{var t=localStorage.getItem("qt-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
 <link rel="stylesheet" href="/assets/qt-unify.css?v=iconsglass20261227">
+<link rel="stylesheet" href="/assets/roblox-world.css?v=rw20261227">
 <style>
 :root{--rb-bg:#F7F7F2;--rb-ink:#17141F;--rb-pear:#D8FF3E;--rb-muted:#5C5866;--rb-line:#E4E2D8;--rb-card:#FFFFFF;--rb-soft:#EFEEE4}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -102,7 +103,7 @@ code{background:var(--rb-soft);padding:2px 8px;border-radius:8px;font-weight:700
 @media(max-width:560px){.rb-wrap{padding:0 16px 40px}.rb-finder{padding:18px}}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much is 1,000 Robux?", "acceptedAnswer": {"@type": "Answer", "text": "$9.99 on the web (only 800 in the app), about SAR 37.5 or KWD 3.07 at approximate FX."}}]}</script>
 </head>
-<body><div class="rb-wrap">
+<body class="rw"><div class="rb-wrap">
 <header class="rb-top"><a class="rb-logo" href="/">QuickTiny<i>.</i></a><span class="rb-sp"></span><a class="rb-pill" href="/ar/roblox/robux-prices" hreflang="ar">العربية</a></header>
 <nav class="rb-crumb" aria-label="breadcrumb"><a href="/">Home</a> › <a href="/roblox">Roblox Hub</a> › Robux Prices in the Gulf &amp; Cheapest Packs</nav>
 <main>
@@ -111,10 +112,10 @@ code{background:var(--rb-soft);padding:2px 8px;border-radius:8px;font-weight:700
 <p class="rb-sub">Buying on the web gives up to 25% more Robux than the app for the same price. Official USD web packs converted at an editable approximate rate — your local store price may differ.</p>
 <section class="rb-finder"><h2 class="rb-h2">Cheapest pack mix</h2>
 <div class="rb-row">
-<div><label>Robux needed</label><input id="rb-need" type="number" value="1800" min="1"></div>
-<div><label>Current balance</label><input id="rb-bal" type="number" value="0" min="0"></div>
-<div><label>Currency</label><select id="rb-cur"><option value="SAR">SAR</option><option value="AED">AED</option><option value="KWD">KWD</option><option value="QAR">QAR</option><option value="BHD">BHD</option><option value="OMR">OMR</option><option value="USD">USD</option></select></div>
-<div><label>Buy from</label><select id="rb-src"><option value="web">Web (better)</option><option value="app">App/console</option></select></div>
+<div><label for="rb-need">Robux needed</label><input id="rb-need" type="number" value="1800" min="1"></div>
+<div><label for="rb-bal">Current balance</label><input id="rb-bal" type="number" value="0" min="0"></div>
+<div><label for="rb-cur">Currency</label><select id="rb-cur"><option value="SAR">SAR</option><option value="AED">AED</option><option value="KWD">KWD</option><option value="QAR">QAR</option><option value="BHD">BHD</option><option value="OMR">OMR</option><option value="USD">USD</option></select></div>
+<div><label for="rb-src">Buy from</label><select id="rb-src"><option value="web">Web (better)</option><option value="app">App/console</option></select></div>
 </div><p class="rb-result" id="rb-out" aria-live="polite"></p></section>
 <h2 class="rb-h2">Official pack table</h2>
 <div class="rb-tablewrap"><table class="rb-table"><tr><th>Robux (web)</th><th>USD</th><th>SAR ≈</th><th>KWD ≈</th><th>Robux (app)</th></tr><tr><td>270</td><td>$2.99</td><td>11.21 ر.س</td><td>0.92 د.ك</td><td>240</td></tr><tr><td>500</td><td>$4.99</td><td>18.71 ر.س</td><td>1.53 د.ك</td><td>400</td></tr><tr><td>1,000</td><td>$9.99</td><td>37.46 ر.س</td><td>3.07 د.ك</td><td>800</td></tr><tr><td>1,500</td><td>$14.99</td><td>56.21 ر.س</td><td>4.60 د.ك</td><td>1,200</td></tr><tr><td>2,000</td><td>$19.99</td><td>74.96 ر.س</td><td>6.14 د.ك</td><td>1,700</td></tr><tr><td>3,625</td><td>$34.99</td><td>131.21 ر.س</td><td>10.74 د.ك</td><td>3,150</td></tr><tr><td>5,250</td><td>$49.99</td><td>187.46 ر.س</td><td>15.35 د.ك</td><td>4,500</td></tr><tr><td>11,000</td><td>$99.99</td><td>374.96 ر.س</td><td>30.70 د.ك</td><td>10,000</td></tr><tr><td>24,000</td><td>$199.99</td><td>749.96 ر.س</td><td>61.40 د.ك</td><td>22,500</td></tr></table></div>
@@ -129,8 +130,8 @@ return{cost:dp[bi],total:bi,combo:combo}}
 function run(){var need=Math.max(0,(+document.getElementById('rb-need').value||0)-(+document.getElementById('rb-bal').value||0));
 var cur=document.getElementById('rb-cur').value,packs=document.getElementById('rb-src').value==='web'?WEB:APP;
 var out=document.getElementById('rb-out');if(need<=0){out.textContent="Your balance covers it — no purchase needed.";return}
-var r=best(packs,need);out.textContent=r.combo.join(' + ')+' Robux = '+(r.cost*FX[cur]).toFixed(2)+' '+SYM[cur]+' ('+(price )+' $'+r.cost.toFixed(2)+', '+(leftover )+' '+(r.total-need)+' Robux)'}
+var r=best(packs,need);out.textContent=r.combo.join(' + ')+' Robux = '+(r.cost*FX[cur]).toFixed(2)+' '+SYM[cur]+' (price $'+r.cost.toFixed(2)+', leftover '+(r.total-need)+' Robux)'}
 ['rb-need','rb-bal','rb-cur','rb-src'].forEach(function(id){document.getElementById(id).addEventListener('input',run)});run();
-</script></main><footer class="rb-foot"><p>QuickTiny is not affiliated with or endorsed by Roblox Corporation. Roblox and Robux are trademarks of Roblox Corporation. Prices are dated estimates — check the official store before buying. Last verified: 2026-12-27.</p><p><a href="/roblox">Roblox Hub</a> · <a href="/tools">All tools</a> · <a href="/categories/roblox">Roblox category</a> · <a href="/privacy">Privacy</a></p></footer></div>
+</script><section class="rw-faq"><h2 class="rb-h2">Frequently asked questions</h2><details open><summary>How much is 1,000 Robux?</summary><p>$9.99 on the web (only 800 in the app), about SAR 37.5 or KWD 3.07 at approximate FX.</p></details></section><h2 class="rb-h2">Keep exploring</h2><nav class="rw-related"><a href="/roblox/gift-cards">Roblox Gift Cards in the Gulf</a><a href="/roblox/codes">Roblox Codes Center</a><a href="/roblox/creator">Creators &amp; DevEx Calculator</a></nav></main><footer class="rb-foot"><p>QuickTiny is not affiliated with or endorsed by Roblox Corporation. Roblox and Robux are trademarks of Roblox Corporation. Prices are dated estimates — check the official store before buying. Last verified: 2026-12-27.</p><p><a href="/roblox">Roblox Hub</a> · <a href="/tools">All tools</a> · <a href="/categories/roblox">Roblox category</a> · <a href="/privacy">Privacy</a></p></footer></div>
 <script src="/assets/qt-unify.js?v=identityc20261226" defer></script>
-<script src="/assets/qt-icons.js?v=iconsglass2" defer></script></body></html>
+<script src="/assets/qt-icons.js?v=iconsglass20261227" defer></script></body></html>
