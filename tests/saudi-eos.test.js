@@ -71,13 +71,30 @@ function faqPairs(html) {
 }
 for (const [name, html] of [["AR", ar], ["EN", en]]) {
   const pairs = faqPairs(html);
-  ok(name + " FAQ schema parses, 5 Saudi questions", !!pairs && pairs.length === 5);
+  ok(name + " FAQ schema parses, 6 Saudi questions", !!pairs && pairs.length === 6);
   if (pairs) for (const [q, a] of pairs) {
     ok(name + " FAQ visible: " + q.slice(0, 40), html.includes("<h3>" + q + "</h3><p>" + a + "</p>"));
   }
 }
 ok("AR generic FAQ gone", !ar.includes("هل النتيجة رسمية؟"));
 ok("EN generic FAQ gone", !en.includes("Is the result official?") && !en.includes("What does the Saudi end-of-service calculator do?"));
+
+// Legal-scope regressions (Articles 2, 74, 75, 79 bis, 84-87): static
+// presence checks only; they do not legally validate the interpretation.
+ok("AR fixed-term resignation definition", ar.includes("عقد عمل محدد المدة") && ar.includes("المادة 79 مكرر"));
+ok("EN fixed-term resignation definition", en.includes("fixed-term employment contract") && en.includes("Article 79 bis"));
+ok("AR indefinite route warning", ar.includes("العقد غير محدد المدة") && ar.includes("المادتين 74 و75") && ar.includes("لا تسأل عن نوع عقدك"));
+ok("EN indefinite route warning", en.includes("indefinite-term contract") && en.includes("Articles 74 and 75") && en.includes("does not ask your contract type"));
+ok("AR qualified resign option", ar.includes("استقالة خاضعة لنسب المادة 85"));
+ok("EN qualified resign option", en.includes("Resignation subject to Article 85 percentages"));
+ok("AR benefits in kind valuation", ar.includes("المزايا العينية") && ar.includes("أجر شهرين من الأجر الأساسي عن كل سنة"));
+ok("EN benefits in kind valuation", en.includes("benefits in kind") && en.includes("two months’ basic salary for each year"));
+ok("AR actual wage broader", ar.includes("غلاء المعيشة") && ar.includes("المنح والمكافآت") && ar.includes("ليس الأساسي والبدلات فقط"));
+ok("EN actual wage broader", en.includes("cost of living") && en.includes("grants or bonuses") && en.includes("not necessarily basic + allowances only"));
+ok("AR commission exception", ar.includes("المادة 86 تجيز الاتفاق"));
+ok("EN commission exception", en.includes("Article 86 allows agreeing"));
+ok("AR examples scoped", ar.includes("بافتراض أن حالة الاستقالة خاضعة للمادة 85 أصلًا"));
+ok("EN examples scoped", en.includes("assuming the resignation is subject to Article 85 in the first place"));
 
 console.log("saudi-eos tests:", pass, "passed,", fail, "failed");
 if (fail) process.exitCode = 1;
