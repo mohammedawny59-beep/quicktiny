@@ -97,12 +97,26 @@ ok("AR examples scoped", ar.includes("بافتراض أن حالة الاستق�
 ok("EN examples scoped", en.includes("assuming the resignation is subject to Article 85 in the first place"));
 
 // Article 87 outcome is separated from legal termination classification.
-ok("AR Article 87 separate full-award option", ar.includes('<option value="article87">المكافأة كاملة — استثناء المادة 87 (مسار حساب فقط)</option>'));
-ok("EN Article 87 separate full-award option", en.includes('<option value="article87">Full award — Article 87 exception (calculation path only)</option>'));
+ok("AR Article 87 separate full-award option", ar.includes('<option value="article87" title="المكافأة كاملة — استثناء المادة 87 (مسار حساب فقط)">المكافأة كاملة — استثناء المادة 87 (مسار حساب فقط)</option>'));
+ok("EN Article 87 separate full-award option", en.includes('<option value="article87" title="Full award — Article 87 exception (calculation path only)">Full award — Article 87 exception (calculation path only)</option>'));
 ok("AR Article 87 no misclassification instruction", !ar.includes('اختر في الحاسبة «انتهاء العلاقة دون استقالة»') && !ar.includes('اختر «انتهاء العلاقة دون استقالة» لهذه الحالات') && ar.includes('ليس تصنيفًا قانونيًا لسبب إنهاء علاقتك') && ar.includes('قد تكون حالة المادة 87 بمبادرة العامل'));
 ok("EN Article 87 no misclassification instruction", !en.includes('choose “Employment ended without resignation”') && en.includes('not a legal classification of your termination reason') && en.includes('may involve a worker-initiated ending'));
 ok("AR calculation path label", ar.includes('مسار الحساب (ليس تصنيفًا قانونيًا لسبب انتهاء العلاقة)'));
 ok("EN calculation path label", en.includes('Calculation path (not a legal classification of why employment ended)'));
+
+
+// UI defect regressions: language nav, search, history, pricing, layout.
+const index = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+const qtUx = fs.readFileSync(path.join(ROOT, "assets/qt-ux.js"), "utf8");
+ok("AR language switch equivalent", ar.includes('var target="/tools/saudi-end-of-service"') && ar.includes("data-qt-saudi-lang-fix"));
+ok("EN language switch equivalent", en.includes('var target="/ar/tools/saudi-end-of-service"') && en.includes("data-qt-saudi-lang-fix"));
+ok("EN search Saudi EOS terms", index.includes('href="/tools/saudi-end-of-service"') && ["saudi eos","saudi end of service","end of service calculator"].every(t=>index.includes(t)));
+ok("AR history key localized", arJs.includes('key="qt-history-"+slug+"-ar"'));
+ok("EN history key localized", enJs.includes('key="qt-history-"+slug+"-en"'));
+ok("HR pack authoritative $29", enJs.includes("https://payhip.com/b/dzT72") && enJs.includes("$29 one-time") && enJs.includes("Paid product · $29"));
+ok("qt-ux excludes HR pack from $4.99 pill", qtUx.includes("payhip\\.com\\/b\\/dzT72") && qtUx.includes("qt-hr-pack"));
+ok("select labels title + responsive", ar.includes('title="استقالة خاضعة لنسب المادة 85"') && en.includes('title="Resignation subject to Article 85 percentages"') && ar.includes("text-overflow:clip") && en.includes("text-overflow:clip"));
+ok("Arabic table full width fixed", ar.includes(".qt-eos-table{display:table;width:100%") && ar.includes("table-layout:fixed"));
 
 console.log("saudi-eos tests:", pass, "passed,", fail, "failed");
 if (fail) process.exitCode = 1;
