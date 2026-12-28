@@ -12,6 +12,7 @@ function calculateKuwaitEOS(input){
    var keys=["basic","allowances","periodic","cashBenefits","variableAvg"],sum=0;
    for(var i=0;i<keys.length;i++){var c=num(input.components&&input.components[keys[i]]);if(!Number.isFinite(c)||c<0)errors.push(keys[i]);else sum+=c}
    wage=sum;
+   if(input.totalWage!==undefined&&input.totalWage!==null&&input.totalWage!==""){var tw=num(input.totalWage);if(!Number.isFinite(tw)||Math.abs(tw-sum)>0.005)errors.push("wageMismatch")}
  }else if(input.wageMode==="total"||!input.wageMode){wage=num(input.totalWage)}
  else errors.push("wageMode");
  if(!Number.isFinite(wage)||wage<=0)errors.push("wage");
@@ -34,7 +35,7 @@ function calculateKuwaitEOS(input){
 function encodeInputs(input){
  var p=new URLSearchParams();p.set("v",String(VERSION));
  p.set("wm",input.wageMode||"total");
- if(input.wageMode==="breakdown"){["basic","allowances","periodic","cashBenefits","variableAvg"].forEach(function(k){p.set(k,String(input.components[k]))})}
+ if(input.wageMode==="breakdown"){["basic","allowances","periodic","cashBenefits","variableAvg"].forEach(function(k){p.set(k,String(input.components[k]))});if(input.totalWage!==undefined&&input.totalWage!==null&&input.totalWage!=="")p.set("w",String(input.totalWage))}
  else p.set("w",String(input.totalWage));
  p.set("y",String(input.years));p.set("m",String(input.months));p.set("r",input.reason||"full");
  if(input.debts!==""&&input.debts!==undefined&&input.debts!==null)p.set("d",String(input.debts));
@@ -47,11 +48,13 @@ function decodeInputs(search){
  if(p.get("v")!==String(VERSION))return{unknownVersion:true};
  var input={wageMode:p.get("wm")||"total",years:p.get("y"),months:p.get("m"),reason:p.get("r")||"full",debts:p.has("d")?p.get("d"):"",commissionReview:p.get("cr")==="1"};
  if(input.wageMode==="breakdown"){input.components={};["basic","allowances","periodic","cashBenefits","variableAvg"].forEach(function(k){input.components[k]=p.get(k)})}
- else input.totalWage=p.get("w");
+ input.totalWage=p.get("w");
  return input;
 }
+function breakdownTotal(components){var keys=["basic","allowances","periodic","cashBenefits","variableAvg"],sum=0;for(var i=0;i<keys.length;i++){var c=num(components&&components[keys[i]]);if(!Number.isFinite(c)||c<0)return NaN;sum+=c}return sum}
+function wrapText(text,maxWidth,measure){var words=String(text).split(/\s+/).filter(Boolean),lines=[],cur="";function pushLong(w){while(measure(w)>maxWidth&&w.length>1){var lo=1,hi=w.length;while(lo<hi){var mid=Math.ceil((lo+hi)/2);if(measure(w.slice(0,mid))<=maxWidth)lo=mid;else hi=mid-1}lines.push(w.slice(0,lo));w=w.slice(lo)}return w}words.forEach(function(w){if(measure(w)>maxWidth){if(cur){lines.push(cur);cur=""}w=pushLong(w)}var t=cur?cur+" "+w:w;if(measure(t)>maxWidth&&cur){lines.push(cur);cur=w}else cur=t});if(cur)lines.push(cur);return lines.length?lines:[""]}
 function isComparisonApplicable(reason){return reason==="full"||reason==="resign"}
-var api={calculateKuwaitEOS:calculateKuwaitEOS,encodeInputs:encodeInputs,decodeInputs:decodeInputs,isComparisonApplicable:isComparisonApplicable,DIVISOR_ASSUMPTION:DIVISOR_ASSUMPTION,VERSION:VERSION};
+var api={calculateKuwaitEOS:calculateKuwaitEOS,breakdownTotal:breakdownTotal,wrapText:wrapText,encodeInputs:encodeInputs,decodeInputs:decodeInputs,isComparisonApplicable:isComparisonApplicable,DIVISOR_ASSUMPTION:DIVISOR_ASSUMPTION,VERSION:VERSION};
 root.KuwaitEOS=api;
 if(typeof module!=="undefined"&&module.exports)module.exports=api;
 })(typeof window!=="undefined"?window:globalThis);

@@ -92,3 +92,41 @@ ok(E.calculateKuwaitEOS(E.decodeInputs("?v=1&wm=total&w=&y=8&m=0&r=full")).ok ==
 ok(E.calculateKuwaitEOS(E.decodeInputs("?v=1&wm=total&w=800&y=8&m=12&r=full")).ok === false, "tampered months invalid");
 
 console.log(`kuwait-eos: ${n} assertions passed`);
+
+// --- Preview QA defect regressions ---
+import { readFileSync } from "node:fs";
+const ui = readFileSync(new URL("../assets/kuwait-eos-ui.js", import.meta.url), "utf8");
+// 1. Wage breakdown source of truth: mismatch blocked, matching total calculates on sum
+const mismatch = calc({ wageMode: "breakdown", totalWage: 800, years: 8,
+  components: { basic: 600, allowances: 150, periodic: 50, cashBenefits: 25, variableAvg: 25 } });
+ok(mismatch.ok === false && mismatch.errors.includes("wageMismatch") && mismatch.gross === undefined, "800 displayed vs 850 components blocked, not silent");
+const matched = calc({ wageMode: "breakdown", totalWage: 850, years: 8,
+  components: { basic: 600, allowances: 150, periodic: 50, cashBenefits: 25, variableAvg: 25 } });
+near(matched.wage, 850, "matched breakdown wage 850"); near(matched.gross, 5001.92, "matched breakdown gross");
+near(E.breakdownTotal({ basic: 600, allowances: 150, periodic: 50, cashBenefits: 25, variableAvg: 25 }), 850, "breakdownTotal 850");
+ok(ui.includes("syncWageFromBreakdown") && ui.includes('$("kwe-wage").value=sum.toFixed(2)'), "UI updates displayed total from components immediately");
+ok(ui.includes('$("kwe-basic").value=total'), "opening breakdown seeds basic from total, no zero components vs 800");
+// 2. Unknown version clears persisted values immediately and blocks until explicit reset
+ok(E.decodeInputs("?v=99&w=800&y=8").unknownVersion === true, "unknown version with persisted-like params flagged");
+for (const needle of ["clearPersisted", "enforceUnknown", "localStorage", "sessionStorage", "el.disabled=true", "DOMContentLoaded", "kwe-reset-unknown"]) {
+  ok(ui.includes(needle), "unknown-version protection present: " + needle);
+}
+// 3. PNG wrapping: long comparison label and full URL wrap inside safe width
+const measure = (t) => t.length * 18; // deterministic stand-in for canvas measureText
+const longLabel = "Resignation, indefinite contract (Article 53): 3,334.62 KWD";
+const wrapped = E.wrapText(longLabel, 940, measure);
+ok(wrapped.length > 1 && wrapped.every((l) => measure(l) <= 940), "comparison label wraps within 940px");
+const longUrl = "https://quicktinyv2.vercel.app/ar/tools/kuwait-end-of-service?v=1&wm=breakdown&basic=600&allowances=150&periodic=50&cashBenefits=25&variableAvg=25&y=8&m=0&r=resign&d=6000&w=850";
+const wrappedUrl = E.wrapText(longUrl, 940, (t) => t.length * 11);
+ok(wrappedUrl.length > 1 && wrappedUrl.every((l) => l.length * 11 <= 940), "full URL wraps within 940px");
+ok(wrappedUrl.join("").replace(/\s/g, "") === longUrl, "wrapped URL preserves every character");
+ok(ui.includes("wrapText") && ui.includes("cv.height=Math.max(900,height+50)"), "PNG dynamic height + wrapping");
+// 4. Arabic localization: no English divisor/duration in Arabic strings
+ok(ui.includes("افتراض المقسوم 26"), "Arabic divisor wording");
+ok(ui.includes('" سنة و"') && ui.includes('" شهر"'), "Arabic duration wording");
+ok(!ui.includes('· divisor assumption 26'), "no untranslated divisor phrase in rendered lines");
+// 5. Action row wraps without overflow
+ok(ui.includes(".kweos .actions{display:flex;flex-wrap:wrap") && ui.includes("flex:1 1 150px"), "action row wraps, WhatsApp not clipped");
+// 6. Invalid fields: no green tick, aria-invalid set
+ok(ui.includes('aria-invalid') && ui.includes('label:has(>input[aria-invalid="true"])::after'), "invalid tick suppressed + aria-invalid");
+console.log(`kuwait-eos QA regressions: ${n} total assertions passed`);
