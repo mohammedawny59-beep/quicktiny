@@ -277,7 +277,7 @@ const pathnameOf = (a) => new URL(a.href).pathname;
 
 /* ---------- cache-busting: affected pages/bundles/SW cannot serve stale JS ---------- */
 {
-  const V = "langfix20261228";
+  const V = "invalidfix20261228";
   const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
   for (const f of ["ar/tools/uae-end-of-service.html", "ar/tools/net-salary.html"])
     ok(read(f).includes(`src="/ar/tools/assets/calculators.js?v=${V}"`), f + ": versioned AR calculator bundle");
@@ -285,7 +285,7 @@ const pathnameOf = (a) => new URL(a.href).pathname;
     ok(read(f).includes(`src="/tools/assets/calculators-en.js?v=${V}"`), f + ": versioned EN calculator bundle");
     ok(read(f).includes(`src="/assets/qt-unify.js?v=${V}"`), f + ": versioned qt-unify");
   }
-  ok(read("ar/end-of-service-calculator.html").includes(`src="/ar-calcs.js?v=${V}"`), "legacy EOS page: versioned ar-calcs");
+  ok(read("ar/end-of-service-calculator.html").includes(`src="/ar-calcs.js?v=langfix20261228"`), "legacy EOS page: versioned ar-calcs (unchanged by invalid-state fix)");
   const arBundle = read("ar/tools/assets/calculators.js");
   ok(arBundle.includes(`/assets/qt-unify.js?v=${V}`), "AR bundle injects versioned qt-unify");
   ok(arBundle.includes(`/ar/tools/sw.js?v=${V}`), "AR bundle registers versioned service worker");
