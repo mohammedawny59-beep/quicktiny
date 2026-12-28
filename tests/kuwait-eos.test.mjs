@@ -152,3 +152,9 @@ ok(!ui.includes('y+" سنة و"'), "no ungrammatical 8 سنة duration");
 ok(arHtml.includes('href="/tools/kuwait-end-of-service" hreflang="en"'), "AR page English link to equivalent EOS page");
 ok(enHtml.includes('href="/ar/tools/kuwait-end-of-service" hreflang="ar"'), "EN page Arabic link to equivalent EOS page");
 console.log(`kuwait-eos breakdown-confirm/Arabic/nav regressions: ${n} total assertions passed`);
+// Sidebar/bidi/pending-note regressions
+ok(ui.includes('fixSidebarLang') && ui.includes('"/tools/kuwait-end-of-service"'), "EOS-scoped sidebar English link fix");
+ok(ui.includes('\\u20660–11\\u2069') && ui.includes('\\u206666.67%\\u2069') && ui.includes('\\u20662026-12-27\\u2069'), "Arabic bidi isolates ranges/percent/date");
+ok(!ui.includes('←'), "no ambiguous confirm arrow");
+ok(ui.includes('kwe-wage-synced') && ui.includes('breakConfirmed?T.breakConfirmed:T.wageSynced'), "pending note cleared/updated after confirmation");
+console.log(`kuwait-eos sidebar/bidi/pending regressions: ${n} total assertions passed`);
