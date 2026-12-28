@@ -12,7 +12,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const BASE = "https://quicktinyv2.vercel.app";
-const SKIP_DIRS = new Set(["node_modules", ".git", ".github", "tests", "tools", "vendor", "api", ".claude", "data"]);
+const SKIP_DIRS = new Set(["node_modules", ".git", ".github", "tests", "vendor", "api", ".claude", "data"]);
+// Non-page paths excluded from deployment in .vercelignore. A blanket "tools"
+// skip also hid the real pages under tools/ and ar/tools/ (incl. core pages)
+// from every check below, so skip exactly the dev-only paths instead.
+const SKIP_PATHS = new Set(["tools/specs", "tools/templates", "tools/previews.html", "tools/promo.html"]);
 const problems = [];
 const bad = (file, msg) => problems.push(file + ": " + msg);
 
@@ -53,16 +57,26 @@ function coreSitemapProblems(corePaths, sitemapPaths) {
     bad("site-check self-test", "route normalization broken");
 }
 
-function walk(dir, out = []) {
+function walk(dir, out = [], relDir = "") {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (e.isDirectory()) { if (!SKIP_DIRS.has(e.name)) walk(path.join(dir, e.name), out); }
+    const relPath = relDir ? relDir + "/" + e.name : e.name;
+    if (SKIP_PATHS.has(relPath)) continue;
+    if (e.isDirectory()) { if (!SKIP_DIRS.has(e.name)) walk(path.join(dir, e.name), out, relPath); }
     else if (e.name.endsWith(".html")) out.push(path.join(dir, e.name));
   }
   return out;
 }
 const pages = walk(ROOT);
+// Coverage guard: real tool pages must be checked, dev-only fragments must not.
+{
+  const rels = pages.map((f) => path.relative(ROOT, f).split(path.sep).join("/"));
+  if (!rels.some((r) => r.startsWith("ar/tools/")) || !rels.some((r) => /^tools\/[^/]+\.html$/.test(r)))
+    bad("site-check self-test", "tools/ and ar/tools/ pages are not covered");
+  if (rels.some((r) => SKIP_PATHS.has(r) || r.startsWith("tools/specs/") || r.startsWith("tools/templates/")))
+    bad("site-check self-test", "dev-only tools fragments leaked into page checks");
+}
 const rel = (f) => path.relative(ROOT, f).split(path.sep).join("/");
-const slugOf = (f) => { const r = rel(f).replace(/\.html$/, ""); return r === "index" ? "" : r; };
+const slugOf = (f) => { const r = rel(f).replace(/\.html$/, ""); return r === "index" ? "" : r.replace(/\/index$/, ""); };
 const exists = (urlPath) => {
   const p = decodeURIComponent(urlPath.split(/[?#]/)[0]).replace(/^\//, "");
   if (p === "") return true;
@@ -119,9 +133,11 @@ for (const f of pages) {
   if (dups.length) bad(r, "duplicate ids: " + dups.join(", "));
 }
 // Shared scripts/styles must not load Google Fonts either (fonts are self-hosted).
-function walkAssets(dir, out = []) {
+function walkAssets(dir, out = [], relDir = "") {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (e.isDirectory()) { if (!SKIP_DIRS.has(e.name)) walkAssets(path.join(dir, e.name), out); }
+    const relPath = relDir ? relDir + "/" + e.name : e.name;
+    if (SKIP_PATHS.has(relPath)) continue;
+    if (e.isDirectory()) { if (!SKIP_DIRS.has(e.name)) walkAssets(path.join(dir, e.name), out, relPath); }
     else if (/\.(js|css)$/.test(e.name)) out.push(path.join(dir, e.name));
   }
   return out;
