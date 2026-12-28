@@ -96,5 +96,13 @@ ok("EN commission exception", en.includes("Article 86 allows agreeing"));
 ok("AR examples scoped", ar.includes("بافتراض أن حالة الاستقالة خاضعة للمادة 85 أصلًا"));
 ok("EN examples scoped", en.includes("assuming the resignation is subject to Article 85 in the first place"));
 
+// Article 87 outcome is separated from legal termination classification.
+ok("AR Article 87 separate full-award option", ar.includes('<option value="article87">المكافأة كاملة — استثناء المادة 87 (مسار حساب فقط)</option>'));
+ok("EN Article 87 separate full-award option", en.includes('<option value="article87">Full award — Article 87 exception (calculation path only)</option>'));
+ok("AR Article 87 no misclassification instruction", !ar.includes('اختر في الحاسبة «انتهاء العلاقة دون استقالة»') && !ar.includes('اختر «انتهاء العلاقة دون استقالة» لهذه الحالات') && ar.includes('ليس تصنيفًا قانونيًا لسبب إنهاء علاقتك') && ar.includes('قد تكون حالة المادة 87 بمبادرة العامل'));
+ok("EN Article 87 no misclassification instruction", !en.includes('choose “Employment ended without resignation”') && en.includes('not a legal classification of your termination reason') && en.includes('may involve a worker-initiated ending'));
+ok("AR calculation path label", ar.includes('مسار الحساب (ليس تصنيفًا قانونيًا لسبب انتهاء العلاقة)'));
+ok("EN calculation path label", en.includes('Calculation path (not a legal classification of why employment ended)'));
+
 console.log("saudi-eos tests:", pass, "passed,", fail, "failed");
 if (fail) process.exitCode = 1;
