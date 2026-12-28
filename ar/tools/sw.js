@@ -1,8 +1,8 @@
 /* QuickTiny Arabic tools service worker — safe, scoped to /ar/tools/
    Assets: cache-first. Pages: network-first with cache fallback.
    Never caches ads/analytics/measurement or non-GET requests. */
-const QT_CACHE = "qt-tools-v1";
-const QT_ASSETS = ["/ar/tools/assets/style.css", "/ar/tools/assets/calculators.js", "/ar/tools"];
+const QT_CACHE = "qt-tools-v2-langfix20261228";
+const QT_ASSETS = ["/ar/tools/assets/style.css", "/ar/tools/assets/calculators.js?v=langfix20261228", "/ar/tools"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(QT_CACHE).then((c) => c.addAll(QT_ASSETS)).then(() => self.skipWaiting()));
 });
