@@ -104,7 +104,7 @@ const matched = calc({ wageMode: "breakdown", totalWage: 850, years: 8,
   components: { basic: 600, allowances: 150, periodic: 50, cashBenefits: 25, variableAvg: 25 } });
 near(matched.wage, 850, "matched breakdown wage 850"); near(matched.gross, 5001.92, "matched breakdown gross");
 near(E.breakdownTotal({ basic: 600, allowances: 150, periodic: 50, cashBenefits: 25, variableAvg: 25 }), 850, "breakdownTotal 850");
-ok(ui.includes("syncWageFromBreakdown") && ui.includes('$("kwe-wage").value=sum.toFixed(2)'), "UI updates displayed total from components immediately");
+ok(ui.includes("syncWageFromBreakdown") && ui.includes("if(breakConfirmed&&Number.isFinite(sum))"), "UI only syncs wage after breakdown confirmation");
 ok(ui.includes('$("kwe-basic").value=total'), "opening breakdown seeds basic from total, no zero components vs 800");
 // 2. Unknown version clears persisted values immediately and blocks until explicit reset
 ok(E.decodeInputs("?v=99&w=800&y=8").unknownVersion === true, "unknown version with persisted-like params flagged");
@@ -123,7 +123,7 @@ ok(wrappedUrl.join("").replace(/\s/g, "") === longUrl, "wrapped URL preserves ev
 ok(ui.includes("wrapText") && ui.includes("cv.height=Math.max(900,height+50)"), "PNG dynamic height + wrapping");
 // 4. Arabic localization: no English divisor/duration in Arabic strings
 ok(ui.includes("افتراض المقسوم 26"), "Arabic divisor wording");
-ok(ui.includes('" سنة و"') && ui.includes('" شهر"'), "Arabic duration wording");
+ok(ui.includes("سنوات") && ui.includes("أشهر"), "Arabic duration plural wording");
 ok(!ui.includes('· divisor assumption 26'), "no untranslated divisor phrase in rendered lines");
 // 5. Action row wraps without overflow
 ok(ui.includes(".kweos .actions{display:flex;flex-wrap:wrap") && ui.includes("flex:1 1 150px"), "action row wraps, WhatsApp not clipped");
@@ -135,9 +135,20 @@ console.log(`kuwait-eos QA regressions: ${n} total assertions passed`);
 const arHtml = readFileSync(new URL("../ar/tools/kuwait-end-of-service.html", import.meta.url), "utf8");
 const enHtml = readFileSync(new URL("../tools/kuwait-end-of-service.html", import.meta.url), "utf8");
 for (const [name, html] of [["AR", arHtml], ["EN", enHtml]]) {
-  ok(html.includes('/assets/kuwait-eos-engine.js?v=eos-59d035077c39"'), name + " engine script cache-busted");
-  ok(html.includes('/assets/kuwait-eos-ui.js?v=eos-59d035077c39"'), name + " UI script cache-busted");
+  ok(/\/assets\/kuwait-eos-engine\.js\?v=eos-[0-9a-f]{12}"/.test(html), name + " engine script cache-busted");
+  ok(/\/assets\/kuwait-eos-ui\.js\?v=eos-[0-9a-f]{12}"/.test(html), name + " UI script cache-busted");
   ok(!html.includes('/assets/kuwait-eos-engine.js"') && !html.includes('/assets/kuwait-eos-ui.js"'), name + " no unversioned EOS scripts");
 }
 ok(ui.includes('window.addEventListener("pageshow",function(){render()})'), "pageshow re-renders restored form (bfcache/history)");
 console.log(`kuwait-eos cache/pageshow regressions: ${n} total assertions passed`);
+
+// 8. Breakdown never silently overwrites entered wage; Arabic quality; language link
+ok(ui.includes("breakPending=true;breakConfirmed=false"), "mismatched breakdown pending, not applied");
+ok(ui.includes('id="kwe-confirm-break"') && ui.includes("kwe-confirm-break\").onclick"), "explicit confirm button applies breakdown total");
+ok(ui.includes('var mode=($("kwe-break").open&&breakConfirmed&&!breakPending)?"breakdown":"total"'), "pending breakdown calculates on entered total wage");
+ok(ui.includes("لن يُستبدل الأجر الذي أدخلته تلقائيًا"), "Arabic no-silent-overwrite wording");
+ok(ui.includes("ar-KW-u-nu-latn"), "Arabic consistent Western numerals");
+ok(!ui.includes('y+" سنة و"'), "no ungrammatical 8 سنة duration");
+ok(arHtml.includes('href="/tools/kuwait-end-of-service" hreflang="en"'), "AR page English link to equivalent EOS page");
+ok(enHtml.includes('href="/ar/tools/kuwait-end-of-service" hreflang="ar"'), "EN page Arabic link to equivalent EOS page");
+console.log(`kuwait-eos breakdown-confirm/Arabic/nav regressions: ${n} total assertions passed`);
