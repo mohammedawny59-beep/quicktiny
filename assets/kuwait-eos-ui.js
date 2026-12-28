@@ -109,5 +109,6 @@ laid.forEach(function(item,idx){var b=item.b;x.font=b.font;
  item.lines.forEach(function(line){y+=b.lh;x.fillText(line,W/2,y-b.lh+Math.round(b.lh*0.78))});
  y+=b.gap});
 var a=document.createElement("a");a.download="kuwait-end-of-service-summary.png";a.href=cv.toDataURL("image/png");a.click()}catch(e){manualFallback(s)}};
+window.addEventListener("pageshow",function(){render()});
 render();
 })();

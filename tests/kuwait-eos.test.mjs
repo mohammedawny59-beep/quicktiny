@@ -130,3 +130,14 @@ ok(ui.includes(".kweos .actions{display:flex;flex-wrap:wrap") && ui.includes("fl
 // 6. Invalid fields: no green tick, aria-invalid set
 ok(ui.includes('aria-invalid') && ui.includes('label:has(>input[aria-invalid="true"])::after'), "invalid tick suppressed + aria-invalid");
 console.log(`kuwait-eos QA regressions: ${n} total assertions passed`);
+
+// 7. Cache-busting + pageshow restoration regressions
+const arHtml = readFileSync(new URL("../ar/tools/kuwait-end-of-service.html", import.meta.url), "utf8");
+const enHtml = readFileSync(new URL("../tools/kuwait-end-of-service.html", import.meta.url), "utf8");
+for (const [name, html] of [["AR", arHtml], ["EN", enHtml]]) {
+  ok(html.includes('/assets/kuwait-eos-engine.js?v=eos-59d035077c39"'), name + " engine script cache-busted");
+  ok(html.includes('/assets/kuwait-eos-ui.js?v=eos-59d035077c39"'), name + " UI script cache-busted");
+  ok(!html.includes('/assets/kuwait-eos-engine.js"') && !html.includes('/assets/kuwait-eos-ui.js"'), name + " no unversioned EOS scripts");
+}
+ok(ui.includes('window.addEventListener("pageshow",function(){render()})'), "pageshow re-renders restored form (bfcache/history)");
+console.log(`kuwait-eos cache/pageshow regressions: ${n} total assertions passed`);
