@@ -118,5 +118,11 @@ ok("qt-ux excludes HR pack from $4.99 pill", qtUx.includes("payhip\\.com\\/b\\/d
 ok("select labels title + responsive", ar.includes('title="استقالة خاضعة لنسب المادة 85"') && en.includes('title="Resignation subject to Article 85 percentages"') && ar.includes("text-overflow:clip") && en.includes("text-overflow:clip"));
 ok("Arabic table full width fixed", ar.includes(".qt-eos-table{display:table;width:100%") && ar.includes("table-layout:fixed"));
 
+ok("search exact EOS via data-search haystack", qtUx.includes("card.getAttribute('data-search')") && index.includes('data-search="saudi eos'));
+ok("EN history ISO + en-GB render + Arabic filter", enJs.includes('when:new Date().toISOString()') && enJs.includes('toLocaleString("en-GB"') && enJs.includes('filter(i=>!/[\\u0600-\\u06FF]/.test(i.head'));
+ok("AR history ISO + ar render + Arabic filter", arJs.includes('when:new Date().toISOString()') && arJs.includes('toLocaleString("ar"') && arJs.includes('filter(i=>/[\\u0600-\\u06FF]/.test(i.head'));
+ok("EN select short label + tick offset", en.includes('>Full award (no Article 85 reduction)</option>') && en.includes('.qt-field-tick{inset-inline-end:38px}'));
+ok("sticky price pill excludes HR $29", qtUx.includes("!/dzT72|qt-hr-pack|\\$\\s?29/"));
+
 console.log("saudi-eos tests:", pass, "passed,", fail, "failed");
 if (fail) process.exitCode = 1;
