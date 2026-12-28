@@ -1,0 +1,15 @@
+const fs=require('fs'),assert=require('assert');let n=0;const ok=(c,m)=>{assert(c,m);n++};
+const arU=fs.readFileSync('ar/tools/uae-end-of-service.html','utf8'),enU=fs.readFileSync('tools/uae-end-of-service.html','utf8');
+const arN=fs.readFileSync('ar/tools/net-salary.html','utf8'),enN=fs.readFileSync('tools/net-salary.html','utf8');
+const arB=fs.readFileSync('ar/tools/assets/calculators.js','utf8'),enB=fs.readFileSync('tools/assets/calculators-en.js','utf8');
+for(const s of ['المادة 51','DIFC','ADGM','العمالة المساعدة','العمل الجزئي'])ok(arU.includes(s),'ar scope '+s);
+for(const s of ['Article 51','UAE nationals','domestic workers','DIFC','ADGM','Part-time','14 days'])ok(enU.includes(s),'en scope '+s);
+ok(!enU.includes('Types-of-leaves'),'en source fixed');ok(enU.includes('terminating-employment-contracts'),'en source');
+ok(!arN.includes('9.75')&&!enN.includes('9.75'),'no 9.75 default/copy');
+ok(arN.includes('value="0"')&&enN.includes('value="0"'),'zero default');
+ok(arN.includes('ILOE')&&enN.includes('ILOE'),'ILOE both');ok(enN.includes('Deduction rate'),'label');ok(arN.includes('hreflang="en"'),'hreflang');
+const uae=(basic,years)=>{const days=years<1?0:21*Math.min(years,5)+30*Math.max(years-5,0);return Math.min(basic/30*days,basic*24)};
+ok(uae(8000,6)===36000,'uae example');ok(uae(8000,0.5)===0,'under year');ok(uae(8000,40)===192000,'cap');
+ok(arB.includes('basic/30*days')&&enB.includes('basic/30*days'),'engine parity unchanged');
+ok(arB.includes('Math.min(100,Math.max(0,money(v.deductionRate)))')&&enB.includes('Math.min(100,Math.max(0,money(v.deductionRate)))'),'rate clamp both');
+console.log('uae-net-salary: '+n+' passed');
