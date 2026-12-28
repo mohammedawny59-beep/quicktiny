@@ -5,6 +5,7 @@ var REVIEW={fixed_early:1,art41a:1,out_scope:1,commission_review:1};
 function num(v){if(v===""||v===null||v===undefined)return NaN;var x=Number(v);return Number.isFinite(x)?x:NaN}
 function calculateKuwaitEOS(input){
  input=input||{};var errors=[];
+ if(input.commissionReview)return{ok:false,review:true,reason:"commission_review",version:VERSION,divisor:DIVISOR_ASSUMPTION};
  if(REVIEW[input.reason])return{ok:false,review:true,reason:input.reason,version:VERSION,divisor:DIVISOR_ASSUMPTION};
  var wage;
  if(input.wageMode==="breakdown"){
@@ -37,18 +38,20 @@ function encodeInputs(input){
  else p.set("w",String(input.totalWage));
  p.set("y",String(input.years));p.set("m",String(input.months));p.set("r",input.reason||"full");
  if(input.debts!==""&&input.debts!==undefined&&input.debts!==null)p.set("d",String(input.debts));
+ if(input.commissionReview)p.set("cr","1");
  return p.toString();
 }
 function decodeInputs(search){
  var p=new URLSearchParams(search||"");
  if(!p.has("v"))return null;
  if(p.get("v")!==String(VERSION))return{unknownVersion:true};
- var input={wageMode:p.get("wm")||"total",years:p.get("y"),months:p.get("m"),reason:p.get("r")||"full",debts:p.has("d")?p.get("d"):""};
+ var input={wageMode:p.get("wm")||"total",years:p.get("y"),months:p.get("m"),reason:p.get("r")||"full",debts:p.has("d")?p.get("d"):"",commissionReview:p.get("cr")==="1"};
  if(input.wageMode==="breakdown"){input.components={};["basic","allowances","periodic","cashBenefits","variableAvg"].forEach(function(k){input.components[k]=p.get(k)})}
  else input.totalWage=p.get("w");
  return input;
 }
-var api={calculateKuwaitEOS:calculateKuwaitEOS,encodeInputs:encodeInputs,decodeInputs:decodeInputs,DIVISOR_ASSUMPTION:DIVISOR_ASSUMPTION,VERSION:VERSION};
+function isComparisonApplicable(reason){return reason==="full"||reason==="resign"}
+var api={calculateKuwaitEOS:calculateKuwaitEOS,encodeInputs:encodeInputs,decodeInputs:decodeInputs,isComparisonApplicable:isComparisonApplicable,DIVISOR_ASSUMPTION:DIVISOR_ASSUMPTION,VERSION:VERSION};
 root.KuwaitEOS=api;
 if(typeof module!=="undefined"&&module.exports)module.exports=api;
 })(typeof window!=="undefined"?window:globalThis);
