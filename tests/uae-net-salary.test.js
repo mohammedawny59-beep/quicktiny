@@ -19,4 +19,15 @@ ok(arU.includes('المادة 67')&&enU.includes('Article 67'),'Art 67 basis bot
 ok(!arU.includes('اصطلاح حسابي')&&!enU.includes('calculation convention'),'no mere-convention wording');
 for(const s of ['راتب الاشتراك','الراتب الأساسي الشهري','16,000 درهم أو أقل','16,000 بالضبط ضمن الفئة الأولى','تجاوز الأساسي 16,000','المستثمر المالك','العمالة المساعدة','بعقد مؤقت','دون 18 عامًا','المستوفي شروط التقاعد','uaelegislation.gov.ae/en/legislations/1599/download'])ok(arN.includes(s),'ar ILOE '+s);
 for(const s of ['subscription salary','monthly basic salary','AED 16,000 or less','exactly 16,000 is category 1','exceeds AED 16,000','investor who owns and works','domestic workers','temporary-contract workers','under-18s','meet retirement conditions','uaelegislation.gov.ae/en/legislations/1599/download'])ok(enN.includes(s),'en ILOE '+s);
+const langFix=(html,attr,target,label)=>{const m=html.match(new RegExp('<script data-qt-'+attr+'-lang-fix="1">([\\s\\S]*?)</script>'));ok(m,label+' lang-fix script present');const s=m?m[1]:'';
+ok(s.includes('var target="'+target+'"'),label+' lang-fix target '+target);
+ok(s.includes('/^(EN\\s*)?English( Home)?$/'),label+' lang-fix matches header/footer/dock English labels');
+ok(s.includes('href==="/"'),label+' lang-fix rewrites root href');
+ok(s.includes('a.setAttribute("href",target)')&&s.includes('a.setAttribute("hreflang","en")')&&s.includes('a.setAttribute("lang","en")'),label+' lang-fix sets href/hreflang/lang');
+ok(s.includes('new MutationObserver(fix)')&&s.includes('setTimeout(fix,500)')&&s.includes('setTimeout(fix,1500)'),label+' lang-fix reapplies after header injection');
+ok(!s.includes('العربية'),label+' lang-fix leaves Arabic links alone');};
+langFix(arU,'uae','/tools/uae-end-of-service','ar uae-eos');
+langFix(arN,'net-salary','/tools/net-salary','ar net-salary');
+ok(arU.includes('hreflang="en" href="https://quicktinyv2.vercel.app/tools/uae-end-of-service"'),'ar uae-eos hreflang en equivalent');
+ok(arN.includes('hreflang="en" href="https://quicktinyv2.vercel.app/tools/net-salary"'),'ar net-salary hreflang en equivalent');
 console.log('uae-net-salary: '+n+' passed');
