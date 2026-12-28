@@ -110,6 +110,11 @@ const index = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 const qtUx = fs.readFileSync(path.join(ROOT, "assets/qt-ux.js"), "utf8");
 ok("AR language switch equivalent", ar.includes('var target="/tools/saudi-end-of-service"') && ar.includes("data-qt-saudi-lang-fix"));
 ok("EN language switch equivalent", en.includes('var target="/ar/tools/saudi-end-of-service"') && en.includes("data-qt-saudi-lang-fix"));
+// Lang-fix must match only exact language labels, never e.g. "الرئيسية العربية" (Arabic home).
+for (const [name, html] of [["AR", ar], ["EN", en]]) {
+  ok(name + " lang-fix anchored", html.includes("/^(EN\\s*)?English( Home)?$|^ع?\\s*العربية$/.test(t)"));
+  ok(name + " lang-fix not substring", !html.includes("/English|العربية/.test(t)"));
+}
 ok("EN search Saudi EOS terms", index.includes('href="/tools/saudi-end-of-service"') && ["saudi eos","saudi end of service","end of service calculator"].every(t=>index.includes(t)));
 ok("AR history key localized", arJs.includes('key="qt-history-"+slug+"-ar"'));
 ok("EN history key localized", enJs.includes('key="qt-history-"+slug+"-en"'));
