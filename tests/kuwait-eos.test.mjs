@@ -158,3 +158,7 @@ ok(ui.includes('\\u20660–11\\u2069') && ui.includes('\\u206666.67%\\u2069') &&
 ok(!ui.includes('←'), "no ambiguous confirm arrow");
 ok(ui.includes('kwe-wage-synced') && ui.includes('breakConfirmed?T.breakConfirmed:T.wageSynced'), "pending note cleared/updated after confirmation");
 console.log(`kuwait-eos sidebar/bidi/pending regressions: ${n} total assertions passed`);
+// Arabic sidebar destination regression: fix must run inside IIFE where `ar` is in scope
+ok(ui.indexOf('function fixSidebarLang') < ui.lastIndexOf('})();'), "fixSidebarLang inside IIFE scope (ar defined)");
+ok(ui.includes('t.indexOf("English")') && ui.includes('"/tools/kuwait-end-of-service"'), "Arabic sidebar English -> /tools/kuwait-end-of-service");
+console.log(`kuwait-eos sidebar-scope regressions: ${n} total assertions passed`);
