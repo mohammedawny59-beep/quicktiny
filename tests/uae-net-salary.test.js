@@ -12,4 +12,11 @@ const uae=(basic,years)=>{const days=years<1?0:21*Math.min(years,5)+30*Math.max(
 ok(uae(8000,6)===36000,'uae example');ok(uae(8000,0.5)===0,'under year');ok(uae(8000,40)===192000,'cap');
 ok(arB.includes('basic/30*days')&&enB.includes('basic/30*days'),'engine parity unchanged');
 ok(arB.includes('Math.min(100,Math.max(0,money(v.deductionRate)))')&&enB.includes('Math.min(100,Math.max(0,money(v.deductionRate)))'),'rate clamp both');
+const legacy=fs.readFileSync('ar-calcs.js','utf8'),legacyPage=fs.readFileSync('ar/end-of-service-calculator.html','utf8');
+ok(legacy.includes('var daily = wage / 30')&&!legacy.includes('wage * 12 / 365'),'legacy AE daily /30');
+for(const s of ['الأساسي ÷ 30','المادة 67','العامل الأجنبي بدوام كامل في القطاع الخاص','لمواطني الإمارات','للقطاع الحكومي','العمالة المساعدة','DIFC','ADGM','العمل الجزئي'])ok(legacyPage.includes(s),'legacy page '+s);
+ok(arU.includes('المادة 67')&&enU.includes('Article 67'),'Art 67 basis both');
+ok(!arU.includes('اصطلاح حسابي')&&!enU.includes('calculation convention'),'no mere-convention wording');
+for(const s of ['راتب الاشتراك','الراتب الأساسي الشهري','16,000 درهم أو أقل','16,000 بالضبط ضمن الفئة الأولى','تجاوز الأساسي 16,000','المستثمر المالك','العمالة المساعدة','بعقد مؤقت','دون 18 عامًا','المستوفي شروط التقاعد','uaelegislation.gov.ae/en/legislations/1599/download'])ok(arN.includes(s),'ar ILOE '+s);
+for(const s of ['subscription salary','monthly basic salary','AED 16,000 or less','exactly 16,000 is category 1','exceeds AED 16,000','investor who owns and works','domestic workers','temporary-contract workers','under-18s','meet retirement conditions','uaelegislation.gov.ae/en/legislations/1599/download'])ok(enN.includes(s),'en ILOE '+s);
 console.log('uae-net-salary: '+n+' passed');

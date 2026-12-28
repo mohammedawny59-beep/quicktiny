@@ -30,11 +30,12 @@ eq("SA art80", sa("2019-01-01", "2025-12-31", "art80").award, 0);
 eq("SA art87 3y full", sa("2023-01-01", "2025-12-31", "art87").award, 15000);
 // UAE EOS
 const ae = (start, end, wage = 10000) => C.qtEndOfService({ country: "AE", start, end, wage });
-const daily = 10000 * 12 / 365;
+const daily = 10000 / 30; // Art. 51 days, Art. 67 month = 30 days
 eq("AE 3y", ae("2023-01-01", "2025-12-31").award, 3 * 21 * daily);
 eq("AE 10y", ae("2016-01-01", "2025-12-31").award, (105 + 150) * daily);
 eq("AE 30y cap", ae("1996-01-01", "2025-12-31").award, 240000);
 eq("AE <1y", ae("2025-03-01", "2025-12-31").award, 0);
+eq("AE step /30 Art67", ae("2023-01-01", "2025-12-31").steps[0].includes("÷ 30") && ae("2023-01-01", "2025-12-31").steps[0].includes("المادة 67"), true);
 eq("bad dates", !!C.qtEndOfService({ country: "SA", start: "2025-01-01", end: "2024-01-01" }).error, true);
 // tafqeet integration
 eq("words", T.qtTafqeet("1150.00", "SAR", { only: true }).text, "فقط ألف ومائة وخمسون ريالاً لا غير");
