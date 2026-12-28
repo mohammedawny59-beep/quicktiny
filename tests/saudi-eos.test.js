@@ -130,12 +130,28 @@ const siteJs = fs.readFileSync(path.join(ROOT, "site.js"), "utf8");
 ok("qt-ux cache-busted in unify loader", unify.includes("/assets/qt-ux.js?v=saudieos20261228"));
 ok("unify cache-busted in site loader + EN page", siteJs.includes("qt-unify.js?v=saudieos20261228") && en.includes("qt-unify.js?v=saudieos20261228"));
 ok("site.js cache-busted on index", index.includes('/site.js?v=saudieos20261228'));
-ok("calculator bundles cache-busted", en.includes("calculators-en.js?v=saudieos20261228") && ar.includes("calculators.js?v=saudieos20261228"));
+ok("calculator bundles cache-busted", en.includes("calculators-en.js?v=saudieos20261228b") && ar.includes("calculators.js?v=saudieos20261228b"));
 // Legacy shared history key merged (not deleted/discarded), legacy Arabic date parsed.
 ok("EN legacy history merged", enJs.includes('qtStoreGet("qt-history-"+slug,[])') && enJs.includes("parseWhen"));
 ok("AR legacy history merged", arJs.includes('qtStoreGet("qt-history-"+slug,[])') && arJs.includes("parseWhen"));
 // Exact query EOS: inline index search + qt-ux haystack both match Saudi card.
 ok("exact EOS matches Saudi data-search", index.includes('data-search="saudi eos') && "saudi eos saudi end of service".includes("eos"));
+
+
+// History legacy-date execution tests: extract actual parseWhen from both bundles.
+for (const [name, js] of [["AR", arJs], ["EN", enJs]]) {
+  const src = js.match(/const parseWhen=w=>\{[\s\S]*?\};const allItems=/)[0].replace(/;const allItems=$/, "");
+  const parseWhen = eval(src.replace("const parseWhen=", ""));
+  const legacy = parseWhen("28\u200f/12\u200f/2026\u060c 1:18 \u0645");
+  ok(name+" legacy bidi Arabic date parsed", !!legacy && legacy.getFullYear()===2026 && legacy.getMonth()===11 && legacy.getDate()===28 && legacy.getHours()===13 && legacy.getMinutes()===18);
+  const arabicDigits = parseWhen("\u0662\u0668/\u0661\u0662/\u0662\u0660\u0662\u0666\u060c \u0661:\u0661\u0668 \u0645");
+  ok(name+" legacy Arabic-Indic digits parsed", !!arabicDigits && arabicDigits.getHours()===13);
+  ok(name+" unparseable preserved as null (rendered original)", parseWhen("not a date")===null && js.includes("return d?d.toLocaleString"));
+  ok(name+" invalid calendar date rejected", parseWhen("31/02/2026, 1:00 PM")===null);
+  ok(name+" newest-first timestamp sort, no cap discard", js.includes("if(da&&db)return db-da") && !js.includes("items.slice(0,5)") && !js.includes(").slice(0,5)};const render"));
+  ok(name+" dedupe only same head+instant", js.includes('id=(i.head||"")+"|"+(d?d.toISOString():i.when)'));
+}
+ok("calculator bundles cache-busted b", en.includes("calculators-en.js?v=saudieos20261228b") && ar.includes("calculators.js?v=saudieos20261228b"));
 
 console.log("saudi-eos tests:", pass, "passed,", fail, "failed");
 if (fail) process.exitCode = 1;
