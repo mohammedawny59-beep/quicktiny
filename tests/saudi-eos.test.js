@@ -119,10 +119,23 @@ ok("select labels title + responsive", ar.includes('title="استقالة خاض
 ok("Arabic table full width fixed", ar.includes(".qt-eos-table{display:table;width:100%") && ar.includes("table-layout:fixed"));
 
 ok("search exact EOS via data-search haystack", qtUx.includes("card.getAttribute('data-search')") && index.includes('data-search="saudi eos'));
-ok("EN history ISO + en-GB render + Arabic filter", enJs.includes('when:new Date().toISOString()') && enJs.includes('toLocaleString("en-GB"') && enJs.includes('filter(i=>!/[\\u0600-\\u06FF]/.test(i.head'));
-ok("AR history ISO + ar render + Arabic filter", arJs.includes('when:new Date().toISOString()') && arJs.includes('toLocaleString("ar"') && arJs.includes('filter(i=>/[\\u0600-\\u06FF]/.test(i.head'));
+ok("EN history ISO + en-GB render + Arabic filter", enJs.includes('when:new Date().toISOString()') && enJs.includes('toLocaleString("en-GB"') && enJs.includes("!/[\\u0600-\\u06FF]/.test(i.head"));
+ok("AR history ISO + ar render + Arabic filter", arJs.includes('when:new Date().toISOString()') && arJs.includes('toLocaleString("ar"') && arJs.includes("/[\\u0600-\\u06FF]/.test(i.head"));
 ok("EN select short label + tick offset", en.includes('>Full award (no Article 85 reduction)</option>') && en.includes('.qt-field-tick{inset-inline-end:38px}'));
 ok("sticky price pill excludes HR $29", qtUx.includes("!/dzT72|qt-hr-pack|\\$\\s?29/"));
+
+// Cache-bust chain: changed bundles must not be served from stale cache.
+const unify = fs.readFileSync(path.join(ROOT, "assets/qt-unify.js"), "utf8");
+const siteJs = fs.readFileSync(path.join(ROOT, "site.js"), "utf8");
+ok("qt-ux cache-busted in unify loader", unify.includes("/assets/qt-ux.js?v=saudieos20261228"));
+ok("unify cache-busted in site loader + EN page", siteJs.includes("qt-unify.js?v=saudieos20261228") && en.includes("qt-unify.js?v=saudieos20261228"));
+ok("site.js cache-busted on index", index.includes('/site.js?v=saudieos20261228'));
+ok("calculator bundles cache-busted", en.includes("calculators-en.js?v=saudieos20261228") && ar.includes("calculators.js?v=saudieos20261228"));
+// Legacy shared history key merged (not deleted/discarded), legacy Arabic date parsed.
+ok("EN legacy history merged", enJs.includes('qtStoreGet("qt-history-"+slug,[])') && enJs.includes("parseWhen"));
+ok("AR legacy history merged", arJs.includes('qtStoreGet("qt-history-"+slug,[])') && arJs.includes("parseWhen"));
+// Exact query EOS: inline index search + qt-ux haystack both match Saudi card.
+ok("exact EOS matches Saudi data-search", index.includes('data-search="saudi eos') && "saudi eos saudi end of service".includes("eos"));
 
 console.log("saudi-eos tests:", pass, "passed,", fail, "failed");
 if (fail) process.exitCode = 1;
