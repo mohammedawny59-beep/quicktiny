@@ -63,6 +63,19 @@ for (const f of pages) {
   const dups = Object.keys(ids).filter((k) => ids[k] > 1);
   if (dups.length) bad(r, "duplicate ids: " + dups.join(", "));
 }
+
+// Shared scripts/styles must not load Google Fonts either (fonts are self-hosted).
+function walkAssets(dir, out = []) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (e.isDirectory()) { if (!SKIP_DIRS.has(e.name)) walkAssets(path.join(dir, e.name), out); }
+    else if (/\.(js|css)$/.test(e.name)) out.push(path.join(dir, e.name));
+  }
+  return out;
+}
+for (const f of walkAssets(ROOT)) {
+  if (/fonts\.googleapis\.com|fonts\.gstatic\.com/.test(fs.readFileSync(f, "utf8")))
+    bad(rel(f), "loads Google Fonts via shared script/style (fonts are self-hosted)");
+}
 console.log(`site check: ${pages.length} pages, ${smUrls.length} sitemap URLs, ${links} internal links`);
 if (problems.length) { console.log(problems.length + " problem(s):\n  " + problems.join("\n  ")); process.exitCode = 1; }
 else console.log("site check: no problems");
