@@ -31,8 +31,10 @@
 <url>
 <loc>https://quicktinyv2.vercel.app/ar/word-counter</loc>
 <xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/word-counter"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://quicktinyv2.vercel.app/de/word-counter"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://quicktinyv2.vercel.app/es/word-counter"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/word-counter"/>
-<lastmod>2026-11-09</lastmod>
+<lastmod>2026-12-29</lastmod>
 </url>
 <url>
 <loc>https://quicktinyv2.vercel.app/ar/compress-image</loc>
@@ -376,24 +378,6 @@
 <lastmod>2026-12-26</lastmod>
 </url>
 <url>
-<loc>https://quicktinyv2.vercel.app/ar/tools/guides/end-of-service-kuwait-guide</loc>
-<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/guides/end-of-service-kuwait-guide"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/tools/guides/end-of-service-kuwait-guide"/>
-<lastmod>2026-12-24</lastmod>
-</url>
-<url>
-<loc>https://quicktinyv2.vercel.app/ar/tools/guides/end-of-service-saudi-guide</loc>
-<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/guides/end-of-service-saudi-guide"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/tools/guides/end-of-service-saudi-guide"/>
-<lastmod>2026-12-24</lastmod>
-</url>
-<url>
-<loc>https://quicktinyv2.vercel.app/ar/tools/guides/end-of-service-uae-guide</loc>
-<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/tools/guides/end-of-service-uae-guide"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/tools/guides/end-of-service-uae-guide"/>
-<lastmod>2026-12-24</lastmod>
-</url>
-<url>
 <loc>https://quicktinyv2.vercel.app/ar/about-quicktiny</loc>
 <xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/about-quicktiny"/>
 <xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/about-quicktiny"/>
@@ -507,12 +491,6 @@
 <lastmod>2026-12-27</lastmod>
 </url>
 <url>
-<loc>https://quicktinyv2.vercel.app/ar/categories/roblox</loc>
-<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/categories/roblox"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/categories/roblox"/>
-<lastmod>2026-12-27</lastmod>
-</url>
-<url>
 <loc>https://quicktinyv2.vercel.app/ar/roblox/brookhaven-outfit-codes</loc>
 <xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/roblox/brookhaven-outfit-codes"/>
 <xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox/brookhaven-outfit-codes"/>
@@ -581,12 +559,6 @@
 <lastmod>2026-12-27</lastmod>
 </url>
 <url>
-<loc>https://quicktinyv2.vercel.app/ar/roblox/guides</loc>
-<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/roblox/guides"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/roblox/guides"/>
-<lastmod>2026-12-27</lastmod>
-</url>
-<url>
 <loc>https://quicktinyv2.vercel.app/support</loc>
 <xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/support"/>
 <xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/support"/>
@@ -599,5 +571,41 @@
 <xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/support"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/support"/>
 <lastmod>2026-12-27</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/de/word-counter</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/word-counter"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://quicktinyv2.vercel.app/de/word-counter"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://quicktinyv2.vercel.app/es/word-counter"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/word-counter"/>
+<lastmod>2026-12-29</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/base64-encode-decode</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/base64-encode-decode"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/base64-encode-decode"/>
+<lastmod>2026-12-29</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/es/word-counter</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://quicktinyv2.vercel.app/ar/word-counter"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://quicktinyv2.vercel.app/de/word-counter"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://quicktinyv2.vercel.app/es/word-counter"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/ar/word-counter"/>
+<lastmod>2026-12-29</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/timestamp-converter</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/timestamp-converter"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://quicktinyv2.vercel.app/de/timestamp-converter"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/timestamp-converter"/>
+<lastmod>2026-12-29</lastmod>
+</url>
+<url>
+<loc>https://quicktinyv2.vercel.app/de/timestamp-converter</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://quicktinyv2.vercel.app/timestamp-converter"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://quicktinyv2.vercel.app/de/timestamp-converter"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://quicktinyv2.vercel.app/timestamp-converter"/>
+<lastmod>2026-12-29</lastmod>
 </url>
 </urlset>
