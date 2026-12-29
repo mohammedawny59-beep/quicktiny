@@ -46,7 +46,9 @@ for (const fig of ["3,333.33", "8,333.33", "30,000", "75,000", "45,000"]) {
 for (const [name, html] of [["AR", ar], ["EN", en]]) {
   ok(name + " eos table", html.includes("qt-eos-table"));
   ok(name + " HRSD source", html.includes("https://www.hrsd.gov.sa/knowledge-centre/decisions-and-regulations/regulation-and-procedures/"));
-  ok(name + " guide link", html.includes('href="/ar/tools/guides/end-of-service-saudi-guide"'));
+  // Core-96 swap 2026-12-29: guide link repointed to the retained guide
+  // (the tools/guides version left the indexable core, now noindex).
+  ok(name + " guide link", html.includes('href="/ar/guides/saudi-end-of-service-calculation"'));
   ok(name + " GOSI link", /saudi-gosi-net-salary/.test(html));
 }
 ok("AR article 85/87/88", ["المادة 85", "المادة 87", "المادة 88", "الأجر الفعلي"].every((s) => ar.includes(s)));
