@@ -85,5 +85,8 @@ ok(read("timestamp-converter.html").includes('href="/de/timestamp-converter"'),
 const saudi = read("ar/tools/saudi-end-of-service.html");
 ok(!saudi.includes('href="/ar/tools/guides/end-of-service-saudi-guide"'), "Saudi EOS still links removed guide");
 ok(saudi.includes('href="/ar/guides/saudi-end-of-service-calculation"'), "Saudi EOS must link retained guide");
+const saudiEn = read("tools/saudi-end-of-service.html");
+ok(!saudiEn.includes('href="/ar/tools/guides/end-of-service-saudi-guide"'), "EN Saudi EOS still links removed guide");
+ok(saudiEn.includes('href="/ar/guides/saudi-end-of-service-calculation"'), "EN Saudi EOS must link retained guide");
 
 console.log(`core96-swap: ${n} assertions passed`);
