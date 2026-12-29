@@ -14,3 +14,9 @@ const calc=(w,y,d=26)=>Math.min(w/d*15*Math.min(y,5)+w*Math.max(y-5,0),18*w);
 ok(calc(500,10).toFixed(2)==='3942.31','500x10'); ok(calc(800,8).toFixed(2)==='4707.69','800x8'); ok((calc(800,8)*2/3).toFixed(2)==='3138.46','resign8');
 ok((sm.match(/kuwait-end-of-service<\/loc>[\s\S]*?<lastmod>2026-12-29<\/lastmod>/g)||[]).length===2,'sitemap lastmod');
 console.log(`kuwait-eos-seo: ${n} assertions passed`);
+// EN comparison card parity + sidebar language preservation (PR166 bounded fix)
+for(const s of ['id="qtcmp-title"','Compare: resignation or termination?','id="qtcmp-resign"','id="qtcmp-full"','id="qtcmp-diff"','id="qtcmp-share"','id="qtcmp-wa"','id="qtcmp-copy"','id="qtcmp-png"','Non-binding preliminary estimate']) ok(en.includes(s),'EN cmp missing '+s);
+ok(ar.includes('id="qtcmp-title"'),'AR cmp exists');
+ok(en.includes('var target="/ar/tools/kuwait-end-of-service"'),'EN sidebar lang target');
+ok(ar.includes('var target="/tools/kuwait-end-of-service"'),'AR sidebar lang target');
+console.log(`kuwait-eos-seo parity: ${n} assertions passed`);
