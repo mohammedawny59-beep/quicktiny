@@ -62,17 +62,17 @@ function qtArSpan(sp) {
 }
 // o: {country:"SA"|"AE", start, end, wage, reason, unpaidDays}
 // SA reasons: "end" (contract end / employer termination), "resign", "art87", "art80"
-// AE: any reason; nothing under 1 year of continuous service.
+// AE: any reason; nothing under 1 year of continuous service. Daily = last basic/30 (Art. 51 days; Art. 67 month = 30 days).
 function qtEndOfService(o) {
   var span = qtServiceSpan(o.start, o.end);
   if (!span) return { error: "تأكد من تاريخ البداية والنهاية." };
   var yrs = Math.max(0, span.y + span.m / 12 + span.d / 365 - Math.max(0, +o.unpaidDays || 0) / 365), wage = Math.max(0, +o.wage || 0), steps = [], award = 0, full;
   if (o.country === "AE") {
-    var daily = wage * 12 / 365;
+    var daily = wage / 30;
     if (yrs < 1) return { span: span, years: yrs, award: 0, steps: ["مدة الخدمة أقل من سنة كاملة، فلا تستحق مكافأة وفق المادة 51."] };
     var f5 = Math.min(yrs, 5) * 21 * daily, after = Math.max(yrs - 5, 0) * 30 * daily;
     full = f5 + after;
-    steps.push("الأجر اليومي = الأجر الأساسي × 12 ÷ 365 = " + qtRound(daily, 2));
+    steps.push("الأجر اليومي = آخر أجر أساسي ÷ 30 (أيام المادة 51، والشهر 30 يومًا وفق المادة 67) = " + qtRound(daily, 2));
     steps.push("أول 5 سنوات: " + qtArCount(qtRound(Math.min(yrs, 5), 3), "y") + " × 21 يومًا = " + qtRound(f5, 2));
     if (yrs > 5) steps.push("ما بعد 5 سنوات: " + qtArCount(qtRound(yrs - 5, 3), "y") + " × 30 يومًا = " + qtRound(after, 2));
     var cap = wage * 24;
