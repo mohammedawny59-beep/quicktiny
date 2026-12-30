@@ -95,10 +95,34 @@
       }
       function qtTsMarkValid(input, valid){
         input.setAttribute("aria-invalid", valid ? "false" : "true");
-        if (!valid && input.parentNode && input.parentNode.querySelectorAll) {
-          input.parentNode.querySelectorAll(".qt-field-tick, .qt-check-badge").forEach(function(tick){ tick.remove(); });
+        if (input.classList) { input.classList.toggle("qt-invalid", !valid); if (!valid) input.classList.remove("qt-valid"); }
+        var wrap = input.closest ? input.closest(".qt-field-wrap") : input.parentNode;
+        if (wrap && wrap.classList) {
+          wrap.classList.toggle("qt-valid", !!valid);
+          if (valid && wrap.querySelector && !wrap.querySelector(".qt-field-tick") && document.createElement) {
+            var tick = document.createElement("span");
+            tick.className = "qt-field-tick"; tick.textContent = "\u2713"; tick.setAttribute("aria-hidden", "true");
+            wrap.appendChild(tick);
+          }
         }
       }
+      function qtTsOnEdit(){
+        var input = document.querySelector("#tsInput");
+        var out = document.querySelector("#tsout");
+        var raw = input.value.trim();
+        // Defer past the generic qt-ux input handler, which marks any
+        // text of length >= 2 as valid and would re-show the tick.
+        setTimeout(function(){
+          if (!raw) { qtTsMarkValid(input, false); out.textContent = ""; out.innerHTML = ""; out.className = "result"; return; }
+          var num = Number(raw);
+          var d = new Date(Math.abs(num) > 20000000000 ? num : num * 1000);
+          if (isNaN(num)) { qtTsMarkValid(input, false); out.textContent = "Please enter a valid Unix timestamp in seconds or milliseconds (for example, 1735689600)."; out.className = "result error"; return; }
+          if (isNaN(d.getTime())) { qtTsMarkValid(input, false); out.textContent = "That timestamp is out of range."; out.className = "result error"; return; }
+          qtTsMarkValid(input, true);
+          out.textContent = ""; out.innerHTML = ""; out.className = "result";
+        }, 0);
+      }
+      document.querySelector("#tsInput").addEventListener("input", qtTsOnEdit);
       function qtTsToDate(){
         var input = document.querySelector("#tsInput");
         var raw = input.value.trim();
