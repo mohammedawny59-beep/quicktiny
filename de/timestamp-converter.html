@@ -79,6 +79,14 @@
       <div id="tsout" class="result"></div>
   </div>
   <script>
+      function qtRelativeDe(d){
+        var diff = d.getTime() - Date.now(), abs = Math.abs(diff);
+        var units = [["year",31557600000],["month",2629800000],["day",86400000],["hour",3600000],["minute",60000],["second",1000]];
+        for (var i=0;i<units.length;i++){ if (abs >= units[i][1] || i === units.length-1) return new Intl.RelativeTimeFormat("de",{numeric:"auto"}).format(Math.round(diff/units[i][1]), units[i][0]); }
+      }
+      function qtBerlin(d){
+        return new Intl.DateTimeFormat("de-DE",{timeZone:"Europe/Berlin",dateStyle:"full",timeStyle:"medium"}).format(d);
+      }
       function qtNow(){
         document.querySelector("#tsInput").value = Math.floor(Date.now() / 1000);
         qtTsToDate();
@@ -91,7 +99,7 @@
         var ms = Math.abs(num) > 20000000000 ? num : num * 1000;
         var d = new Date(ms);
         if (isNaN(d.getTime())) { out.textContent = "Dieser Zeitstempel liegt außerhalb des gültigen Bereichs."; out.className = "result error"; return; }
-        out.innerHTML = "Lokal: <strong>" + d.toString() + "</strong><br>UTC: <strong>" + d.toUTCString() + "</strong>";
+        out.innerHTML = "Lokal: <strong>" + d.toString() + "</strong><br>Berlin (Europe/Berlin): <strong>" + qtBerlin(d) + "</strong><br>UTC: <strong>" + d.toUTCString() + "</strong><br>ISO 8601: <strong>" + d.toISOString() + "</strong><br>Relativ zu jetzt: <strong>" + qtRelativeDe(d) + "</strong>";
         out.className = "result success";
       }
       function qtDateToTs(){
@@ -100,7 +108,7 @@
         if (!raw) { out.textContent = "Bitte zuerst Datum und Uhrzeit wählen."; out.className = "result error"; return; }
         var d = new Date(raw);
         if (isNaN(d.getTime())) { out.textContent = "Ungültiges Datum."; out.className = "result error"; return; }
-        out.innerHTML = "Unix-Zeitstempel (Sekunden): <strong>" + Math.floor(d.getTime() / 1000) + "</strong><br>Millisekunden: <strong>" + d.getTime() + "</strong>";
+        out.innerHTML = "Unix-Zeitstempel (Sekunden): <strong>" + Math.floor(d.getTime() / 1000) + "</strong><br>Millisekunden: <strong>" + d.getTime() + "</strong><br>Berlin (Europe/Berlin): <strong>" + qtBerlin(d) + "</strong><br>ISO 8601 (UTC): <strong>" + d.toISOString() + "</strong><br>Relativ zu jetzt: <strong>" + qtRelativeDe(d) + "</strong>";
         out.className = "result success";
       }</script>
 
@@ -112,6 +120,8 @@
       <li>Die Ergebnisse zeigen sowohl deine lokale Zeit als auch UTC.</li>
     </ol>
 
+    <h2>Beispiel: Sommerzeit in Berlin richtig lesen</h2>
+    <p><code>1735689600</code> ist der 1. Januar 2025, 00:00 Uhr UTC — in Berlin ist es dann bereits 01:00 Uhr (MEZ). Im Sommer gilt dagegen MESZ (UTC+2), deshalb zeigt das Ergebnis oben die Berliner Zeit immer mit der für dieses Datum gültigen Regel statt mit einem festen Offset. Millisekunden erkennst du an der Länge: <code>1735689600000</code> ist derselbe Zeitpunkt wie oben, nur in der Form, die JavaScripts <code>Date.now()</code> liefert. Für den genauen Aufruf in deiner Sprache hilft die <a href="/unix-timestamp-cheat-sheet">Unix Timestamp Cheat Sheet</a> (Englisch); einen Base64-Wert aus einem Token kannst du mit dem <a href="/de/base64-encode-decode">Base64 Encoder/Decoder</a> prüfen.</p>
     <h2>Wichtigste Vorteile</h2>
     <ul class="benefits">
       <li>Erkennt automatisch, ob es sich um Sekunden oder Millisekunden handelt.</li>
@@ -135,6 +145,7 @@
     <div class="related-grid">
       <a href="/password-generator">Password Generator<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a href="/json-formatter">JSON Formatter<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="/unix-timestamp-cheat-sheet">Unix Timestamp Cheat Sheet (EN)<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a href="/de/base64-encode-decode">Base64 Encoder/Decoder<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a href="/batch-image-compressor" class="related-pro" onclick="qtTrack('pro_cta_click',{source:'timestamp-converter-de'})"><span>Batch Image Compressor<span class="pro-tag">PRO &middot; $4.99</span></span><svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>

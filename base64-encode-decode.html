@@ -146,7 +146,7 @@
     </ol>
 
     <h2>Standard Base64 vs. URL-safe Base64 (Base64URL)</h2>
-    <p>Standard Base64 uses <code>+</code> and <code>/</code> as its last two alphabet characters and pads the output with <code>=</code>. Those characters have special meaning in URLs and filenames, so a URL-safe variant — Base64URL, defined in <a href="https://www.rfc-editor.org/rfc/rfc4648#section-5" target="_blank" rel="noopener">RFC 4648 §5</a> — replaces them with <code>-</code> and <code>_</code> and typically omits padding. You'll see Base64URL specifically in JWTs (JSON Web Tokens), OAuth tokens, and anywhere a Base64 value needs to sit safely inside a URL or query string. The two are otherwise the same encoding — check the box above to encode as URL-safe, and decoding auto-detects which variant you've pasted.</p>
+    <p>Standard Base64 uses <code>+</code> and <code>/</code> as its last two alphabet characters and pads the output with <code>=</code>. Those characters have special meaning in URLs and filenames, so a URL-safe variant — Base64URL, defined in <a href="https://www.rfc-editor.org/rfc/rfc4648#section-5" target="_blank" rel="noopener">RFC 4648 §5</a> — replaces them with <code>-</code> and <code>_</code> and typically omits padding. You'll see Base64URL specifically in <a href="/jwt-decoder">JWTs (JSON Web Tokens)</a>, OAuth tokens, and anywhere a Base64 value needs to sit safely inside a URL or query string. The two are otherwise the same encoding — check the box above to encode as URL-safe, and decoding auto-detects which variant you've pasted.</p>
 
     <h2>Python binascii.Error: Incorrect padding</h2>
     <div class="error-quote"><strong>Python — base64.b64decode() / base64.urlsafe_b64decode()</strong>binascii.Error: Incorrect padding</div>
@@ -192,6 +192,8 @@ base64.urlsafe_b64decode(padded)
       <li>Useful for debugging APIs, JWTs, OAuth tokens, and data URIs.</li>
     </ul>
 
+    <h2>Where to go next with a decoded value</h2>
+    <p>If the string came from a token, the <a href="/jwt-decoder">JWT Decoder</a> splits header, payload, and signature for you; an <code>exp</code> value inside the payload is a Unix time in seconds, which the <a href="/timestamp-converter">Timestamp Converter</a> turns into a readable expiry date. If the decoded text is JSON, check its structure in the <a href="/json-formatter">JSON Formatter</a>; if you need the value inside a query string instead, compare it with <a href="/url-encode-decode">URL Encode/Decode</a>, which solves a different escaping problem.</p>
     <h2>Privacy</h2>
     <p>Base64 Encode/Decode runs entirely in your browser using local JavaScript. Your text is processed on your own device and is never uploaded, logged, or sent anywhere by QuickTiny.</p>
 
@@ -210,6 +212,8 @@ base64.urlsafe_b64decode(padded)
   <div class="section related-section">
     <h2 class="related-title">Related tools</h2>
     <div class="related-grid">
+      <a href="/jwt-decoder">JWT Decoder<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="/timestamp-converter">Timestamp Converter<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a href="/url-encode-decode">URL Encode/Decode<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a href="/json-formatter">JSON Formatter<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a href="/password-generator">Password Generator<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
