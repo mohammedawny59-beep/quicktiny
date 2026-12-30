@@ -40,13 +40,13 @@ export const TOOLS = [
     name: "kuwait_end_of_service",
     title: "Kuwait end-of-service calculator / حاسبة نهاية الخدمة الكويت",
     description:
-      "Estimate Kuwait private-sector end-of-service indemnity (Law 6/2010 Art. 51-53, monthly-paid): 15 days/year for first 5 years, one month/year after, cap 18 months. Daily wage uses divisor 26 (reported PAM administrative interpretation, not stated in the statutory text); the result also shows a divisor-30 comparison. Resignation fractions assume an indefinite contract. Optional employer_offer returns the difference vs the estimate. Use for مكافأة نهاية الخدمة في الكويت. Estimate only, not legal advice.",
+      "Estimate Kuwait private-sector end-of-service indemnity (Law 6/2010 Art. 51-53, 55, 62 and 67, monthly-paid): 15 days/year for first 5 years, one month/year after, cap 18 months. Daily wage = salary/26 assumes 26 actual working days in the month (6-day week): Art. 67 divides by actual working days excluding paid weekly rest and does not fix 26 as a statutory number, so a different working pattern changes the divisor; a divisor-30 comparison is also shown. Resignation fractions assume an indefinite contract; termination assumes a full-entitlement case. Exclusions and other cases in the assumptions are not modelled. Optional employer_offer returns the difference vs the estimate. Use for مكافأة نهاية الخدمة في الكويت. Estimate only, not legal advice.",
     inputSchema: {
       type: "object",
       properties: {
         monthly_salary_kwd: { type: "number", minimum: 0, description: "Last monthly salary incl. fixed allowances, KWD" },
         years_of_service: { type: "number", minimum: 0, maximum: 50 },
-        reason: { type: "string", enum: ["termination", "resignation", "contract_end"], default: "termination", description: "Resignation fractions assume an indefinite (open-ended) contract" },
+        reason: { type: "string", enum: ["termination", "resignation", "contract_end"], default: "termination", description: "Resignation fractions assume an indefinite (open-ended) contract (Art. 53); termination assumes a full-entitlement case, exclusions not modelled" },
         employer_offer_kwd: { type: "number", minimum: 0, description: "Optional employer offer in KWD to compare against the estimate" },
       },
       required: ["monthly_salary_kwd", "years_of_service"],
@@ -57,13 +57,13 @@ export const TOOLS = [
     name: "saudi_end_of_service",
     title: "Saudi end-of-service calculator / حاسبة نهاية الخدمة السعودية",
     description:
-      "Estimate Saudi end-of-service award (Labor Law Art. 84: half a month's last actual wage per year for the first 5 years, one month per year after, pro-rata). Resignation (Art. 85): nothing under 2 years, one third at 2-5 years inclusive (exactly 5 years is still one third), two thirds over 5 and under 10, full at 10+. Use reason=article87_exception for Art. 87 full-award cases (force majeure; female worker ending contract within 6 months of marriage or 3 months of childbirth). Art. 80 forfeiture and probation cases are not modelled. Optional employer_offer_sar returns the difference. Use for مكافأة نهاية الخدمة في السعودية. Estimate only, not legal advice.",
+      "Estimate Saudi end-of-service award (Labor Law Art. 84: half a month's last actual wage per year for the first 5 years, one month per year after, pro-rata). Resignation (Art. 85): nothing under 2 years, one third at 2-5 years inclusive (exactly 5 years is still one third), two thirds over 5 and under 10, full at 10+. Use reason=article81_exception for Art. 81 cases where the worker leaves for a cause listed in that article and retains full entitlement, and reason=article87_exception for Art. 87 full-award cases (force majeure; female worker ending contract within 6 months of marriage or 3 months of childbirth); both give the full award with no resignation fraction. Resignation means a worker-initiated ending that is not an Art. 81 or Art. 87 case. Art. 7 scope exclusions and cases under Art. 54, 80, 86, 88 and 96 are not modelled. Optional employer_offer_sar returns the difference. Use for مكافأة نهاية الخدمة في السعودية. Estimate only, not legal advice.",
     inputSchema: {
       type: "object",
       properties: {
         monthly_wage_sar: { type: "number", minimum: 0, description: "Last actual monthly wage in SAR" },
         years_of_service: { type: "number", minimum: 0, maximum: 50, description: "Continuous years of service, fractions allowed" },
-        reason: { type: "string", enum: ["termination", "resignation", "contract_end", "article87_exception"], default: "termination" },
+        reason: { type: "string", enum: ["termination", "resignation", "contract_end", "article81_exception", "article87_exception"], description: "article81_exception and article87_exception are full-entitlement cases; resignation excludes both", default: "termination" },
         employer_offer_sar: { type: "number", minimum: 0, description: "Optional employer offer in SAR to compare against the estimate" },
       },
       required: ["monthly_wage_sar", "years_of_service"],
@@ -74,7 +74,7 @@ export const TOOLS = [
     name: "uae_end_of_service",
     title: "UAE end-of-service gratuity / حاسبة نهاية الخدمة الإمارات",
     description:
-      "Estimate UAE private-sector end-of-service gratuity for an eligible foreign full-time employee (Federal Decree-Law 33/2021 Art. 51): nothing under 1 year of continuous service, 21 days of last basic salary per year for the first 5 years, 30 days per year after, pro-rata after year 1, capped at two years' wage. Basic salary only, allowances excluded. Daily wage = basic/30 is an inference (month counted as 30 days), not a divisor stated in Art. 51. No resignation reduction under the current law. Nationals' pension, government/domestic-worker/DIFC/ADGM regimes, unpaid absence and ILOE unemployment-insurance eligibility/payments are separate and not modelled or deducted. Optional employer_offer_aed returns the difference. Use for مكافأة نهاية الخدمة في الإمارات. Estimate only, not legal advice.",
+      "Estimate UAE private-sector end-of-service gratuity for an eligible foreign full-time employee (Federal Decree-Law 33/2021 Art. 51): nothing under 1 year of continuous service, 21 days of last basic salary per year for the first 5 years, 30 days per year after, pro-rata after year 1. Basic salary only, allowances excluded. Daily wage = basic/30: Art. 51 states days of basic wage and Art. 67 counts a month as 30 days. The cap is applied as 24x monthly basic salary, but that is unresolved against Art. 51(6), which caps gratuity at two years' wage; if wage there is broader than basic salary, 24x basic may understate the cap. No resignation reduction under the current law. Art. 3 scope exclusions, Art. 52, Art. 51(7)-(8) adjustments, piece-rate wages, nationals' pension, government/domestic-worker/DIFC/ADGM regimes, unpaid absence and ILOE unemployment-insurance eligibility/payments are separate and not modelled or deducted. Optional employer_offer_aed returns the difference. Use for مكافأة نهاية الخدمة في الإمارات. Estimate only, not legal advice.",
     inputSchema: {
       type: "object",
       properties: {
@@ -178,11 +178,11 @@ export function callTool(name, a = {}) {
       estimated_indemnity_kwd: round2(main.amount),
       daily_wage_kwd: round2(salary / 26),
       daily_wage_divisor: 26,
-      divisor_note: "Divisor 26 is a reported Public Authority for Manpower administrative interpretation, not a divisor stated in the statutory text of Law 6/2010; some employers use 30 (payroll convention). Compare estimate_divisor_30_kwd.",
+      divisor_note: "Divisor 26 assumes 26 actual working days in the month (6-day week). Article 67 of Law 6/2010 divides salary by actual working days excluding paid weekly rest; 26 is that assumption applied, not a number fixed in the statutory text, so a different working pattern changes the divisor. Divisor 30 is shown only as a payroll-convention comparison, not as the Article 67 method.",
       estimate_divisor_30_kwd: round2(alt.amount),
       resignation_fraction_applied: main.fraction,
-      assumptions: ["Monthly-paid private-sector worker", "Last wage incl. fixed allowances as supplied", "Resignation fractions assume an indefinite contract (Art. 53)", "Cap of 18 months' wage applied before any resignation fraction", "Gross estimate only; deductions/debts and their lawfulness are not decided here"],
-      basis: "Kuwait Law 6/2010 Art. 51-53, monthly-paid private sector; estimate only, not legal advice",
+      assumptions: ["Monthly-paid private-sector worker only; daily/weekly-paid and piece-rate cases are not modelled", "Last wage as supplied, assumed to be the Art. 55/62 wage incl. fixed allowances; variable commission treatment is not decided here", "26 actual working days assumed (6-day week) under Art. 67, excluding paid weekly rest", "Resignation fractions assume an indefinite contract (Art. 53); fixed-term resignation is not modelled", "Termination assumes a full-entitlement case; forfeiture/exclusion cases, unpaid absence and service breaks are not modelled", "Cap of 18 months' wage applied before any resignation fraction", "Gross estimate only; deductions/debts and their lawfulness are not decided here"],
+      basis: "Kuwait Law 6/2010 Art. 51-53, 55, 62 and 67, monthly-paid private sector; estimate only, not legal advice",
       ...offerCheck(main.amount, a.employer_offer_kwd, "KWD"),
       full_calculator: `${SITE}/ar/tools/kuwait-end-of-service`,
     };
@@ -191,7 +191,7 @@ export function callTool(name, a = {}) {
     const wage = num(a.monthly_wage_sar, "monthly_wage_sar", 0, 1e9);
     const years = num(a.years_of_service, "years_of_service", 0, 50);
     const reason = a.reason || "termination";
-    if (!["termination", "resignation", "contract_end", "article87_exception"].includes(reason)) throw new Error("reason must be termination, resignation, contract_end or article87_exception");
+    if (!["termination", "resignation", "contract_end", "article81_exception", "article87_exception"].includes(reason)) throw new Error("reason must be termination, resignation, contract_end, article81_exception or article87_exception");
     const full = wage * 0.5 * Math.min(years, 5) + wage * Math.max(years - 5, 0);
     let fraction = 1;
     if (reason === "resignation") fraction = years < 2 ? 0 : years <= 5 ? 1 / 3 : years < 10 ? 2 / 3 : 1;
@@ -200,8 +200,8 @@ export function callTool(name, a = {}) {
       estimated_award_sar: round2(amount),
       full_award_before_resignation_fraction_sar: round2(full),
       fraction_applied: fraction,
-      assumptions: ["Last actual wage as supplied (Art. 84)", "Part years pro-rata", "Exactly 5 years on resignation is one third; two thirds start only above 5 years (Art. 85)", "article87_exception must be selected explicitly for Art. 87 full-award cases", "Art. 80 forfeiture, probation and other exclusions are not modelled"],
-      basis: "Saudi Labor Law Art. 84, 85 and 87; estimate only, not legal advice",
+      assumptions: ["Worker assumed within the scope of the Labor Law; Art. 7 scope exclusions are not modelled", "Last actual wage as supplied (Art. 84)", "Part years pro-rata", "Exactly 5 years on resignation is one third; two thirds start only above 5 years (Art. 85)", "Resignation means a worker-initiated ending that is not an Art. 81 or Art. 87 case; select article81_exception or article87_exception explicitly for those full-entitlement cases", "Cases under Art. 54, 80, 86, 88 and 96, probation and other exclusions are not modelled and are assumed not to apply"],
+      basis: "Saudi Labor Law Art. 81, 84, 85 and 87, with Art. 7, 54, 80, 86, 88 and 96 exclusions not modelled; estimate only, not legal advice",
       ...offerCheck(amount, a.employer_offer_sar, "SAR"),
       full_calculator: `${SITE}/ar/tools/saudi-end-of-service`,
     };
@@ -219,10 +219,11 @@ export function callTool(name, a = {}) {
       days_of_basic_salary: round2(days),
       daily_basic_wage_aed: round2(daily),
       daily_wage_divisor: 30,
-      divisor_note: "Divisor 30 is an inference from counting a month as 30 days; Art. 51 itself states days of basic wage and does not state this divisor.",
+      divisor_note: "Daily wage = monthly basic salary/30: Art. 51 states the gratuity in days of basic wage and Art. 67 counts a month as 30 days.",
+      cap_note: "Cap applied as 24x monthly basic salary. Unresolved: Art. 51(6) caps gratuity at two years' wage, and whether wage there means basic salary only or a broader wage is not settled here; if broader, 24x basic may understate the cap.",
       cap_applied: days * daily > basic * 24,
-      assumptions: ["Eligible foreign full-time private-sector employee with 1+ year continuous service (Art. 51)", "Last basic salary only; allowances excluded", "Cap applied as 24 months of basic salary (two years' wage)", "No resignation reduction under current Art. 51", "Nationals' pension, government/domestic/DIFC/ADGM regimes and unpaid absence are not modelled", "ILOE unemployment insurance is separate: eligibility/payments are unsettled here, not modelled and not deducted from gratuity"],
-      basis: "UAE Federal Decree-Law 33/2021 Art. 51; estimate only, not legal advice",
+      assumptions: ["Eligible foreign full-time private-sector employee with 1+ year continuous service (Art. 51); Art. 3 scope exclusions are not modelled", "Last basic salary only; allowances excluded; piece-rate wages are not modelled", "Cap applied as 24x monthly basic salary, unresolved against the two years' wage cap in Art. 51(6) (see cap_note)", "No resignation reduction under current Art. 51", "Art. 52 and Art. 51(7)-(8) adjustments/deductions are not modelled", "Nationals' pension, government/domestic/DIFC/ADGM regimes and unpaid absence are not modelled", "ILOE unemployment insurance is separate: eligibility/payments are unsettled here, not modelled and not deducted from gratuity"],
+      basis: "UAE Federal Decree-Law 33/2021 Art. 51 and 67, with Art. 3, 52 and 51(7)-(8) exclusions not modelled; estimate only, not legal advice",
       ...offerCheck(amount, a.employer_offer_aed, "AED"),
       full_calculator: `${SITE}/ar/tools/uae-end-of-service`,
     };
