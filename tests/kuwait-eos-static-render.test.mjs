@@ -27,6 +27,15 @@ ok(count(ar,/<h2>أسئلة شائعة/g)===1,'AR one FAQ');
 // Decimal-years wording, no unimplemented dates
 ok(!/service dates|start and end dates/i.test(en),'EN no service-dates wording');
 ok(en.includes('decimal years'),'EN decimal years');
+// Structured FAQ must match the decimal-years input model in both languages
+const faqText=s=>[...s.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+  .map(m=>JSON.parse(m[1])).flatMap(d=>d['@graph']||[d]).filter(d=>d['@type']==='FAQPage')
+  .flatMap(d=>d.mainEntity.flatMap(q=>[q.name,q.acceptedAnswer.text])).join('\n');
+const enFaq=faqText(en), arFaq=faqText(ar);
+ok(enFaq.includes('decimal years'),'EN structured FAQ decimal years');
+ok(!/service dates|start and end dates|service start|service end/i.test(enFaq),'EN structured FAQ no service-date wording');
+ok(arFaq.includes('كسر عشري'),'AR structured FAQ decimal years');
+ok(!/تاريخ بدء الخدمة|تاريخ انتهاء الخدمة|تاريخي بدء|بدء وانتهاء الخدمة/.test(arFaq),'AR structured FAQ no service-date wording');
 // Existing behavior preserved: JS render + legal caveats
 for(const s of ['qtcmp-share','qtcmp-copy','qtcmp-png','Non-binding preliminary estimate','Article 51','Article 53']) ok(en.includes(s),'EN preserved '+s);
 for(const s of ['qtcmp-share','qtcmp-copy','qtcmp-png','تقدير أولي غير ملزم','المادة 51','المادة 53']) ok(ar.includes(s),'AR preserved '+s);
