@@ -91,14 +91,22 @@
         document.querySelector("#tsInput").value = Math.floor(Date.now() / 1000);
         qtTsToDate();
       }
+      function qtTsMarkValid(input, valid){
+        input.setAttribute("aria-invalid", valid ? "false" : "true");
+        if (!valid && input.parentNode && input.parentNode.querySelectorAll) {
+          input.parentNode.querySelectorAll(".qt-field-tick, .qt-check-badge").forEach(function(tick){ tick.remove(); });
+        }
+      }
       function qtTsToDate(){
-        var raw = document.querySelector("#tsInput").value.trim();
+        var input = document.querySelector("#tsInput");
+        var raw = input.value.trim();
         var out = document.querySelector("#tsout");
-        if (!raw || isNaN(Number(raw))) { out.textContent = "Bitte einen numerischen Zeitstempel eingeben."; out.className = "result error"; return; }
+        if (!raw || isNaN(Number(raw))) { qtTsMarkValid(input, false); out.textContent = "Bitte einen gültigen Unix-Zeitstempel in Sekunden oder Millisekunden eingeben."; out.className = "result error"; return; }
         var num = Number(raw);
         var ms = Math.abs(num) > 20000000000 ? num : num * 1000;
         var d = new Date(ms);
-        if (isNaN(d.getTime())) { out.textContent = "Dieser Zeitstempel liegt außerhalb des gültigen Bereichs."; out.className = "result error"; return; }
+        if (isNaN(d.getTime())) { qtTsMarkValid(input, false); out.textContent = "Dieser Zeitstempel liegt außerhalb des gültigen Bereichs."; out.className = "result error"; return; }
+        qtTsMarkValid(input, true);
         out.innerHTML = "Lokal: <strong>" + d.toString() + "</strong><br>Berlin (Europe/Berlin): <strong>" + qtBerlin(d) + "</strong><br>UTC: <strong>" + d.toUTCString() + "</strong><br>ISO 8601: <strong>" + d.toISOString() + "</strong><br>Relativ zu jetzt: <strong>" + qtRelativeDe(d) + "</strong>";
         out.className = "result success";
       }
