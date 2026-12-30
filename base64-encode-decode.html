@@ -86,6 +86,7 @@
         var el = document.querySelector("#b64");
         var out = document.querySelector("#b64out");
         var urlSafe = document.querySelector("#b64UrlSafe").checked;
+        if (!el.value) { out.textContent = "Please enter some text first."; out.className = "result error"; return; }
         try {
           if (mode === "encode") {
             var bytes = new TextEncoder().encode(el.value);
