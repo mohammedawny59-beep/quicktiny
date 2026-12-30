@@ -79,11 +79,17 @@ function loadTool(file, marker, elements) {
   const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
   const script = scripts.find((s) => s.includes(marker));
   assert(script, file + " tool script not found");
+  const timers = [];
   const context = {
     console,
     TextEncoder,
     TextDecoder,
-    setTimeout: (fn) => { fn(); return 0; },
+    // Queue timers instead of running them inline. In the browser, every
+    // synchronous input listener finishes before a setTimeout callback runs;
+    // tests flush this queue explicitly to verify that exact ordering.
+    setTimeout: (fn) => { timers.push(fn); return timers.length; },
+    __pendingTimers: () => timers.length,
+    __flushTimers: () => { while (timers.length) timers.shift()(); },
     btoa: (s) => Buffer.from(s, "binary").toString("base64"),
     atob: (s) => Buffer.from(s, "base64").toString("binary"),
     document: {
@@ -117,6 +123,10 @@ const tickShown = (wrap) => wrap.classList.contains("qt-valid") && !!wrap.queryS
   // qt-valid (length>=2); page handler must override it and clear stale.
   input.value = "2025-01-01T00:00:00Z";
   input.dispatch("input");
+  ok(wrap.classList.contains("qt-valid"), "EN generic qt-ux listener initially marks ISO input valid");
+  ok(out.className === "result success", "EN stale result remains until queued page timer runs");
+  ok(ctx.__pendingTimers() === 1, "EN page validation timer is queued, not run inline");
+  ctx.__flushTimers();
   ok(out.className === "result error", "EN ISO edit is an error before Convert");
   ok(/valid Unix timestamp/.test(out.textContent), "EN ISO edit shows clear validation error");
   ok(!/Local \(|UTC:/.test(out.textContent), "EN ISO edit leaves no stale previous result");
@@ -130,16 +140,23 @@ const tickShown = (wrap) => wrap.classList.contains("qt-valid") && !!wrap.queryS
   // Valid after error: tick must reappear without reload.
   input.value = "1735689600";
   input.dispatch("input");
+  ok(wrap.classList.contains("qt-valid"), "EN generic qt-ux listener marks restored valid input valid");
+  ctx.__flushTimers();
   ok(tickShown(wrap), "EN valid edit after error restores green tick");
+  ok(input.attrs["aria-invalid"] === "false", "EN valid edit after error clears aria-invalid");
   ok(out.className === "result" && !/Local \(|UTC:/.test(out.textContent), "EN valid edit clears stale result until Convert");
   ctx.qtTsToDate();
   ok(out.className === "result success" && tickShown(wrap), "EN valid Convert after error succeeds with tick");
 
   input.value = "abc";
   input.dispatch("input");
-  ok(out.className === "result error" && !wrap.classList.contains("qt-valid"), "EN abc edit errors and hides tick");
+  ok(wrap.classList.contains("qt-valid"), "EN generic qt-ux listener initially marks abc valid");
+  ctx.__flushTimers();
+  ok(out.className === "result error" && !wrap.classList.contains("qt-valid"), "EN abc edit errors and hides tick after timer flush");
+  ok(input.attrs["aria-invalid"] === "true", "EN abc edit marks aria-invalid after timer flush");
   input.value = "";
   input.dispatch("input");
+  ctx.__flushTimers();
   ok(out.className === "result" && out.textContent === "" && !tickShown(wrap), "EN cleared edit clears result and tick");
 }
 
@@ -155,6 +172,10 @@ const tickShown = (wrap) => wrap.classList.contains("qt-valid") && !!wrap.queryS
   ok(out.className === "result success" && tickShown(wrap), "DE valid timestamp succeeds with tick");
   input.value = "abc";
   input.dispatch("input");
+  ok(wrap.classList.contains("qt-valid"), "DE generic qt-ux listener initially marks abc valid");
+  ok(out.className === "result success", "DE stale result remains until queued page timer runs");
+  ok(ctx.__pendingTimers() === 1, "DE page validation timer is queued, not run inline");
+  ctx.__flushTimers();
   ok(out.className === "result error", "DE abc edit is an error before Convert");
   ok(/gültigen Unix-Zeitstempel/.test(out.textContent), "DE abc edit shows German validation error");
   ok(!/Lokal:|Berlin/.test(out.textContent), "DE abc edit leaves no stale previous result");
@@ -162,9 +183,22 @@ const tickShown = (wrap) => wrap.classList.contains("qt-valid") && !!wrap.queryS
   ok(!wrap.classList.contains("qt-valid"), "DE abc edit hides green tick (qt-valid removed)");
   ok(!!wrap.querySelector(".qt-field-tick"), "DE tick element is retained, not deleted");
   input.value = "1735689600";
+  input.dispatch("input");
+  ok(wrap.classList.contains("qt-valid"), "DE generic qt-ux listener marks restored valid input valid");
+  ctx.__flushTimers();
+  ok(tickShown(wrap) && input.attrs["aria-invalid"] === "false", "DE valid edit after error restores tick and clears aria-invalid");
+  ok(out.className === "result" && !/Lokal:|Berlin/.test(out.textContent), "DE valid edit clears stale result until Convert");
   ctx.qtTsToDate();
   ok(out.className === "result success" && input.attrs["aria-invalid"] === "false", "DE valid timestamp still succeeds");
   ok(tickShown(wrap), "DE valid Convert after error restores green tick");
+
+  // Same asynchronous ordering for an ISO value in DE.
+  input.value = "2025-01-01T00:00:00Z";
+  input.dispatch("input");
+  ok(wrap.classList.contains("qt-valid"), "DE generic qt-ux listener initially marks ISO input valid");
+  ctx.__flushTimers();
+  ok(out.className === "result error" && !wrap.classList.contains("qt-valid"), "DE ISO edit errors and hides tick after timer flush");
+  ok(input.attrs["aria-invalid"] === "true" && !/Lokal:|Berlin/.test(out.textContent), "DE ISO edit marks invalid and clears stale result");
 }
 
 // 3 Base64: empty encode/decode warn instead of succeeding; valid still works.
