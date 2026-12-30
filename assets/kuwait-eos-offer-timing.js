@@ -78,9 +78,16 @@
     for (var i = 0; i < THRESHOLDS.length; i++) {
       if (years < THRESHOLDS[i]) {
         var at = estimate(salary, THRESHOLDS[i], divisor);
+        var waitYears = THRESHOLDS[i] - years;
         next = {
           thresholdYears: THRESHOLDS[i],
-          monthsApprox: Math.max(1, Math.ceil((THRESHOLDS[i] - years) * 12 - 1e-9)),
+          waitYears: waitYears,
+          // Precise wait: 0.01 year is about 4 days, not "about 1 month".
+          // monthsApprox is rounded (never forced up to 1); the UI label
+          // uses days/weeks for short waits via waitText().
+          daysApprox: Math.round(waitYears * 365.25),
+          weeksApprox: Math.round((waitYears * 365.25) / 7),
+          monthsApprox: Math.round(waitYears * 12),
           estimate: at,
           deltaResign: at.resign - now.resign,
         };
@@ -97,20 +104,8 @@
     };
   }
 
-  var api = {
-    THRESHOLDS: THRESHOLDS,
-    resignationFraction: resignationFraction,
-    estimate: estimate,
-    compareOffer: compareOffer,
-    timing: timing,
-  };
-  global.QuickTinyKuwaitEosOfferTiming = api;
-  if (typeof module !== "undefined" && module.exports) module.exports = api;
-
-  if (typeof document === "undefined") return;
-
-  var isAr = (document.documentElement.lang || "").toLowerCase().indexOf("ar") === 0;
-  var L = isAr
+  function strings(isAr) {
+    return isAr
     ? {
         title: "تحقق من عرض جهة العمل وتوقيت الاستقالة",
         intro:
@@ -120,6 +115,8 @@
         basis: "قارن العرض مع",
         basisResign: "تقدير الاستقالة (عقد غير محدد المدة)",
         basisFull: "تقدير الاستحقاق الكامل",
+        basisNote:
+          "الافتراضي في العربية والإنجليزية هو تقدير الاستقالة، لأن هذه اللوحة عن توقيت الاستقالة ولأن الاستحقاق الكامل افتراض لا يصح أن يكون الافتراضي الصامت؛ بدّله يدويًا إذا كان سبب الانتهاء يمنح المكافأة كاملة.",
         invalid:
           "أدخل أجرًا ومدة خدمة ومقسومًا صالحة في الحاسبة أعلاه أولًا؛ لن يظهر رقم هنا من مدخلات ناقصة.",
         enterOffer: "أدخل مبلغ العرض لترى الفرق عن التقدير، أو راجع توقيت العتبات بالأسفل.",
@@ -172,6 +169,8 @@
         basis: "Compare the offer with",
         basisResign: "Resignation estimate (indefinite-term contract)",
         basisFull: "Full-entitlement estimate",
+        basisNote:
+          "The default in both Arabic and English is the resignation estimate, because this panel is about resignation timing and full entitlement is an assumption that must not be the silent default; switch it manually if the ending legally grants full gratuity.",
         invalid:
           "Enter a valid wage, service length and divisor in the calculator above first; no figure is shown here from incomplete inputs.",
         enterOffer: "Enter the offer amount to see the difference from the estimate, or review the timing below.",
@@ -215,13 +214,95 @@
         service: "Service",
         yearUnit: "years",
       };
+  }
 
-  function money(v) {
-    var s = v.toLocaleString(isAr ? "ar-KW" : "en-US", {
+  // The comparison defaults to the resignation basis in BOTH languages.
+  // Justification: this panel is about resignation timing, and the
+  // full-entitlement figure assumes the ending legally grants full
+  // gratuity, which must not be the silent default. The user can switch
+  // the basis explicitly; the page "reason" selector no longer changes it,
+  // so AR and EN always start from the same comparison.
+  var DEFAULT_BASIS = "resign";
+
+  function moneyFor(v, isAr) {
+    var t = v.toLocaleString(isAr ? "ar-KW" : "en-US", {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     });
-    return isAr ? s + " د.ك" : "KWD " + s;
+    return isAr ? t + " د.ك" : "KWD " + t;
+  }
+
+  // Precise wait label: days for short waits, weeks next, months after.
+  // 0.01 year -> "4 days" (not "1 month"); 0.08 year -> "4 weeks".
+  function waitText(waitYears, isAr) {
+    var days = waitYears * 365.25;
+    if (days < 0.5) return isAr ? "أقل من يوم" : "less than a day";
+    if (days < 14) {
+      var d = Math.max(1, Math.round(days));
+      if (!isAr) return d + (d === 1 ? " day" : " days");
+      return d + " " + (d === 1 ? "يوم" : d === 2 ? "يومان" : "أيام");
+    }
+    if (days < 56) {
+      var w = Math.max(1, Math.round(days / 7));
+      if (!isAr) return w + (w === 1 ? " week" : " weeks");
+      return w + " " + (w === 1 ? "أسبوع" : w === 2 ? "أسبوعان" : "أسابيع");
+    }
+    var m = Math.max(1, Math.round(waitYears * 12));
+    if (m >= 24) {
+      var y = Math.round(waitYears * 2) / 2;
+      if (!isAr) return y + (y === 1 ? " year" : " years");
+      return y === 2 ? "سنتان" : y + " سنة";
+    }
+    if (!isAr) return m + (m === 1 ? " month" : " months");
+    return m + " " + (m === 1 ? "شهر" : m === 2 ? "شهران" : "شهرًا");
+  }
+
+  // Exact clipboard payload, built in one place so tests can lock the
+  // full text (assumptions, basis, verdict, threshold, checklist,
+  // disclaimer, URL) instead of only checking that copy exists.
+  function buildSummary(o) {
+    var L = strings(o.isAr);
+    var lines = [
+      L.title,
+      L.intro,
+      (o.isAr ? "الافتراضات: أجر " : "Assumptions: wage ") + moneyFor(o.salary, o.isAr) +
+        " · " + L.service + " " + o.years + " " + L.yearUnit +
+        " · " + (o.isAr ? "المقسوم " : "divisor ") + o.divisor,
+      L.basis + ": " + (o.basis === "full" ? L.basisFull : L.basisResign),
+    ];
+    if (o.cmp) {
+      lines.push((o.isAr ? "عرض جهة العمل: " : "Employer offer: ") + moneyFor(o.cmp.offer, o.isAr));
+      lines.push(o.verdictText);
+    }
+    lines.push(L.estimateIs + ": " + moneyFor(o.basisEstimate, o.isAr));
+    if (o.thresholdText) lines.push(o.thresholdText);
+    lines.push(L.askTitle);
+    L.ask.forEach(function (item) { lines.push("- " + item); });
+    lines.push(L.disclaimer);
+    lines.push(o.url);
+    return lines.join("\n");
+  }
+
+  var api = {
+    THRESHOLDS: THRESHOLDS,
+    DEFAULT_BASIS: DEFAULT_BASIS,
+    resignationFraction: resignationFraction,
+    estimate: estimate,
+    compareOffer: compareOffer,
+    timing: timing,
+    waitText: waitText,
+    buildSummary: buildSummary,
+  };
+  global.QuickTinyKuwaitEosOfferTiming = api;
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+
+  if (typeof document === "undefined") return;
+
+  var isAr = (document.documentElement.lang || "").toLowerCase().indexOf("ar") === 0;
+  var L = strings(isAr);
+
+  function money(v) {
+    return moneyFor(v, isAr);
   }
   function signedMoney(v) {
     return (v > 0 ? "+" : v < 0 ? "−" : "") + money(Math.abs(v));
@@ -267,6 +348,11 @@
       ".qteos button{min-height:48px;border-radius:999px;padding:10px 18px;border:1.5px solid #17141F;background:#17141F;color:#F7F7F2;font:inherit;font-weight:700;cursor:pointer}" +
       ".qteos button:disabled{opacity:.45;cursor:not-allowed}" +
       ".qteos :focus-visible{outline:3px solid currentColor;outline-offset:2px}" +
+      // qt-ux adds a green tick (.qt-field-wrap.qt-valid .qt-field-tick) to
+      // any finite number; an EOS-invalid field must not keep it.
+      "input[aria-invalid='true'],select[aria-invalid='true']{outline:3px solid rgba(185,28,28,.55)!important;border-color:#B91C1C!important}" +
+      ".qt-field-wrap:has(>input[aria-invalid='true']) .qt-field-tick,.qt-field-wrap:has(>select[aria-invalid='true']) .qt-field-tick{opacity:0!important;transform:translateY(-50%) scale(.4)!important}" +
+      "button:disabled,a[aria-disabled='true']{opacity:.45;cursor:not-allowed}" +
       ".qteos ul{margin:8px 0;padding-inline-start:22px}" +
       "@media(max-width:560px){.qteos-grid{grid-template-columns:1fr}}" +
       "</style>" +
@@ -275,6 +361,7 @@
       '<input id="qteos-offer" type="number" inputmode="decimal" step="any" min="0">' +
       '<label for="qteos-basis"></label>' +
       '<select id="qteos-basis"><option value="resign"></option><option value="full"></option></select>' +
+      '<p class="hint" data-qteos="basis-note"></p>' +
       '<div class="qteos-box" style="margin-top:14px" aria-live="polite"><b data-qteos="verdict"></b><span data-qteos="verdict-note"></span></div>' +
       '<h3 data-qteos="timing-title"></h3><div class="qteos-grid" data-qteos="timing"></div>' +
       '<p data-qteos="timing-note"></p><h3 data-qteos="ask-title"></h3><ul data-qteos="ask"></ul>' +
@@ -290,7 +377,9 @@
     var basisEl = panel.querySelector("#qteos-basis");
     basisEl.options[0].textContent = L.basisResign;
     basisEl.options[1].textContent = L.basisFull;
-    if (reasonEl && reasonEl.value === "full") basisEl.value = "full";
+    // Same default in AR and EN: resignation basis (see DEFAULT_BASIS).
+    basisEl.value = DEFAULT_BASIS;
+    panel.querySelector('[data-qteos="basis-note"]').textContent = L.basisNote;
     panel.querySelector('[data-qteos="timing-title"]').textContent = L.timingTitle;
     panel.querySelector('[data-qteos="timing-note"]').textContent = L.timingNote;
     panel.querySelector('[data-qteos="ask-title"]').textContent = L.askTitle;
@@ -304,22 +393,20 @@
     var copyBtn = panel.querySelector('[data-qteos="copy"]');
     copyBtn.textContent = L.copy;
 
-    var basisTouched = false;
-    basisEl.addEventListener("change", function () {
-      basisTouched = true;
-      render();
-    });
+    basisEl.addEventListener("change", render);
     offerEl.addEventListener("input", render);
     [salaryEl, yearsEl, divisorEl].forEach(function (el) {
       el.addEventListener("input", render);
       el.addEventListener("change", render);
     });
     if (reasonEl) {
-      reasonEl.addEventListener("change", function () {
-        if (!basisTouched) basisEl.value = reasonEl.value === "full" ? "full" : "resign";
-        render();
-      });
+      // Changing the page reason does not change the comparison basis;
+      // only the explicit basis selector above does (AR/EN consistent).
+      reasonEl.addEventListener("change", render);
     }
+    [salaryEl, yearsEl, divisorEl, offerEl].forEach(function (el) {
+      el.addEventListener("focusout", function () { setTimeout(render, 0); });
+    });
 
     var lastSummary = "";
     copyBtn.addEventListener("click", function () {
@@ -350,11 +437,75 @@
       return box;
     }
 
+
+    // Invalid fields must not keep qt-ux's green "valid" tick: qt-ux marks
+    // any finite number valid, so salary 0/-5 or divisor 32 would tick.
+    // Strip qt-valid from the field and its tick wrapper, mark the field
+    // aria-invalid/qt-invalid (the panel CSS also hides the tick then),
+    // and re-strip after other input handlers have run.
+    function markField(el, valid) {
+      var wrap = el.closest ? el.closest(".qt-field-wrap") : null;
+      if (valid) {
+        el.classList.remove("qt-invalid");
+        el.removeAttribute("aria-invalid");
+      } else {
+        el.classList.remove("qt-valid");
+        el.classList.add("qt-invalid");
+        el.setAttribute("aria-invalid", "true");
+        if (wrap) wrap.classList.remove("qt-valid");
+      }
+    }
+    function markFields(salary, years, divisor, offerRaw) {
+      markField(salaryEl, isFiniteNumber(salary) && salary > 0);
+      markField(yearsEl, isFiniteNumber(years) && years >= 0 && years <= 80);
+      markField(divisorEl, isFiniteNumber(divisor) && divisor > 0 && divisor <= 31);
+      markField(offerEl, offerRaw === "" || (isFiniteNumber(Number(offerRaw)) && Number(offerRaw) >= 0));
+    }
+
+    // Empty/invalid salary (or years/divisor) must not leave a zero result
+    // anywhere on the page: clear the shared result rows and the
+    // comparison boxes, and disable every share/copy/download action
+    // until inputs are valid again. The shared calculator bundle renders
+    // after this module's input handler, so this is re-applied on a
+    // zero timeout in render().
+    function setActionsEnabled(enabled) {
+      ["qtcmp-share", "qtcmp-copy", "qtcmp-png"].forEach(function (id) {
+        var b = document.getElementById(id);
+        if (b) b.disabled = !enabled;
+      });
+      var wa = document.getElementById("qtcmp-wa");
+      if (wa) {
+        if (enabled) wa.removeAttribute("aria-disabled");
+        else { wa.removeAttribute("href"); wa.setAttribute("aria-disabled", "true"); }
+      }
+      document.querySelectorAll(".qt-share-btn,.qt-sticky-result button,[data-qt-save-a]").forEach(function (b) {
+        if (!enabled) { b.disabled = true; b.dataset.qteosDisabled = "1"; }
+        else if (b.dataset.qteosDisabled) { b.disabled = false; delete b.dataset.qteosDisabled; }
+      });
+    }
+    function suppressInvalidResults() {
+      var rows = document.querySelector("[data-result-rows]");
+      if (rows) rows.innerHTML = '<div class="qt-alert qt-alert-error" role="alert"></div>';
+      var alert = rows ? rows.querySelector(".qt-alert") : null;
+      if (alert) alert.textContent = L.invalid;
+      ["qtcmp-resign", "qtcmp-full"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = "—";
+      });
+      var diff = document.getElementById("qtcmp-diff");
+      if (diff) diff.textContent = L.invalid;
+      var assump = document.getElementById("qtcmp-assump");
+      if (assump) assump.textContent = L.invalid;
+      setActionsEnabled(false);
+    }
+
     function render() {
       var salary = parseInput("salary");
       var years = parseInput("years");
       var divisor = parseInput("divisor");
       var t = timing(salary, years, divisor);
+      var offerRawEarly = String(offerEl.value).trim();
+      markFields(salary, years, divisor, offerRawEarly);
       var verdict = panel.querySelector('[data-qteos="verdict"]');
       var note = panel.querySelector('[data-qteos="verdict-note"]');
       var grid = panel.querySelector('[data-qteos="timing"]');
@@ -364,9 +515,18 @@
         note.textContent = L.invalid;
         copyBtn.disabled = true;
         lastSummary = "";
+        suppressInvalidResults();
+        // Re-apply after the shared bundle / qt-ux input handlers run:
+        // no zero result and no green tick may survive an invalid field.
+        setTimeout(function () {
+          markFields(salary, years, divisor, offerRawEarly);
+          suppressInvalidResults();
+        }, 0);
         return;
       }
       copyBtn.disabled = false;
+      setActionsEnabled(true);
+      setTimeout(function () { markFields(salary, years, divisor, offerRawEarly); }, 0);
       var basisEstimate = basisEl.value === "full" ? t.now.full : t.now.resign;
       var offerRaw = String(offerEl.value).trim();
       var cmp = offerRaw === "" ? null : compareOffer(Number(offerRaw), basisEstimate);
@@ -391,7 +551,7 @@
         var n = t.nextThreshold;
         var heading =
           L.atThreshold + " " + n.thresholdYears + " " + L.yearsWord + " (" + L.about + " " +
-          n.monthsApprox + " " + (n.monthsApprox === 1 ? L.month : L.months) + ")";
+          waitText(n.waitYears, isAr) + ")";
         grid.appendChild(timingBox(heading, n.estimate, n.deltaResign));
         thresholdText = heading + ": " + money(n.estimate.resign) + " (" + signedMoney(n.deltaResign) + ")";
       }
@@ -402,18 +562,18 @@
       extra.textContent = t.now.capped ? L.capped : t.nextThreshold ? "" : L.noThreshold;
       if (extra.textContent) grid.appendChild(extra);
 
-      lastSummary =
-        L.title + "\n" + L.intro + "\n" +
-        (isAr ? "الافتراضات: أجر " : "Assumptions: wage ") + money(salary) +
-        " · " + L.service + " " + years + " " + L.yearUnit +
-        " · " + (isAr ? "المقسوم " : "divisor ") + divisor + "\n" +
-        (cmp
-          ? (isAr ? "عرض جهة العمل: " : "Employer offer: ") + money(cmp.offer) + "\n" + verdictText + "\n"
-          : "") +
-        L.estimateIs + ": " + money(basisEstimate) + "\n" +
-        (thresholdText ? thresholdText + "\n" : "") +
-        L.askTitle + "\n- " + L.ask.join("\n- ") + "\n" +
-        L.disclaimer + "\n" + location.href;
+      lastSummary = buildSummary({
+        isAr: isAr,
+        salary: salary,
+        years: years,
+        divisor: divisor,
+        basis: basisEl.value,
+        basisEstimate: basisEstimate,
+        cmp: cmp,
+        verdictText: verdictText,
+        thresholdText: thresholdText,
+        url: location.href,
+      });
     }
     render();
   }
