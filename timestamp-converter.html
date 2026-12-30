@@ -79,6 +79,16 @@
       <div id="tsout" class="result"></div>
   </div>
   <script>
+      function qtRelative(d){
+        var diff = d.getTime() - Date.now(), abs = Math.abs(diff);
+        var units = [["year",31557600000],["month",2629800000],["day",86400000],["hour",3600000],["minute",60000],["second",1000]];
+        for (var i=0;i<units.length;i++){ if (abs >= units[i][1] || i === units.length-1) return new Intl.RelativeTimeFormat("en",{numeric:"auto"}).format(Math.round(diff/units[i][1]), units[i][0]); }
+      }
+      function qtTzLabel(d){
+        var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "local time";
+        var off = -d.getTimezoneOffset(), sign = off < 0 ? "-" : "+", pad = function(n){ return String(Math.floor(Math.abs(n))).padStart(2,"0"); };
+        return tz + " (UTC" + sign + pad(off/60) + ":" + pad(off%60) + ")";
+      }
       function qtNow(){
         document.querySelector("#tsInput").value = Math.floor(Date.now() / 1000);
         qtTsToDate();
@@ -101,7 +111,7 @@
         var ms = Math.abs(num) > 20000000000 ? num : num * 1000;
         var d = new Date(ms);
         if (isNaN(d.getTime())) { out.textContent = "That timestamp is out of range."; out.className = "result error"; return; }
-        out.innerHTML = "Local: <strong>" + d.toString() + "</strong><br>UTC: <strong>" + d.toUTCString() + "</strong>";
+        out.innerHTML = "Local (" + qtTzLabel(d) + "): <strong>" + d.toString() + "</strong><br>UTC: <strong>" + d.toUTCString() + "</strong><br>ISO 8601: <strong>" + d.toISOString() + "</strong><br>Relative to now: <strong>" + qtRelative(d) + "</strong>";
         out.className = "result success";
       }
       function qtDateToTs(){
@@ -110,7 +120,7 @@
         if (!raw) { out.textContent = "Pick a date and time first."; out.className = "result error"; return; }
         var d = new Date(raw);
         if (isNaN(d.getTime())) { out.textContent = "Invalid date."; out.className = "result error"; return; }
-        out.innerHTML = "Unix timestamp (seconds): <strong>" + Math.floor(d.getTime() / 1000) + "</strong><br>Milliseconds: <strong>" + d.getTime() + "</strong>";
+        out.innerHTML = "Unix timestamp (seconds): <strong>" + Math.floor(d.getTime() / 1000) + "</strong><br>Milliseconds: <strong>" + d.getTime() + "</strong><br>ISO 8601 (UTC): <strong>" + d.toISOString() + "</strong><br>Relative to now: <strong>" + qtRelative(d) + "</strong><br><span style=\"font-size:13px\">Read as " + qtTzLabel(d) + ".</span>";
         out.className = "result success";
       }
 
@@ -130,6 +140,8 @@
       <li>Results show both your local time and UTC.</li>
     </ol>
 
+    <h2>Worked examples: seconds, milliseconds, and JWT expiry</h2>
+    <p><code>1735689600</code> is 2025-01-01T00:00:00Z in seconds; <code>1735689600000</code> is the same instant in milliseconds, the form JavaScript's <code>Date.now()</code> returns. A JWT <code>exp</code> claim is in <em>seconds</em>, so paste it here to see when a token actually expires — or decode the whole token with the <a href="/jwt-decoder">JWT Decoder</a> first. To measure the gap between two calendar dates instead of instants, use <a href="/days-between-dates">Days Between Dates</a>.</p>
     <h2>Key benefits</h2>
     <ul class="benefits">
       <li>Auto-detects seconds vs. milliseconds.</li>
@@ -155,6 +167,8 @@
       <a href="/unix-timestamp-cheat-sheet">Unix Timestamp Cheat Sheet<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a href="/password-generator">Password Generator<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a href="/json-formatter">JSON Formatter<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="/jwt-decoder">JWT Decoder<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="/days-between-dates">Days Between Dates<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a href="/base64-encode-decode">Base64 Encode/Decode<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a href="/batch-image-compressor" class="related-pro" onclick="qtTrack('pro_cta_click',{source:'timestamp-converter'})"><span>Batch Image Compressor<span class="pro-tag">PRO &middot; $4.99</span></span><svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>

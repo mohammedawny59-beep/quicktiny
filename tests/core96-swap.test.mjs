@@ -67,7 +67,12 @@ for (const [, url, want] of CLUSTERS) ok(Object.values(want).includes(url) || ur
 
 // Metadata corrections (copy must match actual functionality).
 const esWord = read("es/word-counter.html");
-ok(!esWord.includes("párrafos"), "ES word counter still promises párrafos");
+// The tool UI/body legitimately counts paragraphs; only the metadata/head
+// (incl. JSON-LD) must not promise párrafos beyond its líneas copy.
+const esWordMetadata = ((esWord.match(/<head[\s\S]*?<\/head>/i) || [])[0] || "") +
+  [...esWord.matchAll(/<script type="application\/ld\+json">[\s\S]*?<\/script>/gi)].map((m) => m[0]).join("");
+ok(esWordMetadata.includes("</head>") && !/párrafos/i.test(esWordMetadata),
+  "ES word counter metadata/head still promises párrafos");
 ok((esWord.match(/líneas/g) || []).length >= 4, "ES word counter meta/OG/H1/JSON-LD must say líneas");
 ok(!read("de/base64-encode-decode.html").includes("Text und Dateien"), "DE base64 still promises Dateien");
 ok(!read("es/base64-encode-decode.html").includes("texto o archivos"), "ES base64 still promises archivos");

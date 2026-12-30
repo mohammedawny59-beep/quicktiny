@@ -69,6 +69,7 @@
 
       <label class="field-label" for="counter">Tu texto</label>
       <textarea id="counter" oninput="qtCount()" placeholder="Pega o escribe tu texto aquí..."></textarea>
+      <div class="btn-row"><button class="btn btn-secondary" type="button" onclick="qtEjemplo()">Cargar un ejemplo en español</button><button class="btn btn-secondary" type="button" onclick="qtLimpiar()">Borrar</button></div>
       <div id="countstats" class="stat-row"></div>
   </div>
   <script>
@@ -80,12 +81,20 @@
         var charsNoSpaces = t.replace(/\s/g, "").length;
         var sentences = trimmed ? (trimmed.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || []).filter(function(s){ return s.trim().length; }).length : 0;
         var lines = t ? t.split(/\n/).length : 0;
+        var paragraphs = trimmed ? trimmed.split(/\n\s*\n/).filter(function(s){ return s.trim().length; }).length : 0;
+        var reading = words ? Math.max(1, Math.round(words / 200)) : 0;
+        var perSentence = sentences ? (words / sentences).toFixed(1).replace(".", ",") : "0";
         document.querySelector("#countstats").innerHTML =
-          stat(words, "Palabras") + stat(chars, "Caracteres") + stat(charsNoSpaces, "Sin espacios") + stat(sentences, "Oraciones") + stat(lines, "Líneas");
+          stat(words, "Palabras") + stat(chars, "Caracteres") + stat(charsNoSpaces, "Sin espacios") + stat(sentences, "Oraciones") + stat(lines, "Líneas") + stat(paragraphs, "Párrafos") + stat(reading ? reading + " min" : "0", "Lectura aprox.") + stat(perSentence, "Palabras/oración");
       }
       function stat(n, label){
         return '<div class="stat"><div class="n">' + n + '</div><div class="l">' + label + '</div></div>';
       }
+      function qtEjemplo(){
+        document.querySelector("#counter").value = "¿Cuántas palabras tiene este texto? ¡Pruébalo! La Dra. García escribió 1.250 palabras sobre el niño y el pingüino.\n\nEste segundo párrafo sirve para comprobar los párrafos, las oraciones y el tiempo de lectura.";
+        qtCount();
+      }
+      function qtLimpiar(){ document.querySelector("#counter").value = ""; qtCount(); document.querySelector("#counter").focus(); }
       qtCount();</script>
 
   <div class="content">
@@ -96,6 +105,8 @@
       <li>Consulta de un vistazo las palabras, caracteres, caracteres sin espacios, oraciones y líneas.</li>
     </ol>
 
+    <h2>Qué cuenta — y qué no — en español</h2>
+    <p>Las palabras se separan por espacios, así que «bien-estar» cuenta como una y «1.250» también. Los signos de apertura ¿ y ¡ no crean oraciones nuevas: la oración termina en <code>.</code>, <code>!</code> o <code>?</code>. Ojo con las abreviaturas: en «La Dra. García llegó» el punto de «Dra.» puede sumar una oración de más, porque el conteo es una estimación por puntuación, no un análisis gramatical. El tiempo de lectura usa unas 200 palabras por minuto, una referencia habitual para lectura en voz baja. Si necesitas limpiar el texto antes de contarlo, usa <a href="/clean-text">Clean Text</a>; para textos técnicos en español también tienes el <a href="/es/json-formatter">Formateador de JSON</a> y el <a href="/es/base64-encode-decode">codificador Base64</a>.</p>
     <h2>Ventajas principales</h2>
     <ul class="benefits">
       <li>Se actualiza en vivo sin necesidad de hacer clic en ningún botón.</li>
@@ -116,6 +127,9 @@
   <div class="section related-section">
     <h2 class="related-title">Herramientas relacionadas</h2>
     <div class="related-grid">
+      <a href="/es/json-formatter">Formateador de JSON<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="/es/base64-encode-decode">Base64 en español<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="/es/timestamp-converter">Convertidor de marcas de tiempo<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a href="/clean-text">Clean Text<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a href="/case-converter">Case Converter<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a href="/remove-duplicate-lines">Remove Duplicate Lines<svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
